@@ -290,6 +290,11 @@ Item {
                             root.screenState.dashboardTab = Math.max(0, count - 1);
                     }
 
+                    // NOTE(fork): every pane stays loaded while the dashboard is open. Unloading
+                    // the off-screen ones and loading them again as they came into view made a
+                    // swipe flash an empty page: the panes were switched off when their edge
+                    // left the view, and the page being swiped to was still loading when the
+                    // fingers lifted. The whole Content is unloaded when the dashboard closes.
                     delegate: Loader {
                         id: paneLoader
 
@@ -299,14 +304,6 @@ Item {
                         Layout.alignment: Qt.AlignTop
 
                         sourceComponent: modelData.component
-
-                        Component.onCompleted: active = Qt.binding(() => {
-                            if (index === view.currentIndex)
-                                return true;
-                            const vx = Math.floor(view.visibleArea.xPosition * view.contentWidth);
-                            const vex = Math.floor(vx + view.visibleArea.widthRatio * view.contentWidth);
-                            return (vx >= x && vx <= x + implicitWidth) || (vex >= x && vex <= x + implicitWidth);
-                        })
                     }
                 }
             }
