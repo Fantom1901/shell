@@ -45,17 +45,6 @@ PageBase {
         WormholeSettings {}
     }
 
-    // What to say before it is installed, for the plugins with nothing to set
-    readonly property var hints: ({
-            supergfxctl: Tr.tr("Once installed, type the launcher's action prefix followed by gpu to switch modes."),
-            phone: Tr.tr("Once installed, the phone card shows in the utilities panel. Pair your phone with KDE Connect first."),
-            music: Tr.tr("Once installed, the music tab shows in the sidebar, playing what is in your music folder."),
-            screentime: Tr.tr("Once installed, recording starts and a Screen time page shows in settings under Devices. Removing it stops recording; what was recorded is kept."),
-            qrscan: Tr.tr("Once installed, use it from the launcher, the right-click menu, a hot corner or Super + Shift + Q. It needs zbar, which provides zbarimg."),
-            webcam: Tr.tr("Once installed, open it from the launcher, the right-click menu or the utilities panel. It uses the default camera and only turns it on while the mirror is open."),
-            wormhole: Tr.tr("Installing builds AstraSuite's Wormhole from source into ~/.local with CMake and selects it for desktop portals. It needs git, CMake, a C++ compiler and the Qt 6, PipeWire and Wayland development packages.")
-        })
-
     title: plugin.name
     isSubPage: true
 
@@ -197,10 +186,62 @@ PageBase {
             }
         }
 
-        // Settings, once there is something to set
+        // How to use: the same place on every plugin's page, installed or not
+        SectionHeader {
+            text: Tr.tr("How to use")
+        }
+
+        ConnectedRect {
+            Layout.fillWidth: true
+            first: true
+            last: true
+            implicitHeight: usage.implicitHeight + Tokens.padding.large * 2
+
+            RowLayout {
+                id: usage
+
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.margins: Tokens.padding.large
+                anchors.leftMargin: Tokens.padding.largeIncreased
+                spacing: Tokens.spacing.large
+
+                MaterialIcon {
+                    Layout.alignment: Qt.AlignTop
+                    text: "info"
+                    color: root.tint
+                    fontStyle: Tokens.font.icon.large
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: Tokens.spacing.extraSmall
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: root.plugin.usage ?? ""
+                        color: Colours.palette.m3onSurfaceVariant
+                        font: Tokens.font.body.small
+                        wrapMode: Text.Wrap
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        visible: !root.installed && PluginCatalog.hasSettings(root.plugin.id)
+                        text: Tr.tr("Its settings show here once it is installed.")
+                        color: Colours.palette.m3outline
+                        font: Tokens.font.label.small
+                        wrapMode: Text.Wrap
+                    }
+                }
+            }
+        }
+
+        // Then Status, Settings, Actions and Output, in that order, from the plugin's own page.
+        // The status ones show before it is installed too, since they say what installing does
         Loader {
             Layout.fillWidth: true
-            Layout.topMargin: Tokens.spacing.medium
             active: root.installed || root.plugin.id === "scheduling" || root.plugin.id === "wormhole"
 
             sourceComponent: {
@@ -223,38 +264,6 @@ PageBase {
                     return root.wormholeComp;
                 }
                 return null;
-            }
-        }
-
-        ConnectedRect {
-            Layout.fillWidth: true
-            Layout.topMargin: Tokens.spacing.medium
-            first: true
-            last: true
-            visible: !root.installed && root.plugin.id !== "scheduling" && root.plugin.id !== "wormhole"
-            implicitHeight: hint.implicitHeight + Tokens.padding.large * 2
-
-            RowLayout {
-                id: hint
-
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.margins: Tokens.padding.large
-                spacing: Tokens.spacing.medium
-
-                MaterialIcon {
-                    text: "download"
-                    color: Colours.palette.m3outline
-                }
-
-                StyledText {
-                    Layout.fillWidth: true
-                    text: root.hints[root.plugin.id] ?? Tr.tr("Install it to change its settings.")
-                    color: Colours.palette.m3onSurfaceVariant
-                    font: Tokens.font.body.small
-                    wrapMode: Text.Wrap
-                }
             }
         }
     }

@@ -79,46 +79,16 @@ ColumnLayout {
 
     Component.onCompleted: Wormhole.refresh()
 
-    // Status
-    ConnectedRect {
-        Layout.fillWidth: true
+    SectionHeader {
+        text: Tr.tr("Status")
+    }
+
+    PluginStatus {
         first: true
-        implicitHeight: statusRow.implicitHeight + Tokens.padding.large * 2
-
-        RowLayout {
-            id: statusRow
-
-            anchors.fill: parent
-            anchors.margins: Tokens.padding.large
-            spacing: Tokens.spacing.large
-
-            MaterialIcon {
-                text: root.statusIcon
-                color: root.statusColour
-                fontStyle: Tokens.font.icon.extraLarge
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 2
-
-                StyledText {
-                    Layout.fillWidth: true
-                    text: root.headline
-                    color: root.statusColour
-                    font: Tokens.font.title.small
-                    elide: Text.ElideRight
-                }
-
-                StyledText {
-                    Layout.fillWidth: true
-                    wrapMode: Text.Wrap
-                    text: root.explanation
-                    color: Colours.palette.m3outline
-                    font: Tokens.font.label.medium
-                }
-            }
-        }
+        icon: root.statusIcon
+        headline: root.headline
+        text: root.explanation
+        colour: root.statusColour
     }
 
     InfoRow {
@@ -152,89 +122,42 @@ ColumnLayout {
         value: "@dim-ghub"
     }
 
+    SectionHeader {
+        visible: Wormhole.installed
+        text: Tr.tr("Settings")
+    }
+
     ToggleRow {
-        Layout.topMargin: Tokens.spacing.medium
+        visible: Wormhole.installed
         first: true
         last: true
         text: Tr.tr("Use Wormhole for desktop portals")
         subtext: Tr.tr("Write ~/.config/xdg-desktop-portal/portals.conf and restart the portal service; the previous file is kept as a backup")
         checked: Wormhole.configured
-        enabled: Wormhole.installed && !Wormhole.busy
+        enabled: !Wormhole.busy
         onToggled: Wormhole.setEnabled(checked)
     }
 
-    RowLayout {
-        Layout.fillWidth: true
-        Layout.topMargin: Tokens.spacing.medium
-        visible: Wormhole.installed || Wormhole.busy
-        spacing: Tokens.spacing.small
-
-        TextButton {
-            visible: Wormhole.installed
-            text: Tr.tr("Restart portals")
-            type: TextButton.Tonal
-            disabled: Wormhole.busy
-            onClicked: Wormhole.restart()
-        }
-
-        Item {
-            Layout.fillWidth: true
-        }
-
-        StyledText {
-            visible: Wormhole.busy
-            text: Tr.tr("Working…")
-            color: Colours.palette.m3outline
-            font: Tokens.font.label.medium
-        }
+    SectionHeader {
+        visible: Wormhole.installed
+        text: Tr.tr("Actions")
     }
 
-    // Output from a running or failed install, so a build error says what failed
-    ConnectedRect {
-        Layout.fillWidth: true
+    RowButton {
+        visible: Wormhole.installed
         first: true
         last: true
-        visible: Wormhole.log.length > 0 && (Wormhole.state === "working" || Wormhole.errorText !== "")
-        implicitHeight: visible ? logText.implicitHeight + Tokens.padding.large * 2 : 0
-        color: Colours.tPalette.m3surfaceContainerHigh
-
-        StyledText {
-            id: logText
-
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.margins: Tokens.padding.large
-
-            wrapMode: Text.Wrap
-            text: Wormhole.log.slice(-12).join("\n")
-            color: Colours.palette.m3onSurfaceVariant
-            font: Tokens.font.mono.small
-        }
+        icon: "restart_alt"
+        text: Tr.tr("Restart portals")
+        subtext: Tr.tr("Restart xdg-desktop-portal, for an app still showing the old dialogs")
+        disabled: Wormhole.busy
+        onClicked: Wormhole.restart()
     }
 
-    // Error
-    ConnectedRect {
-        Layout.fillWidth: true
-        Layout.topMargin: Tokens.spacing.small
-        first: true
-        last: true
-        visible: Wormhole.errorText !== ""
-        implicitHeight: visible ? errorText.implicitHeight + Tokens.padding.large * 2 : 0
-        color: Colours.palette.m3errorContainer
-
-        StyledText {
-            id: errorText
-
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.margins: Tokens.padding.large
-
-            wrapMode: Text.Wrap
-            text: Wormhole.errorText
-            color: Colours.palette.m3onErrorContainer
-            font: Tokens.font.label.medium
-        }
+    // What the script printed while it runs or after it failed, so a build error says what failed
+    PluginOutput {
+        log: Wormhole.log
+        showLog: Wormhole.state === "working" || Wormhole.errorText !== ""
+        error: Wormhole.errorText
     }
 }

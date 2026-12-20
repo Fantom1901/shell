@@ -79,46 +79,16 @@ ColumnLayout {
 
     Component.onCompleted: Scheduling.refresh()
 
-    // Status
-    ConnectedRect {
-        Layout.fillWidth: true
+    SectionHeader {
+        text: Tr.tr("Status")
+    }
+
+    PluginStatus {
         first: true
-        implicitHeight: statusRow.implicitHeight + Tokens.padding.large * 2
-
-        RowLayout {
-            id: statusRow
-
-            anchors.fill: parent
-            anchors.margins: Tokens.padding.large
-            spacing: Tokens.spacing.large
-
-            MaterialIcon {
-                text: root.statusIcon
-                color: root.statusColour
-                fontStyle: Tokens.font.icon.extraLarge
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 2
-
-                StyledText {
-                    Layout.fillWidth: true
-                    text: root.headline
-                    color: root.statusColour
-                    font: Tokens.font.title.small
-                    elide: Text.ElideRight
-                }
-
-                StyledText {
-                    Layout.fillWidth: true
-                    wrapMode: Text.Wrap
-                    text: root.explanation
-                    color: Colours.palette.m3outline
-                    font: Tokens.font.label.medium
-                }
-            }
-        }
+        icon: root.statusIcon
+        headline: root.headline
+        text: root.explanation
+        colour: root.statusColour
     }
 
     InfoRow {
@@ -160,55 +130,24 @@ ColumnLayout {
     }
 
     // Installing and removing are the header's button. All that is left here is applying it again
-    // when ananicy won't pick the rule up until a restart, and saying when it is busy
-    RowLayout {
-        Layout.fillWidth: true
-        Layout.topMargin: Tokens.spacing.medium
-        visible: Scheduling.pendingRestart || Scheduling.busy
-        spacing: Tokens.spacing.small
-
-        TextButton {
-            visible: Scheduling.pendingRestart
-            text: Tr.tr("Apply again")
-            type: TextButton.Filled
-            disabled: Scheduling.busy
-            onClicked: Scheduling.apply()
-        }
-
-        Item {
-            Layout.fillWidth: true
-        }
-
-        StyledText {
-            visible: Scheduling.busy
-            text: Tr.tr("Working…")
-            color: Colours.palette.m3outline
-            font: Tokens.font.label.medium
-        }
+    // when ananicy won't pick the rule up until a restart
+    SectionHeader {
+        visible: Scheduling.pendingRestart
+        text: Tr.tr("Actions")
     }
 
-    // Error
-    ConnectedRect {
-        Layout.fillWidth: true
-        Layout.topMargin: Tokens.spacing.small
+    RowButton {
+        visible: Scheduling.pendingRestart
         first: true
         last: true
-        visible: Scheduling.errorText !== ""
-        implicitHeight: visible ? errorText.implicitHeight + Tokens.padding.large * 2 : 0
-        color: Colours.palette.m3errorContainer
+        icon: "restart_alt"
+        text: Tr.tr("Apply again")
+        subtext: Tr.tr("Have ananicy look at the running shell again, rather than waiting for a restart")
+        disabled: Scheduling.busy
+        onClicked: Scheduling.apply()
+    }
 
-        StyledText {
-            id: errorText
-
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.margins: Tokens.padding.large
-
-            wrapMode: Text.Wrap
-            text: Scheduling.errorText
-            color: Colours.palette.m3onErrorContainer
-            font: Tokens.font.label.medium
-        }
+    PluginOutput {
+        error: Scheduling.errorText
     }
 }

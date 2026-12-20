@@ -159,7 +159,7 @@ ConnectedRect {
             }
 
             TextButton {
-                text: root.progress || (root.installed ? Tr.tr("Settings") : Tr.tr("Install"))
+                text: root.progress || (root.installed ? (PluginCatalog.hasSettings(root.plugin.id) ? Tr.tr("Settings") : Tr.tr("Info")) : Tr.tr("Install"))
                 type: root.installed || root.progress ? TextButton.Tonal : TextButton.Filled
                 disabled: root.progress !== "" || (!root.installed && !PluginCatalog.available(root.plugin.id))
                 onClicked: {
