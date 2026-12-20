@@ -58,6 +58,7 @@ Scope {
             face.abort();
 
         if (event.key === Qt.Key_Enter || event.key === Qt.Key_Return) {
+            autoSubmitTimer.stop();
             lockMessage = "";
             passwd.start();
         } else if ((event.key === Qt.Key_Backspace || event.key === Qt.Key_U) && (event.modifiers & Qt.ControlModifier)) {
@@ -68,6 +69,14 @@ Scope {
             // Allow anything except control characters
             buffer += event.text;
         }
+    }
+
+    function updateAutoSubmit(): void {
+        if (!GlobalConfig.lock.autoSubmitPassword || root.buffer.length === 0 || passwd.active || root.state === Pam.MaxTries) {
+            autoSubmitTimer.stop();
+            return;
+        }
+        autoSubmitTimer.restart();
     }
 
     function restartFprint(): void {
@@ -83,6 +92,8 @@ Scope {
             if (obj.state !== Pam.MaxTries)
                 obj.state = Pam.None;
     }
+
+    onBufferChanged: updateAutoSubmit()
 
     PamContext {
         id: passwd
@@ -122,12 +133,28 @@ Scope {
         }
 
         onActiveChanged: {
-            if (active)
+            if (active) {
+                autoSubmitTimer.stop();
                 root.passwordErrorMessage = "";
+            }
         }
 
         onError: error => {
             root.passwordErrorMessage = PamError.toString(error);
+        }
+    }
+
+    Timer {
+        id: autoSubmitTimer
+
+        interval: 150
+        repeat: false
+        onTriggered: {
+            if (!GlobalConfig.lock.autoSubmitPassword || root.buffer.length === 0 || passwd.active || root.state === Pam.MaxTries)
+                return;
+
+            root.lockMessage = "";
+            passwd.start();
         }
     }
 
@@ -181,6 +208,7 @@ Scope {
                 fprint.reset();
                 face.reset();
                 root.buffer = "";
+                autoSubmitTimer.stop();
                 root.state = Pam.None;
                 root.lockMessage = "";
             }
@@ -190,6 +218,7 @@ Scope {
             fprint.abort();
             face.abort();
             passwd.abort();
+            autoSubmitTimer.stop();
         }
 
         target: root.lock
@@ -212,6 +241,10 @@ Scope {
                 face.abort();
             if (root.lock.secure)
                 face.checkAvailable();
+        }
+
+        function onAutoSubmitPasswordChanged(): void {
+            root.updateAutoSubmit();
         }
 
         target: GlobalConfig.lock
