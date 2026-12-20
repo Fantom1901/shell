@@ -22,8 +22,18 @@ StyledRect {
 
     signal activated(int index)
 
+    readonly property real maxContentWidth: {
+        let maxW = 0;
+        for (let i = 0; i < segmentsRepeater.count; i++) {
+            const item = segmentsRepeater.itemAt(i);
+            if (item)
+                maxW = Math.max(maxW, item.contentWidth);
+        }
+        return maxW;
+    }
+
     implicitHeight: segmentHeight + inset * 2
-    implicitWidth: compact ? root.model.length * segmentHeight * 1.4 + inset * 2 : 240
+    implicitWidth: compact ? root.model.length * segmentHeight * 1.4 + inset * 2 : Math.max(240, root.model.length * (maxContentWidth + Tokens.padding.large * 2) + inset * 2)
     radius: Tokens.rounding.full
     color: Colours.tPalette.m3surfaceContainerHigh
 
@@ -45,10 +55,14 @@ StyledRect {
     }
 
     Repeater {
+        id: segmentsRepeater
+
         model: root.model
 
         StyledRect {
             id: segment
+
+            readonly property real contentWidth: contentRow.implicitWidth
 
             required property var modelData
             required property int index
@@ -72,6 +86,8 @@ StyledRect {
             }
 
             Row {
+                id: contentRow
+
                 anchors.centerIn: parent
                 spacing: Tokens.spacing.small
 
