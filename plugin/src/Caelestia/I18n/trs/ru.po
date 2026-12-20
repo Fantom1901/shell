@@ -2820,7 +2820,7 @@ msgstr "Использование"
 #: modules/dashboard/performance/MemoryCard.qml
 msgctxt "memory used"
 msgid "Used"
-msgstr "Использовано"
+msgstr "Занято"
 
 #: modules/dashboard/performance/NetworkCard.qml
 #: modules/dashboard/performance/ResourceGraph.qml
@@ -2933,7 +2933,7 @@ msgstr "%1с"
 #: modules/dashboard/performance/StorageCard.qml
 msgctxt "storage used"
 msgid "Used"
-msgstr "Использовано"
+msgstr "Занято"
 
 #: modules/dashboard/performance/StorageCard.qml
 #: modules/nexus/pages/panels/DashboardPanel.qml
