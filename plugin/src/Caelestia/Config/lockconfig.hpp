@@ -99,8 +99,8 @@ class LockConfig : public settings::ObjectNode {
     CONFIG_GLOBAL_ENUM_PROPERTY(FaceAuthProvider, faceAuthProvider, FaceAuthProvider::Howdy)
     CONFIG_GLOBAL_PROPERTY(int, maxFaceAuthTries, 3)
     CONFIG_GLOBAL_PROPERTY(bool, triggerFaceAuthOnWake, true)
-    // NOTE(fork): check the password after a short pause once something has been typed, without
-    // needing Enter (modules/lock/Pam.qml)
+    // NOTE(fork): sign in as soon as the typed password matches the hash saved from the last
+    // successful password sign-in, without needing Enter (modules/lock/Pam.qml)
     CONFIG_GLOBAL_PROPERTY(bool, autoSubmitPassword, false)
     CONFIG_PROPERTY(bool, hideNotifs, false)
     // NOTE(fork): the lock UI fades out after hideIdleDelay seconds with no pointer movement or

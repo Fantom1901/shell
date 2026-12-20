@@ -5,8 +5,10 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pam
+import Caelestia
 import Caelestia.Config
 import Caelestia.Services
+import qs.utils
 
 Scope {
     id: root
@@ -39,6 +41,8 @@ Scope {
     property string passwordErrorMessage: ""
     property int state
     property string buffer
+    property string storedPasswordHash
+    property string submittedHash
 
     signal flashMsg
 
@@ -72,11 +76,22 @@ Scope {
     }
 
     function updateAutoSubmit(): void {
-        if (!GlobalConfig.lock.autoSubmitPassword || root.buffer.length === 0 || passwd.active || root.state === Pam.MaxTries) {
+        if (!GlobalConfig.lock.autoSubmitPassword || root.storedPasswordHash === "" || root.buffer.length === 0 || passwd.active || root.state === Pam.MaxTries) {
+            autoSubmitTimer.stop();
+            return;
+        }
+        if (CUtils.sha256(root.buffer) !== root.storedPasswordHash) {
             autoSubmitTimer.stop();
             return;
         }
         autoSubmitTimer.restart();
+    }
+
+    function savePasswordHash(hash: string): void {
+        if (hash === root.storedPasswordHash)
+            return;
+        root.storedPasswordHash = hash;
+        hashStore.setText(hash);
     }
 
     function restartFprint(): void {
@@ -111,13 +126,17 @@ Scope {
             if (!responseRequired)
                 return;
 
+            root.submittedHash = CUtils.sha256(root.buffer);
             respond(root.buffer);
             root.buffer = "";
         }
 
         onCompleted: res => {
-            if (res === PamResult.Success)
+            if (res === PamResult.Success) {
+                if (root.submittedHash !== "")
+                    root.savePasswordHash(root.submittedHash);
                 return SessionManager.unlockRequested();
+            }
 
             root.clearTransientState();
 
@@ -135,6 +154,7 @@ Scope {
         onActiveChanged: {
             if (active) {
                 autoSubmitTimer.stop();
+                root.submittedHash = "";
                 root.passwordErrorMessage = "";
             }
         }
@@ -147,15 +167,30 @@ Scope {
     Timer {
         id: autoSubmitTimer
 
-        interval: 150
+        interval: 0
         repeat: false
         onTriggered: {
-            if (!GlobalConfig.lock.autoSubmitPassword || root.buffer.length === 0 || passwd.active || root.state === Pam.MaxTries)
+            if (!GlobalConfig.lock.autoSubmitPassword || root.storedPasswordHash === "" || root.buffer.length === 0 || passwd.active || root.state === Pam.MaxTries)
+                return;
+            if (CUtils.sha256(root.buffer) !== root.storedPasswordHash)
                 return;
 
             root.lockMessage = "";
             passwd.start();
         }
+    }
+
+    FileView {
+        id: hashStore
+
+        path: `${Paths.state}/lock-password-hash`
+        printErrors: false
+        onLoaded: root.storedPasswordHash = text().trim()
+        onLoadFailed: err => {
+            if (err !== FileViewError.FileNotFound)
+                console.warn(`Unable to read the lock password hash: ${err}`);
+        }
+        onSaveFailed: err => console.warn(`Unable to write the lock password hash: ${err}`)
     }
 
     Timer {
@@ -209,6 +244,7 @@ Scope {
                 face.reset();
                 root.buffer = "";
                 autoSubmitTimer.stop();
+                root.submittedHash = "";
                 root.state = Pam.None;
                 root.lockMessage = "";
             }

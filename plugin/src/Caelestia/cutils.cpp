@@ -1,5 +1,6 @@
 #include "cutils.hpp"
 
+#include <qcryptographichash.h>
 #include <qdir.h>
 #include <qfileinfo.h>
 #include <qloggingcategory.h>
@@ -119,6 +120,10 @@ QString CUtils::toLocalFile(const QUrl& url) {
 
 qreal CUtils::clamp(qreal value, qreal min, qreal max) {
     return qBound(min, value, max);
+}
+
+QString CUtils::sha256(const QString& text) {
+    return QString::fromLatin1(QCryptographicHash::hash(text.toUtf8(), QCryptographicHash::Sha256).toHex());
 }
 
 QString CUtils::enumToString(QObject* target, const QString& property, const QVariant& value) {

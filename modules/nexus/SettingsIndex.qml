@@ -1351,7 +1351,7 @@ QtObject {
             title: Tr.tr("Lock screen"),
             section: Tr.tr("Sign in"),
             label: Tr.tr("Sign in automatically"),
-            subtext: Tr.tr("Start checking the password after you stop typing, without pressing Enter"),
+            subtext: Tr.tr("Sign in when the full password matches your last successful password. Press Enter once if no password is saved yet."),
             keywords: "auto submit enter password login unlock"
         },
         {

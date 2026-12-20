@@ -33,6 +33,7 @@ public:
     Q_INVOKABLE static qreal clamp(qreal value, qreal min, qreal max);
 
     Q_INVOKABLE static QString enumToString(QObject* target, const QString& property, const QVariant& value = {});
+    Q_INVOKABLE static QString sha256(const QString& text);
 
     Q_INVOKABLE static QQuickItem* findChild(QQuickItem* root, const QString& name);
     Q_INVOKABLE static QList<QQuickItem*> findChildren(QQuickItem* root, const QString& name);
