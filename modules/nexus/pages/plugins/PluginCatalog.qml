@@ -186,6 +186,17 @@ Singleton {
             usage: Tr.tr("Installing builds AstraSuite's Wormhole from source into ~/.local with CMake and selects it for desktop portals. It needs git, CMake, a C++ compiler and the Qt 6, PipeWire and Wayland development packages.")
         },
         {
+            id: "loginscreen",
+            name: Tr.tr("Login screen"),
+            icon: "login",
+            category: "system",
+            tint: "#ce93d8",
+            summary: Tr.tr("An SDDM login screen that matches the shell"),
+            description: Tr.tr("cykler-caelestia's SDDM theme, built from the same pieces as the lock screen. It wears your colours and wallpaper, follows them when they change, and shows the battery, Wi-Fi and a power menu. Installing it needs your password, and puts in sddm too if it is missing."),
+            features: [Tr.tr("Your colours and wallpaper"), Tr.tr("Wi-Fi, battery and power menu"), Tr.tr("Optional fingerprint login")],
+            usage: Tr.tr("Installing fetches the theme from cykler-caelestia/plugins and asks for your password to put it in place. It shows the next time sddm starts, so at the next boot. Preview it first to see it in a window.")
+        },
+        {
             id: "dragselect",
             name: Tr.tr("Drag select"),
             icon: "select",
@@ -237,6 +248,8 @@ Singleton {
             return GlobalConfig.plugins.webcam.enabled;
         case "wormhole":
             return Wormhole.installed;
+        case "loginscreen":
+            return LoginScreen.installed;
         }
         return false;
     }
@@ -244,7 +257,7 @@ Singleton {
     // Whether it has anything to set once installed, rather than only a page saying what it does.
     // The card's button says Settings for these and Info for the rest
     function hasSettings(id: string): bool {
-        return ["snow", "lights", "ai", "qrscan", "webcam", "wormhole"].includes(id);
+        return ["snow", "lights", "ai", "qrscan", "webcam", "wormhole", "loginscreen"].includes(id);
     }
 
     // What a plugin that installs in the background is doing right now, as the label to show in
@@ -254,6 +267,13 @@ Singleton {
             if (Wormhole.action === "--install")
                 return Tr.tr("Installing…");
             if (Wormhole.action === "--remove")
+                return Tr.tr("Removing…");
+            return Tr.tr("Working…");
+        }
+        if (id === "loginscreen" && LoginScreen.state === "working") {
+            if (LoginScreen.action === "--install")
+                return LoginScreen.installed ? Tr.tr("Updating…") : Tr.tr("Installing…");
+            if (LoginScreen.action === "--remove")
                 return Tr.tr("Removing…");
             return Tr.tr("Working…");
         }
@@ -268,6 +288,8 @@ Singleton {
             return Scheduling.available && !Scheduling.busy;
         if (id === "wormhole")
             return !Wormhole.busy;
+        if (id === "loginscreen")
+            return !LoginScreen.busy;
         return true;
     }
 
@@ -315,6 +337,12 @@ Singleton {
                 Wormhole.install();
             else
                 Wormhole.remove();
+            break;
+        case "loginscreen":
+            if (on)
+                LoginScreen.install();
+            else
+                LoginScreen.remove();
             break;
         case "webcam": {
             GlobalConfig.plugins.webcam.enabled = on;

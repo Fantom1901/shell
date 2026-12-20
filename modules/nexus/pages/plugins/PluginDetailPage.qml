@@ -44,6 +44,9 @@ PageBase {
     readonly property Component wormholeComp: Component {
         WormholeSettings {}
     }
+    readonly property Component loginScreenComp: Component {
+        LoginScreenSettings {}
+    }
 
     title: plugin.name
     isSubPage: true
@@ -132,7 +135,7 @@ PageBase {
                             const on = !root.installed;
                             PluginCatalog.setInstalled(root.plugin.id, on);
                             // NOTE(fork): Wormhole builds in the background and says when it finishes
-                            if (root.plugin.id !== "wormhole")
+                            if (root.plugin.id !== "wormhole" && root.plugin.id !== "loginscreen")
                                 Toaster.toast(on ? Tr.tr("%1 installed").arg(root.plugin.name) : Tr.tr("%1 removed").arg(root.plugin.name), on ? root.plugin.summary : Tr.tr("Its settings are kept for next time"), root.plugin.icon, on ? Toast.Success : Toast.Info);
                         }
                     }
@@ -242,7 +245,7 @@ PageBase {
         // The status ones show before it is installed too, since they say what installing does
         Loader {
             Layout.fillWidth: true
-            active: root.installed || root.plugin.id === "scheduling" || root.plugin.id === "wormhole"
+            active: root.installed || ["scheduling", "wormhole", "loginscreen"].includes(root.plugin.id)
 
             sourceComponent: {
                 switch (root.plugin.id) {
@@ -262,6 +265,8 @@ PageBase {
                     return root.webcamComp;
                 case "wormhole":
                     return root.wormholeComp;
+                case "loginscreen":
+                    return root.loginScreenComp;
                 }
                 return null;
             }

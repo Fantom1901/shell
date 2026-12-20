@@ -168,7 +168,7 @@ ConnectedRect {
                     } else {
                         PluginCatalog.setInstalled(root.plugin.id, true);
                         // NOTE(fork): Wormhole builds in the background and says when it finishes
-                        if (root.plugin.id !== "wormhole")
+                        if (root.plugin.id !== "wormhole" && root.plugin.id !== "loginscreen")
                             Toaster.toast(Tr.tr("%1 installed").arg(root.plugin.name), root.plugin.summary, root.plugin.icon, Toast.Success);
                     }
                 }
