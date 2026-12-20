@@ -228,6 +228,21 @@ Singleton {
         return false;
     }
 
+    // What a plugin that installs in the background is doing right now, as the label to show in
+    // place of its button ("Installing…"), or "" when it is not working on anything
+    function progress(id: string): string {
+        if (id === "wormhole" && Wormhole.state === "working") {
+            if (Wormhole.action === "--install")
+                return Tr.tr("Installing…");
+            if (Wormhole.action === "--remove")
+                return Tr.tr("Removing…");
+            return Tr.tr("Working…");
+        }
+        if (id === "scheduling" && Scheduling.state === "working")
+            return Scheduling.ruleInstalled ? Tr.tr("Removing…") : Tr.tr("Installing…");
+        return "";
+    }
+
     // Whether installing it can be done right now
     function available(id: string): bool {
         if (id === "scheduling")

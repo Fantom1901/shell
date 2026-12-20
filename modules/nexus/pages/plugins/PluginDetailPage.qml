@@ -17,6 +17,7 @@ PageBase {
 
     readonly property var plugin: PluginCatalog.find(PluginCatalog.selected) ?? PluginCatalog.plugins[0]
     readonly property bool installed: PluginCatalog.installed(plugin.id)
+    readonly property string progress: PluginCatalog.progress(plugin.id)
     readonly property color tint: plugin.tint
 
     readonly property Component snowComp: Component {
@@ -135,9 +136,9 @@ PageBase {
                     }
 
                     TextButton {
-                        text: root.installed ? Tr.tr("Remove") : Tr.tr("Install")
-                        type: root.installed ? TextButton.Tonal : TextButton.Filled
-                        disabled: !PluginCatalog.available(root.plugin.id)
+                        text: root.progress || (root.installed ? Tr.tr("Remove") : Tr.tr("Install"))
+                        type: root.installed || root.progress ? TextButton.Tonal : TextButton.Filled
+                        disabled: root.progress !== "" || !PluginCatalog.available(root.plugin.id)
                         onClicked: {
                             const on = !root.installed;
                             PluginCatalog.setInstalled(root.plugin.id, on);

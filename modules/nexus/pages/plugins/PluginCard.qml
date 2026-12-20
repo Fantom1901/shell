@@ -17,6 +17,7 @@ ConnectedRect {
 
     required property var plugin
     readonly property bool installed: PluginCatalog.installed(plugin.id)
+    readonly property string progress: PluginCatalog.progress(plugin.id)
     readonly property color tint: plugin.tint
 
     signal opened
@@ -97,13 +98,13 @@ ConnectedRect {
                 }
             }
 
-            // Installed badge
+            // Installed badge, or what it is doing while it installs or removes in the background
             Rectangle {
-                visible: root.installed
+                visible: root.installed || root.progress !== ""
                 implicitWidth: badge.implicitWidth + Tokens.padding.medium * 2
                 implicitHeight: badge.implicitHeight + Tokens.padding.extraSmall * 2
                 radius: height / 2
-                color: Colours.palette.m3tertiaryContainer
+                color: root.progress ? Colours.palette.m3secondaryContainer : Colours.palette.m3tertiaryContainer
 
                 RowLayout {
                     id: badge
@@ -112,14 +113,23 @@ ConnectedRect {
                     spacing: 4
 
                     MaterialIcon {
-                        text: "check"
-                        color: Colours.palette.m3onTertiaryContainer
+                        text: root.progress ? "progress_activity" : "check"
+                        color: root.progress ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onTertiaryContainer
                         fontStyle: Tokens.font.icon.small
+
+                        RotationAnimation on rotation {
+                            running: root.progress !== ""
+                            loops: Animation.Infinite
+                            from: 0
+                            to: 360
+                            duration: 1000
+                            onRunningChanged: if (!running) parent.rotation = 0
+                        }
                     }
 
                     StyledText {
-                        text: Tr.tr("Installed")
-                        color: Colours.palette.m3onTertiaryContainer
+                        text: root.progress || Tr.tr("Installed")
+                        color: root.progress ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onTertiaryContainer
                         font: Tokens.font.label.medium
                     }
                 }
@@ -149,9 +159,9 @@ ConnectedRect {
             }
 
             TextButton {
-                text: root.installed ? Tr.tr("Settings") : Tr.tr("Install")
-                type: root.installed ? TextButton.Tonal : TextButton.Filled
-                disabled: !root.installed && !PluginCatalog.available(root.plugin.id)
+                text: root.progress || (root.installed ? Tr.tr("Settings") : Tr.tr("Install"))
+                type: root.installed || root.progress ? TextButton.Tonal : TextButton.Filled
+                disabled: root.progress !== "" || (!root.installed && !PluginCatalog.available(root.plugin.id))
                 onClicked: {
                     if (root.installed) {
                         root.opened();
