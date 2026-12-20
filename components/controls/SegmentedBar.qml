@@ -16,20 +16,21 @@ StyledRect {
     // Where the highlight is, in segments: follows currentIndex through the animation below,
     // and is what anything that moves along with the bar should read
     property real position: currentIndex
+    property real maxContentWidth: 0
 
     readonly property real segmentWidth: root.model.length > 0 ? (width - inset * 2) / root.model.length : 0
     readonly property real inset: 3
 
     signal activated(int index)
 
-    readonly property real maxContentWidth: {
+    function updateMaxContentWidth() {
         let maxW = 0;
         for (let i = 0; i < segmentsRepeater.count; i++) {
             const item = segmentsRepeater.itemAt(i);
             if (item)
                 maxW = Math.max(maxW, item.contentWidth);
         }
-        return maxW;
+        root.maxContentWidth = maxW;
     }
 
     implicitHeight: segmentHeight + inset * 2
@@ -59,17 +60,23 @@ StyledRect {
 
         model: root.model
 
+        onCountChanged: root.updateMaxContentWidth()
+        onItemAdded: root.updateMaxContentWidth()
+        onItemRemoved: root.updateMaxContentWidth()
+
         StyledRect {
             id: segment
-
-            readonly property real contentWidth: contentRow.implicitWidth
 
             required property var modelData
             required property int index
 
+            readonly property real contentWidth: contentRow.implicitWidth
             // How far the highlight is from covering this segment, 1 when it is right under it
             readonly property real cover: Math.max(0, 1 - Math.abs(root.position - index))
             readonly property color contentColour: Qt.tint(Colours.palette.m3onSurfaceVariant, Qt.alpha(Colours.palette.m3onPrimary, cover))
+
+            Component.onCompleted: root.updateMaxContentWidth()
+            onContentWidthChanged: root.updateMaxContentWidth()
 
             x: root.inset + index * root.segmentWidth
             y: root.inset
