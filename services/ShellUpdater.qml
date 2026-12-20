@@ -25,6 +25,10 @@ Singleton {
     property string state: "idle"
     property string errorText
     property string currentStep
+    // Which step of an update is running, for the Update page's step bar: 0 pull, 1 build,
+    // 2 install, 3 restart, -1 when no update has run. failedStage is the step it stopped on.
+    property int stage: -1
+    property int failedStage: -1
     property string head
     property string localBranch
     // Commit dates as ISO strings: the commit this checkout is on, and the newest one on the tracked
@@ -77,6 +81,8 @@ for p in $(pids); do kill -9 "$p" 2>/dev/null; done`
         reset();
         state = "installing";
         currentStep = "";
+        stage = 0;
+        failedStage = -1;
         installProc.command = ["bash", script, "install", repoPath, branch, mode];
         installProc.running = true;
     }
@@ -87,6 +93,8 @@ for p in $(pids); do kill -9 "$p" 2>/dev/null; done`
 
         reset();
         state = "checking";
+        stage = -1;
+        failedStage = -1;
         const found = [];
         checkProc.found = found;
         checkProc.dirtyFound = [];
@@ -209,16 +217,23 @@ for p in $(pids); do kill -9 "$p" 2>/dev/null; done`
                 const i = line.indexOf(":");
                 const key = line.slice(0, i);
                 const value = line.slice(i + 1);
-                if (key === "STEP")
+                if (key === "STEP") {
                     root.currentStep = value;
+                    if (value.startsWith("building"))
+                        root.stage = 1;
+                    else if (value.startsWith("installing"))
+                        root.stage = 2;
+                }
                 else if (key === "LOG")
                     root.log = [...root.log, value].slice(-12);
                 else if (key === "WARN")
                     root.warnings = [...root.warnings, value];
                 else if (key === "ERROR")
                     root.errorText = value;
-                else if (line === "DONE")
+                else if (line === "DONE") {
                     root.currentStep = "done";
+                    root.stage = 3;
+                }
             }
         }
 
@@ -229,6 +244,7 @@ for p in $(pids); do kill -9 "$p" 2>/dev/null; done`
                 restartTimer.start();
             } else {
                 root.state = "error";
+                root.failedStage = root.stage;
                 if (!root.errorText)
                     root.errorText = Tr.tr("The update did not finish.");
             }
@@ -249,6 +265,7 @@ for p in $(pids); do kill -9 "$p" 2>/dev/null; done`
         interval: 15000
         onTriggered: {
             root.state = "error";
+            root.failedStage = 3;
             root.errorText = Tr.tr("Installed, but the shell didn't restart. Run 'caelestia shell -r' to load the update.");
         }
     }

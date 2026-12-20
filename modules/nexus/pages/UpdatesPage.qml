@@ -69,71 +69,155 @@ PageBase {
             Layout.fillWidth: true
             first: true
             last: true
-            implicitHeight: statusRow.implicitHeight + Tokens.padding.large * 2
+            implicitHeight: statusCol.implicitHeight + Tokens.padding.large * 2
 
-            RowLayout {
-                id: statusRow
+            ColumnLayout {
+                id: statusCol
 
                 anchors.fill: parent
                 anchors.margins: Tokens.padding.large
                 spacing: Tokens.spacing.large
 
-                MaterialIcon {
-                    text: ShellUpdater.state === "error" ? "error" : ShellUpdater.state === "done" ? "check_circle" : ShellUpdater.busy ? "sync" : root.upToDate ? "check_circle" : ShellUpdater.behind > 0 ? "system_update" : "update"
-                    color: ShellUpdater.state === "error" ? Colours.palette.m3error : root.upToDate || ShellUpdater.state === "done" ? Colours.palette.m3tertiary : Colours.palette.m3primary
-                    fontStyle: Tokens.font.icon.extraLarge
-                }
+                RowLayout {
+                    id: statusRow
 
-                ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 2
+                    spacing: Tokens.spacing.large
 
-                    StyledText {
+                    MaterialIcon {
+                        text: ShellUpdater.state === "error" ? "error" : ShellUpdater.state === "done" ? "check_circle" : ShellUpdater.busy ? "sync" : root.upToDate ? "check_circle" : ShellUpdater.behind > 0 ? "system_update" : "update"
+                        color: ShellUpdater.state === "error" ? Colours.palette.m3error : root.upToDate || ShellUpdater.state === "done" ? Colours.palette.m3tertiary : Colours.palette.m3primary
+                        fontStyle: Tokens.font.icon.extraLarge
+                    }
+
+                    ColumnLayout {
                         Layout.fillWidth: true
-                        text: {
-                            if (ShellUpdater.state === "checking")
-                                return Tr.tr("Checking for updates...");
-                            if (ShellUpdater.state === "installing")
-                                return Tr.tr("Updating...");
-                            if (ShellUpdater.state === "done")
-                                return Tr.tr("Updated. Restarting the shell...");
-                            if (ShellUpdater.state === "error")
-                                return Tr.tr("Something went wrong");
-                            if (!ShellUpdater.checked)
-                                return Tr.tr("Not checked yet");
-                            if (ShellUpdater.behind === 0)
-                                return Tr.tr("You are up to date");
-                            return ShellUpdater.behind === 1 ? Tr.tr("1 update available") : Tr.tr("%1 updates available").arg(ShellUpdater.behind);
+                        spacing: 2
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: {
+                                if (ShellUpdater.state === "checking")
+                                    return Tr.tr("Checking for updates...");
+                                if (ShellUpdater.state === "installing")
+                                    return Tr.tr("Updating...");
+                                if (ShellUpdater.state === "done")
+                                    return Tr.tr("Updated. Restarting the shell...");
+                                if (ShellUpdater.state === "error")
+                                    return Tr.tr("Something went wrong");
+                                if (!ShellUpdater.checked)
+                                    return Tr.tr("Not checked yet");
+                                if (ShellUpdater.behind === 0)
+                                    return Tr.tr("You are up to date");
+                                return ShellUpdater.behind === 1 ? Tr.tr("1 update available") : Tr.tr("%1 updates available").arg(ShellUpdater.behind);
+                            }
+                            font: Tokens.font.title.small
+                            elide: Text.ElideRight
                         }
-                        font: Tokens.font.title.small
-                        elide: Text.ElideRight
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: ShellUpdater.state === "error" ? ShellUpdater.errorText : ShellUpdater.state === "installing" ? ShellUpdater.currentStep : ShellUpdater.head ? Tr.tr("On %1 at %2, tracking %3").arg(ShellUpdater.localBranch).arg(ShellUpdater.head).arg(ShellUpdater.branch) : ShellUpdater.repoPath
+                            color: ShellUpdater.state === "error" ? Colours.palette.m3error : Colours.palette.m3outline
+                            font: Tokens.font.label.small
+                            wrapMode: Text.Wrap
+                        }
                     }
 
-                    StyledText {
-                        Layout.fillWidth: true
-                        text: ShellUpdater.state === "error" ? ShellUpdater.errorText : ShellUpdater.state === "installing" ? ShellUpdater.currentStep : ShellUpdater.head ? Tr.tr("On %1 at %2, tracking %3").arg(ShellUpdater.localBranch).arg(ShellUpdater.head).arg(ShellUpdater.branch) : ShellUpdater.repoPath
-                        color: ShellUpdater.state === "error" ? Colours.palette.m3error : Colours.palette.m3outline
-                        font: Tokens.font.label.small
-                        wrapMode: Text.Wrap
+                    TextButton {
+                        text: Tr.tr("Check")
+                        type: TextButton.Tonal
+                        disabled: ShellUpdater.busy
+                        onClicked: ShellUpdater.check()
+                    }
+
+                    TextButton {
+                        text: Tr.tr("Install")
+                        type: TextButton.Filled
+                        disabled: ShellUpdater.busy || ShellUpdater.state === "done" || ShellUpdater.behind === 0 || !ShellUpdater.checked
+                        onClicked: {
+                            if (ShellUpdater.dirty)
+                                root.askingAboutChanges = true;
+                            else
+                                ShellUpdater.install("no");
+                        }
                     }
                 }
 
-                TextButton {
-                    text: Tr.tr("Check")
-                    type: TextButton.Tonal
-                    disabled: ShellUpdater.busy
-                    onClicked: ShellUpdater.check()
-                }
+                // One segment per step of the update, filled in as each one finishes
+                RowLayout {
+                    id: stepBar
 
-                TextButton {
-                    text: Tr.tr("Install")
-                    type: TextButton.Filled
-                    disabled: ShellUpdater.busy || ShellUpdater.state === "done" || ShellUpdater.behind === 0 || !ShellUpdater.checked
-                    onClicked: {
-                        if (ShellUpdater.dirty)
-                            root.askingAboutChanges = true;
-                        else
-                            ShellUpdater.install("no");
+                    Layout.fillWidth: true
+                    visible: ShellUpdater.stage >= 0 && ShellUpdater.state !== "idle" && ShellUpdater.state !== "checking"
+                    spacing: Tokens.spacing.small
+
+                    Repeater {
+                        model: [Tr.tr("Pull"), Tr.tr("Build"), Tr.tr("Install"), Tr.tr("Restart")]
+
+                        ColumnLayout {
+                            id: segment
+
+                            required property string modelData
+                            required property int index
+
+                            readonly property bool failed: ShellUpdater.state === "error" && ShellUpdater.failedStage === index
+                            readonly property bool finished: index < ShellUpdater.stage
+                            readonly property bool active: !failed && index === ShellUpdater.stage && ShellUpdater.state !== "error"
+
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            // the top, so a label with an icon cannot push its bar out of line
+                            Layout.alignment: Qt.AlignTop
+                            spacing: Tokens.spacing.extraSmall
+
+                            StyledRect {
+                                Layout.fillWidth: true
+                                implicitHeight: 6
+                                radius: Tokens.rounding.full
+                                color: segment.failed ? Colours.palette.m3error : segment.finished || segment.active ? Colours.palette.m3primary : Colours.palette.m3secondaryContainer
+
+                                // the running step breathes, so the bar shows something is still happening
+                                SequentialAnimation on opacity {
+                                    running: segment.active
+                                    loops: Animation.Infinite
+                                    onRunningChanged: if (!running) parent.opacity = 1
+
+                                    NumberAnimation {
+                                        to: 0.35
+                                        duration: 700
+                                        easing.type: Easing.InOutSine
+                                    }
+                                    NumberAnimation {
+                                        to: 1
+                                        duration: 700
+                                        easing.type: Easing.InOutSine
+                                    }
+                                }
+                            }
+
+                            RowLayout {
+                                spacing: Tokens.spacing.extraSmall / 2
+
+                                MaterialIcon {
+                                    // no taller than the label, so a ticked step's label stays in line with the rest
+                                    Layout.preferredHeight: stepLabel.implicitHeight
+                                    verticalAlignment: Text.AlignVCenter
+                                    visible: segment.finished || segment.failed
+                                    text: segment.failed ? "close" : "check"
+                                    color: segment.failed ? Colours.palette.m3error : Colours.palette.m3primary
+                                    fontStyle: Tokens.font.icon.small
+                                }
+
+                                StyledText {
+                                    id: stepLabel
+
+                                    text: segment.modelData
+                                    color: segment.failed ? Colours.palette.m3error : segment.finished || segment.active ? Colours.palette.m3onSurface : Colours.palette.m3outline
+                                    font: Tokens.font.label.small
+                                }
+                            }
+                        }
                     }
                 }
             }
