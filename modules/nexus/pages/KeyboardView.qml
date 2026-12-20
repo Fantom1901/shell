@@ -44,7 +44,6 @@ ColumnLayout {
         }
 
         SegmentedBar {
-            implicitWidth: 180
             segmentHeight: 30
             currentIndex: root.sizes.indexOf(root.size)
             model: root.sizes.map(s => ({

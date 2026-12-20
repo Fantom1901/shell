@@ -38,9 +38,6 @@ PageBase {
         SegmentedBar {
             Layout.alignment: Qt.AlignHCenter
             Layout.bottomMargin: Tokens.spacing.large
-            // The bar splits itself into equal segments and does not grow for its labels, so the
-            // default 240 left "Keyboard" running over its own pill
-            implicitWidth: 340
             visible: Keybinds.available
             currentIndex: root.views.indexOf(root.view)
             model: [

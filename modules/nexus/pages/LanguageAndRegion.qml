@@ -103,7 +103,8 @@ PageBase {
                     // "default" is the catalog-less built-in text, so it gets a name of its own
                     readonly property string nativeName: {
                         const locale = Qt.locale(modelData);
-                        return locale.name === "C" ? modelData : locale.nativeLanguageName || locale.name;
+                        const raw = locale.name === "C" ? modelData : locale.nativeLanguageName || locale.name;
+                        return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "";
                     }
 
                     text: modelData === "default" ? Tr.tr("Default") : nativeName
