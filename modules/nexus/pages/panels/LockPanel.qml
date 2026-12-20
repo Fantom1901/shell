@@ -221,6 +221,21 @@ PageBase {
             onMoved: v => GlobalConfig.lock.hideIdleDelay = v
         }
 
+        // Sign in
+        SectionHeader {
+            text: Tr.tr("Sign in")
+        }
+
+        ToggleRow {
+            first: true
+            last: true
+            // SEARCH: auto submit enter password login unlock
+            text: Tr.tr("Sign in automatically")
+            subtext: Tr.tr("Start checking the password after you stop typing, without pressing Enter")
+            checked: GlobalConfig.lock.autoSubmitPassword
+            onToggled: GlobalConfig.lock.autoSubmitPassword = checked
+        }
+
         // Profile picture
         SectionHeader {
             text: Tr.tr("Profile picture")

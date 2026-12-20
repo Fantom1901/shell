@@ -1349,6 +1349,15 @@ QtObject {
             page: "panels",
             path: [14],
             title: Tr.tr("Lock screen"),
+            section: Tr.tr("Sign in"),
+            label: Tr.tr("Sign in automatically"),
+            subtext: Tr.tr("Start checking the password after you stop typing, without pressing Enter"),
+            keywords: "auto submit enter password login unlock"
+        },
+        {
+            page: "panels",
+            path: [14],
+            title: Tr.tr("Lock screen"),
             section: Tr.tr("Greeting"),
             label: Tr.tr("Layout")
         },
