@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Models
 import Caelestia.Scheme
 import qs.components
 import qs.services
@@ -35,6 +36,8 @@ PageBase {
             label: Tr.tr("Profile picture")
             subtext: Tr.tr("Shown on the dashboard and the lock screen")
             targetPath: `${Paths.home}/.face`
+            // The dashboard and the lock screen play a video profile picture, so one can be chosen here
+            filters: FileSystemModel.Images | FileSystemModel.Videos
             fallbackIcon: "person"
         }
 
@@ -72,7 +75,6 @@ PageBase {
         AssetRow {
             first: true
             previewAnimated: true
-            filters: Images.validImageExtensions.concat(["gif"])
             label: Tr.tr("Session screen gif")
             subtext: Tr.tr("Played on the power menu")
             option: "sessionGif"
@@ -86,7 +88,6 @@ PageBase {
         AssetRow {
             last: true
             previewAnimated: true
-            filters: Images.validImageExtensions.concat(["gif"])
             label: Tr.tr("Media gif")
             subtext: Tr.tr("Played on the dashboard's media tab")
             option: "mediaGif"

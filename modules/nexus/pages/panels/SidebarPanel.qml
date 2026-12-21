@@ -183,12 +183,7 @@ PageBase {
             FileDialog {
                 id: folderDialog
 
-                cwd: {
-                    const folder = Paths.musicdir.replace(/\/+$/, "");
-                    if (folder === Paths.home || folder.startsWith(`${Paths.home}/`))
-                        return ["Home", ...folder.slice(Paths.home.length).split("/").filter(p => p)];
-                    return ["", ...folder.split("/").filter(p => p)];
-                }
+                initialDir: (Paths.musicdir || Paths.home).replace(/\/+$/, "").split("/")
                 title: Tr.tr("Select the music folder")
                 folderMode: true
                 onAccepted: path => GlobalConfig.paths.musicDir = path

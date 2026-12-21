@@ -90,8 +90,7 @@ PageBase {
             id: importDialog
 
             title: Tr.tr("Choose a config archive")
-            filterLabel: Tr.tr("Config archives")
-            filters: ["gz", "tgz"]
+            nameFilters: ["*.gz", "*.tgz"]
             onAccepted: path => {
                 root.pendingImport = path;
                 ConfigTransfer.reset();

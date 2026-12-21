@@ -68,8 +68,7 @@ PageBase {
                     id: browseDialog
 
                     title: Tr.tr("Select a wallpaper")
-                    filterLabel: Tr.tr("Images & videos")
-                    filters: Images.validImageExtensions.concat(WallpaperModes.videoExtensions)
+                    filters: FileSystemModel.Images | FileSystemModel.Videos
                     onAccepted: path => {
                         Wallpapers.setWallpaper(path, root.nState.screen?.name ?? "");
                         root.nState.closeSubPage();

@@ -224,9 +224,8 @@ WidgetCard {
         id: photoDialog
 
         title: Tr.tr("Add a photo")
-        filterLabel: Tr.tr("Image files")
-        filters: Images.validImageExtensions
-        cwd: (GlobalConfig.background.desktopWidgets.photoDir || "").split("/")
+        filters: FileSystemModel.Images
+        initialDir: (Paths.absolutePath(GlobalConfig.background.desktopWidgets.photoDir || "") || Paths.home).replace(/\/+$/, "").split("/")
         onAccepted: path => photo.addPhoto(path)
     }
 

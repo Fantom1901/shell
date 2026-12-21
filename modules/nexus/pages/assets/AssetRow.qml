@@ -4,6 +4,8 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Models
+import Caelestia.Multimedia
 import Caelestia.Scheme
 import qs.components
 import qs.components.controls
@@ -43,7 +45,10 @@ ConnectedRect {
 
     // Animated assets are previewed with an animated image
     property bool previewAnimated
-    property list<string> filters: Images.validImageExtensions
+    // Which files the dialog accepts, as FileSystemModel filter flags. Allowing videos also previews
+    // through a Visual, which plays them; only the profile picture takes videos
+    property int filters: FileSystemModel.Images
+    readonly property bool allowsVideos: (root.filters & FileSystemModel.Videos) !== 0
     // Shown in place of the preview when there is no image to show. Assets the shell
     // always ships with are missing rather than unset, but a profile picture can simply
     // not be there yet, so it gets a friendlier icon.
@@ -81,6 +86,8 @@ ConnectedRect {
     // Covers both the missing (empty path) and unreadable cases. Only the image in use
     // is given a source, so there is only ever one status to look at.
     readonly property bool previewFailed: {
+        if (root.allowsVideos)
+            return !visualPreview.ready;
         const status = root.previewAnimated ? animatedPreview.status : staticPreview.status;
         return status === Image.Error || status === Image.Null;
     }
@@ -183,17 +190,9 @@ ConnectedRect {
     FileDialog {
         id: dialog
 
-        // The dialog's path is a list of folder names under either "Home" or the root
-        cwd: {
-            const folder = root.startFolder.replace(/\/+$/, "");
-            if (!folder)
-                return ["Home"];
-            if (folder === Paths.home || folder.startsWith(`${Paths.home}/`))
-                return ["Home", ...folder.slice(Paths.home.length).split("/").filter(p => p)];
-            return ["", ...folder.split("/").filter(p => p)];
-        }
-        title: Tr.tr("Choose an image")
-        filterLabel: Tr.tr("Image files")
+        // The dialog's path is the folder split into its parts, the first being empty for the root
+        initialDir: (Paths.absolutePath(root.startFolder) || Paths.home).replace(/\/+$/, "").split("/")
+        title: root.allowsVideos ? Tr.tr("Choose an image or video") : Tr.tr("Choose an image")
         filters: root.filters
         onAccepted: path => root.choose(path)
     }
@@ -225,11 +224,11 @@ ConnectedRect {
                 id: staticPreview
 
                 anchors.fill: parent
-                visible: !root.previewAnimated
+                visible: !root.previewAnimated && !root.allowsVideos
                 asynchronous: true
                 fillMode: Image.PreserveAspectFit
                 sourceSize: Qt.size(Tokens.padding.extraExtraLarge * 2, Tokens.padding.extraExtraLarge * 2)
-                source: root.previewAnimated ? "" : root.preview
+                source: root.previewAnimated || root.allowsVideos ? "" : root.preview
             }
 
             AnimatedImage {
@@ -240,6 +239,17 @@ ConnectedRect {
                 asynchronous: true
                 fillMode: Image.PreserveAspectFit
                 source: root.previewAnimated ? root.preview : ""
+            }
+
+            // A profile picture can be a video, which only a Visual plays
+            Visual {
+                id: visualPreview
+
+                anchors.fill: parent
+                visible: root.allowsVideos
+                fillMode: VisualSource.PreserveAspectFit
+                playing: true
+                source: root.allowsVideos ? `${root.preview}` : ""
             }
 
             MaterialIcon {

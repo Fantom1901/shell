@@ -626,19 +626,14 @@ PageBase {
                 TextButton {
                     text: Tr.tr("Browse")
                     type: TextButton.Tonal
-                    onClicked: {
-                        const home = Paths.home + "/";
-                        const path = ShellUpdater.repoPath;
-                        const rel = path.startsWith(home) ? path.slice(home.length).split("/").filter(x => x) : [];
-                        repoDialog.cwd = ["Home", ...rel];
-                        repoDialog.open();
-                    }
+                    onClicked: repoDialog.open()
                 }
             }
 
             FileDialog {
                 id: repoDialog
 
+                initialDir: (ShellUpdater.repoPath || Paths.home).replace(/\/+$/, "").split("/")
                 title: Tr.tr("Select the shell's checkout folder")
                 folderMode: true
                 onAccepted: path => {

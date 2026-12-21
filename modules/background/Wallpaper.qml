@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Models
 import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
@@ -61,8 +62,7 @@ Item {
                             id: dialog
 
                             title: Tr.tr("Select a wallpaper")
-                            filterLabel: Tr.tr("Image files")
-                            filters: Images.validImageExtensions
+                            filters: FileSystemModel.Images
                             onAccepted: path => Wallpapers.setWallpaper(path, root.screen.name)
                         }
 
