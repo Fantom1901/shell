@@ -194,7 +194,7 @@ PageBase {
             // SEARCH: opacity translucent see through
             text: Tr.tr("Transparency")
             // TRANSLATORS: %1/%2 = opacity values from 0 to 1 for the base surface and layered surfaces
-            subtext: Tr.tr("Base %1, layers %2").arg(Tokens.transparency.base).arg(Tokens.transparency.layers)
+            subtext: Tr.tr("Base %1, layers %2").arg(Colours.transparency.base).arg(Colours.transparency.layers)
             checked: Tokens.transparency.enabled
             onToggled: GlobalConfig.appearance.transparency.enabled = checked
         }

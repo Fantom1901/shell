@@ -194,7 +194,8 @@ WlSessionLockSurface {
                 anchors.fill: parent
                 color: Colours.palette.surface
                 radius: parent.radius
-                opacity: Tokens.transparency.enabled ? Tokens.transparency.base : 1
+                // NOTE(fork): the effective transparency, solid with blur off and less see-through in light mode
+                opacity: Colours.transparency.enabled ? Colours.transparency.base : 1
 
                 layer.enabled: true
                 layer.effect: MultiEffect {

@@ -34,7 +34,7 @@ Singleton {
 
             // NOTE(fork): a window sits over other windows rather than the wallpaper, and in light mode
             // the usually darker apps behind it came through as smudges, so it is close to solid there
-            color: (Colours.mode === Colours.Light) && Tokens.transparency.enabled ? Qt.alpha(Colours.palette.surface, Math.max(Tokens.transparency.base, 0.94)) : Colours.tPalette.surface
+            color: (Colours.mode === Colours.Light) && Colours.transparency.enabled ? Qt.alpha(Colours.palette.surface, Math.max(Colours.transparency.base, 0.94)) : Colours.tPalette.surface
             surfaceFormat.opaque: false
 
             onVisibleChanged: {
