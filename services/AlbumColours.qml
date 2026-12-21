@@ -8,9 +8,9 @@ import qs.services
 import qs.utils
 
 // NOTE(fork): the shell's colours follow the album art of whatever is playing. A scheme is worked
-// out from the cover the same way one is from a wallpaper (`caelestia wallpaper -p`, in the current
-// light or dark mode), and laid over the wallpaper's while music plays - the shell's own panels only,
-// nothing is written to the saved scheme, so apps, the terminal and Hyprland keep the wallpaper's
+// out from the cover the same way a dynamic one is from a wallpaper (Colours.loadAlbum, in the
+// current mode and dynamic variant), and laid over the scheme's while music plays - the shell's own
+// panels only, nothing is committed, so apps, the terminal and Hyprland keep the real scheme's
 // colours and everything goes back to them a few seconds after playback stops.
 //
 // Off until switched on, in Nexus under Wallpaper & style or with
@@ -31,8 +31,6 @@ Singleton {
 
     // The art the palette currently laid over the shell was made from, or "" while none is
     property string appliedArt
-    // Schemes already worked out, by art, so going back to a track does not ask again
-    property var schemes: ({})
 
     readonly property string cacheDir: `${Paths.cache}/album-colours`
 
@@ -57,53 +55,46 @@ Singleton {
         }
         releaseTimer.stop();
 
-        const key = `${root.art}\n${(Colours.mode === Colours.Light) ? "light" : "dark"}`;
-        if (root.schemes[key]) {
-            root.apply(root.art, root.schemes[key]);
+        if (root.art === root.appliedArt)
             return;
-        }
-        if (genProc.running) {
-            genProc.again = true;
-            return;
-        }
 
         let src = root.art;
         if (src.startsWith("file://"))
             src = Paths.toLocalFile(src);
-        if (!src.startsWith("/") && !/^https?:\/\//.test(src))
+        if (src.startsWith("/")) {
+            root.apply(root.art, src);
+            return;
+        }
+        if (!/^https?:\/\//.test(src))
             return;
 
-        genProc.art = root.art;
-        genProc.key = key;
-        // A remote cover is fetched into the cache first: the scheme generator wants a file
-        genProc.command = ["sh", "-c", 'src=$1; out=$2; case "$src" in http://*|https://*) mkdir -p "${out%/*}" && curl -fsSL -m 10 -o "$out" "$src" || exit 1; src=$out;; esac; exec caelestia wallpaper -N -p "$src"', "sh", src, `${root.cacheDir}/cover-${Qt.md5(root.art)}`];
-        genProc.running = true;
+        if (fetchProc.running) {
+            fetchProc.again = true;
+            return;
+        }
+
+        // A remote cover is fetched into the cache first: the scheme generator wants a file. Colours
+        // caches the analysis by path, so going back to a track does not work it out again
+        fetchProc.art = root.art;
+        fetchProc.out = `${root.cacheDir}/cover-${Qt.md5(root.art)}`;
+        fetchProc.command = ["sh", "-c", 'src=$1; out=$2; [ -s "$out" ] && exit 0; mkdir -p "${out%/*}" && curl -fsSL -m 10 -o "$out.part" "$src" && mv "$out.part" "$out"', "sh", src, fetchProc.out];
+        fetchProc.running = true;
     }
 
-    function apply(art: string, data: string): void {
-        Colours.loadAlbum(data);
-        Colours.albumActive = true;
+    function apply(art: string, path: string): void {
+        Colours.loadAlbum(path);
         root.appliedArt = art;
     }
 
     function clear(): void {
         releaseTimer.stop();
-        Colours.albumActive = false;
+        Colours.clearAlbum();
         root.appliedArt = "";
     }
 
     onArtChanged: debounce.restart()
     onPlayingChanged: debounce.restart()
     onEnabledChanged: debounce.restart()
-
-    // The mode switched while an album's colours were up: they are worked out again in the new one
-    Connections {
-        function onCurrentLightChanged(): void {
-            debounce.restart();
-        }
-
-        target: Colours
-    }
 
     Timer {
         id: debounce
@@ -121,31 +112,17 @@ Singleton {
     }
 
     Process {
-        id: genProc
+        id: fetchProc
 
         property string art
-        property string key
+        property string out
         property bool again
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const out = text.trim();
-                if (!out.startsWith("{"))
-                    return;
-                try {
-                    JSON.parse(out);
-                } catch (e) {
-                    return;
-                }
-                const s = Object.assign({}, root.schemes);
-                s[genProc.key] = out;
-                root.schemes = s;
-                // Still the track this was for, and still wanted
-                if (root.enabled && root.playing && root.art === genProc.art)
-                    root.apply(genProc.art, out);
-            }
+        onExited: (code, status) => {
+            // Still the track this was for, and still wanted
+            if (code === 0 && root.enabled && root.playing && root.art === fetchProc.art)
+                root.apply(fetchProc.art, fetchProc.out);
         }
-
         onRunningChanged: {
             if (!running && again) {
                 again = false;
