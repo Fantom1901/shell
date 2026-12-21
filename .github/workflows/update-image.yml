@@ -54,7 +54,7 @@ jobs:
               pacman -Rns --noconfirm yay-bin && \
               sed -i '/builder ALL=(ALL) NOPASSWD:ALL/d' /etc/sudoers && \
               userdel -r builder && \
-              git clone --quiet https://github.com/cykler-caelestia/lib.git /tmp/caelestia-lib && \
+              cd / && git clone --quiet https://github.com/cykler-caelestia/lib.git /tmp/caelestia-lib && \
               cmake -S /tmp/caelestia-lib -B /tmp/caelestia-lib/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr && \
               cmake --build /tmp/caelestia-lib/build && \
               cmake --install /tmp/caelestia-lib/build && \
