@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.I18n
 import Caelestia.Scheme
 import qs.components
 import qs.components.controls
@@ -18,14 +19,14 @@ ColumnLayout {
         Layout.margins: Tokens.padding.medium
 
         StyledText {
-            text: qsTr("Monitors")
+            text: Tr.tr("Monitors")
             font: Tokens.font.title.large
             Layout.fillWidth: true
         }
 
         IconTextButton {
             icon: "info"
-            text: qsTr("Identify")
+            text: Tr.tr("Identify")
             onClicked: Monitors.identify()
         }
     }
@@ -145,7 +146,7 @@ ColumnLayout {
                             spacing: Tokens.spacing.small
 
                             StyledText {
-                                text: qsTr("Refresh Rate")
+                                text: Tr.tr("Refresh Rate")
                                 Layout.fillWidth: true
                             }
 
@@ -166,7 +167,7 @@ ColumnLayout {
                             spacing: Tokens.spacing.small
 
                             StyledText {
-                                text: qsTr("Rotation")
+                                text: Tr.tr("Rotation")
                                 Layout.fillWidth: true
                             }
 
@@ -212,7 +213,7 @@ ColumnLayout {
                             spacing: Tokens.spacing.small
 
                             StyledText {
-                                text: qsTr("Position relative to:")
+                                text: Tr.tr("Position relative to:")
                                 Layout.fillWidth: true
                             }
 
