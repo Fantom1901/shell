@@ -43,7 +43,7 @@ PageBase {
             // SEARCH: material you dynamic accent colour scheme
             text: Tr.tr("Use colours from wallpaper")
             subtext: Tr.tr("Derive the colour scheme from the current wallpaper")
-            checked: Colours.scheme === "dynamic"
+            checked: Colours.dynamic
             onToggled: Schemes.setDynamic(checked)
         }
 
@@ -76,13 +76,36 @@ PageBase {
             }
         }
 
+        // NOTE(fork): the dynamic schemes' surface styles and variants only apply while one is in use, so they
+        // only show then. Picking a variant while a static scheme is in use would switch to the dynamic one
+        // Dynamic style
+        SectionHeader {
+            visible: Colours.dynamic
+            text: Tr.tr("Dynamic style")
+        }
+
+        Repeater {
+            model: Colours.dynamic ? Schemes.dynamicStyles : []
+
+            VariantRow {
+                required property var modelData
+                required property int index
+
+                first: index === 0
+                last: index === Schemes.dynamicStyles.length - 1
+                variant: modelData
+                style: true
+            }
+        }
+
         // Scheme variant
         SectionHeader {
+            visible: Colours.dynamic
             text: Tr.tr("Scheme variant")
         }
 
         Repeater {
-            model: Schemes.variants
+            model: Colours.dynamic ? Schemes.variants : []
 
             VariantRow {
                 required property var modelData

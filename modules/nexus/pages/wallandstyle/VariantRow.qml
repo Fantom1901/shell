@@ -6,18 +6,25 @@ import qs.components
 import qs.services
 import qs.modules.nexus.common
 
-// NOTE(fork): a selectable Material 3 scheme variant. Moved from the launcher's variant picker.
+// NOTE(fork): a selectable Material 3 scheme variant (a dynamic scheme's flavour), or with `style`
+// set, one of the dynamic schemes themselves. Moved from the launcher's variant picker.
 ConnectedRect {
     id: root
 
     required property var variant
-    readonly property bool current: root.variant.variant === Colours.variant
+    property bool style
+    readonly property bool current: Colours.dynamic && (root.style ? root.variant.scheme === Colours.scheme : root.variant.variant === Colours.flavour)
 
     Layout.fillWidth: true
     implicitHeight: rowLayout.implicitHeight + rowLayout.anchors.margins * 2
 
     StateLayer {
-        onClicked: Schemes.setVariant(root.variant.variant)
+        onClicked: {
+            if (root.style)
+                Schemes.setDynamicStyle(root.variant.scheme);
+            else
+                Schemes.setVariant(root.variant.variant);
+        }
     }
 
     RowLayout {
@@ -48,6 +55,7 @@ ConnectedRect {
 
             StyledText {
                 Layout.fillWidth: true
+                visible: text !== ""
                 text: root.variant.description
                 color: Colours.palette.outline
                 font: Tokens.font.label.small

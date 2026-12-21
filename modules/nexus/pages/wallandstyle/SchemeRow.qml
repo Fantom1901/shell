@@ -17,6 +17,15 @@ ConnectedRect {
     Layout.fillWidth: true
     implicitHeight: rowLayout.implicitHeight + rowLayout.anchors.margins * 2
 
+    // The scheme's colours for the preview, in the current mode where the flavour has it
+    SchemeOpener {
+        id: opener
+
+        name: root.scheme.name
+        flavour: root.scheme.flavour
+        mode: root.scheme.modes.includes(Colours.mode) ? Colours.mode : root.scheme.modes[0]
+    }
+
     StateLayer {
         onClicked: Schemes.setScheme(root.scheme.name, root.scheme.flavour)
     }
@@ -36,9 +45,9 @@ ConnectedRect {
             implicitWidth: Tokens.padding.extraExtraLarge
             implicitHeight: Tokens.padding.extraExtraLarge
 
-            color: `#${root.scheme.colours.surface}`
+            color: opener.palette.surface
             border.width: 1
-            border.color: Qt.alpha(`#${root.scheme.colours.outline}`, 0.5)
+            border.color: Qt.alpha(opener.palette.outline, 0.5)
             radius: Tokens.rounding.full
 
             Item {
@@ -55,7 +64,7 @@ ConnectedRect {
                     anchors.right: parent.right
 
                     implicitWidth: preview.implicitWidth
-                    color: `#${root.scheme.colours.primary}`
+                    color: opener.palette.primary
                     radius: Tokens.rounding.full
                 }
             }
