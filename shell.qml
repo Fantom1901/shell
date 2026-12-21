@@ -98,6 +98,9 @@ ShellRoot {
     // NOTE(fork): the festive plugins' layer above windows; before Drawers so the panels stay over it
     Festive {}
     Drawers {}
+    // NOTE(fork): the shell's own entry points to upstream's region picker, and the preview a
+    // screenshot gets afterwards; see modules/areapicker
+    AreaPicker {}
     // NOTE(fork): click a window to force quit it; see modules/forcequit
     ForceQuit {}
     // NOTE(fork): the strip over a mirrored phone's window; see modules/mirrorbar

@@ -23,6 +23,12 @@ Singleton {
     // NOTE(fork): asks modules/areapicker/AreaPicker.qml to open the screenshot picker, for the
     // things that are not the screenshot keybinds themselves (the hot corners)
     signal screenshotRequested(bool freeze)
+    // NOTE(fork): asks modules/areapicker/AreaPicker.qml to have a region of the screen picked and
+    // hand a capture of it to one of the region tools in assets/ (ocr, lens, qrscan)
+    signal regionToolRequested(string tool, list<string> args)
+    // NOTE(fork): a screenshot taken through the lib IPC (daemons/IpcReceiver.qml), for
+    // modules/areapicker/AreaPicker.qml to copy and preview like one of its own
+    signal screenshotTaken(string path)
 
     function lockSession(): void {
         lockRequested();
@@ -30,6 +36,10 @@ Singleton {
 
     function openScreenshot(freeze: bool): void {
         screenshotRequested(freeze);
+    }
+
+    function runRegionTool(tool: string, args: list<string>): void {
+        regionToolRequested(tool, args);
     }
 
     function anySidebarOpen(): bool {

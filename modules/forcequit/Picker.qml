@@ -14,7 +14,7 @@ import qs.components.effects
 import qs.services
 
 // One screen's worth of the force quit picker (see ForceQuit.qml). Finds the window under the
-// cursor the same way the screenshot picker does (modules/areapicker/Picker.qml)
+// cursor the same way the screenshot picker does (modules/overlays/RegionClients.qml)
 MouseArea {
     id: root
 

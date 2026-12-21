@@ -10,6 +10,7 @@ import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Scheme
 import qs.components
+import qs.components.annotation
 import qs.components.containers
 import qs.components.controls
 import qs.components.effects
@@ -19,9 +20,11 @@ import qs.utils
 // NOTE(fork): the preview shown once a screenshot has been captured.
 //
 // The capture is already on the clipboard by the time this appears, so the preview
-// only exists to offer a short window in which the capture can be edited or saved.
-// If that window passes without either, the temporary file is cleared and the
-// clipboard keeps the image.
+// only exists to offer a short window in which the capture can be annotated or saved.
+// If that window passes without either, the preview goes away and the clipboard keeps
+// the image. The capture itself sits in the screenshot cache shared with the CLI
+// (~/.cache/caelestia/screenshots), which keeps its own size in check, so there is no
+// temporary file to clear.
 StyledWindow {
     id: root
 
@@ -48,18 +51,14 @@ StyledWindow {
         enterAnim.restart();
     }
 
-    // Put the preview away and clear the capture's temporary file.
+    // Put the preview away.
     function dismiss(): void {
         countdown.stop();
         root.visible = false;
-
-        if (root.capturePath)
-            CUtils.deleteFile(Qt.resolvedUrl(root.capturePath));
-
         root.capturePath = "";
     }
 
-    // Hand the capture to the editor, which takes over its temporary file.
+    // Open the capture in the annotation window.
     function edit(): void {
         const path = root.capturePath;
         if (!path)
@@ -71,12 +70,12 @@ StyledWindow {
         // Parented to a plain object rather than this window, so it outlives the
         // next capture taking the preview over.
         editorComp.createObject(editorParent, {
-            capturePath: path,
+            file: path,
             screen: root.screen
         });
     }
 
-    // Write a copy of the capture to the desktop, leaving the original for the editor.
+    // Write a copy of the capture to the desktop.
     function saveToDesktop(): void {
         if (!root.capturePath || saveProcess.running)
             return;
@@ -113,10 +112,46 @@ StyledWindow {
         id: editorParent
     }
 
+    // Upstream's annotation window. Saving writes the annotated capture to the desktop, the
+    // same place the preview's own save button puts it; copying puts it on the clipboard.
     Component {
         id: editorComp
 
-        ScreenshotEditor {}
+        AnnotationWindow {
+            id: editor
+
+            onSaved: path => {
+                editorSave.savePath = `${Paths.desktop}/Screenshot ${Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss")}.png`;
+                editorSave.command = ["sh", "-c", "mkdir -p \"$1\" && cp -- \"$2\" \"$3\"", "sh", Paths.desktop, path, editorSave.savePath];
+                editorSave.running = true;
+            }
+            onCopied: {
+                Toaster.toast(Tr.tr("Screenshot copied"), Tr.tr("The edited screenshot is on the clipboard"), "content_copy", Toast.Success);
+                destroy();
+            }
+            onFailed: {
+                Toaster.toast(Tr.tr("Failed to save screenshot"), "", "error", Toast.Error);
+                destroy();
+            }
+            onCancelled: {
+                if (!editorSave.running)
+                    destroy();
+            }
+
+            Process {
+                id: editorSave
+
+                property string savePath
+
+                onExited: code => { // qmllint disable signal-handler-parameters
+                    if (code === 0)
+                        Toaster.toast(Tr.tr("Screenshot saved"), Paths.shortenHome(savePath), "save", Toast.Success);
+                    else
+                        Toaster.toast(Tr.tr("Failed to save screenshot"), Paths.shortenHome(savePath), "error", Toast.Error);
+                    editor.destroy();
+                }
+            }
+        }
     }
 
     // Drains the countdown bar and discards the capture once it runs out. Stopping
@@ -135,8 +170,7 @@ StyledWindow {
     Process {
         id: saveProcess
 
-        // The desktop directory is not guaranteed to exist, and the copy is left
-        // behind so the capture can still be sent to the editor afterwards.
+        // The desktop directory is not guaranteed to exist.
         onExited: code => { // qmllint disable signal-handler-parameters
             if (code !== 0) {
                 Toaster.toast(Tr.tr("Failed to save screenshot"), Paths.shortenHome(root.savePath), "error", Toast.Error);
@@ -251,7 +285,7 @@ StyledWindow {
                 color: Colours.palette.primary
             }
 
-            // Tapping the capture opens it in the editor, the same as the edit button.
+            // Tapping the capture opens it for annotating, the same as the edit button.
             StateLayer {
                 onClicked: root.edit()
             }
@@ -299,7 +333,7 @@ StyledWindow {
                 }
             }
 
-            // Opens the capture in the editor, leaving the temporary file to it.
+            // Opens the capture for annotating.
             IconButton {
                 Layout.alignment: Qt.AlignVCenter
                 icon: "edit"
