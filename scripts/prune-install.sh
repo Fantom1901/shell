@@ -33,9 +33,15 @@ if [[ -z "$qsconf" || -z "$qmlmod" || $(wc -l <"$manifest") -lt 100 ]]; then
     exit 1
 fi
 
+# Modules the shell used to ship under Caelestia/ and no longer does. The Caelestia/ directory is
+# shared - caelestia-lib installs Caelestia.Ipc there - so a module directory the install did not
+# write is only removed when it is named here
+retired_modules=(Images)
+
 removed=0
-for dir in "$qsconf" "$qmlmod"; do
-    [[ -d "$dir" ]] || continue
+prune_dir() {
+    local dir=$1 file
+    [[ -d "$dir" ]] || return 0
     while IFS= read -r -d '' file; do
         if ! grep -qxF -- "$file" "$manifest"; then
             rm -f -- "$file"
@@ -43,6 +49,28 @@ for dir in "$qsconf" "$qmlmod"; do
         fi
     done < <(find "$dir" \( -type f -o -type l \) -print0)
     find "$dir" -mindepth 1 -type d -empty -delete
+}
+
+# The Quickshell config is the shell's alone
+prune_dir "$qsconf"
+
+# In Caelestia/, only what the shell installs: its own files at the top, the module directories
+# this install wrote into, and the retired ones
+while IFS= read -r -d '' file; do
+    if ! grep -qxF -- "$file" "$manifest"; then
+        rm -f -- "$file"
+        removed=$((removed + 1))
+    fi
+done < <(find "$qmlmod" -maxdepth 1 \( -type f -o -type l \) -print0)
+for sub in "$qmlmod"/*/; do
+    sub=${sub%/}
+    name=${sub##*/}
+    if grep -q -- "^$sub/" "$manifest"; then
+        prune_dir "$sub"
+    elif [[ " ${retired_modules[*]} " == *" $name "* ]]; then
+        rm -rf -- "$sub"
+        removed=$((removed + 1))
+    fi
 done
 
 echo "prune-install: removed $removed file(s) the shell no longer installs"
