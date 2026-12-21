@@ -13,6 +13,7 @@ qml_module(caelestia-models
         notifgroupindex.cpp
         notifpopups.cpp
         notifstore.cpp
+        notiflegacyimport.cpp
     LIBRARIES
         caelestia-util
         caelestia-config

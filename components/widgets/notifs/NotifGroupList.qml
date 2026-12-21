@@ -7,6 +7,7 @@ import Caelestia.Components
 import Caelestia.Config
 import Caelestia.Models
 import qs.components
+import qs.services
 
 LazyListView {
     id: root
@@ -82,7 +83,7 @@ LazyListView {
             onDismissed: modelData.dismiss()
             onClicked: event => {
                 if (GlobalConfig.notifs.actionOnClick && event.button === Qt.LeftButton && !dragged)
-                    modelData.invokeDefaultAction();
+                    Notifs.invokeDefaultAction(modelData); // NOTE(fork): also focuses the source window
             }
 
             Connections {

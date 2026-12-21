@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Models
 import Caelestia.Services
 import qs.services
 
@@ -145,10 +146,10 @@ Singleton {
     //
     // Nothing is claimed while the notch is covered everywhere (a drawer over it, or the session
     // lock): the corner popup is then the only place the notification would be seen at all.
-    function showNotif(notif: var): void {
+    function showNotif(notif: NotifData, popup: bool): void {
         if (!GlobalConfig.notch.enabled || !GlobalConfig.notch.showNotifs)
             return;
-        if (!notif?.popup || ShellState.notchCovered())
+        if (!notif || !popup || ShellState.notchCovered())
             return;
         // Checked before anything is claimed: an app the island is not for has to keep its popup
         if (!root.wantsApp(notif.appName))
@@ -170,8 +171,10 @@ Singleton {
         root.privacyShown = false;
         privacyTimer.stop();
 
+        // Notifs.notified comes before any popup is shown, so taking it here means the corner never
+        // shows it at all
         if (GlobalConfig.notch.notifsTakeOver)
-            notif.popup = false;
+            Notifs.store.takePopup(notif);
     }
 
     // Takes the island back down early, for whoever has a reason to
@@ -261,8 +264,8 @@ Singleton {
     }
 
     Connections {
-        function onNotified(notif: var): void {
-            root.showNotif(notif);
+        function onNotified(notif: NotifData, popup: bool): void {
+            root.showNotif(notif, popup);
         }
 
         target: Notifs
