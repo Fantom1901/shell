@@ -283,7 +283,7 @@ Scope {
     CustomShortcut {
         // qmllint enable unresolved-type
         // NOTE(fork): opens the launcher's emoji picker, in place of the CLI's fuzzel one
-        // (`caelestia emoji -p`). A second press while it is open closes it again
+        // (`caelestia emoji pick`). A second press while it is open closes it again
         name: "emoji"
         description: "Toggle the emoji picker"
         onPressed: {

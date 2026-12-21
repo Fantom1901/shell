@@ -2808,7 +2808,7 @@ QtObject {
             title: Tr.tr("Power & battery"),
             section: Tr.tr("Critical battery"),
             label: Tr.tr("Unload the shell at a critical level"),
-            subtext: Tr.tr("Warn, then shut the shell down (caelestia shell -k) to stop it using power. Plugging in cancels it")
+            subtext: Tr.tr("Warn, then shut the shell down (caelestia shell stop) to stop it using power. Plugging in cancels it")
         },
         {
             page: "power",

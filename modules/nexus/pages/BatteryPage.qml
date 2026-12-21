@@ -158,7 +158,7 @@ PageBase {
             ToggleRow {
                 first: true
                 text: Tr.tr("Unload the shell at a critical level")
-                subtext: Tr.tr("Warn, then shut the shell down (caelestia shell -k) to stop it using power. Plugging in cancels it")
+                subtext: Tr.tr("Warn, then shut the shell down (caelestia shell stop) to stop it using power. Plugging in cancels it")
                 checked: GlobalConfig.general.battery.powerManagement.shellShutdown.enabled
                 onToggled: GlobalConfig.general.battery.powerManagement.shellShutdown.enabled = checked
             }

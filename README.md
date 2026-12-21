@@ -209,7 +209,7 @@ cmake --build build
 sudo cmake --install build
 ```
 
-Then start it with `caelestia shell -d`. After that, `./scripts/rebuild.sh` rebuilds this checkout
+Then start it with `caelestia shell start -d`. After that, `./scripts/rebuild.sh` rebuilds this checkout
 and installs it over the running shell.
 
 > **Important:** If you previously installed `caelestia-shell` or `caelestia-shell-git` from the AUR,

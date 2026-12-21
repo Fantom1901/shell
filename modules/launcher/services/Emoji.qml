@@ -155,13 +155,13 @@ Singleton {
     Process {
         id: readList
 
-        command: ["caelestia", "emoji"]
+        command: ["caelestia", "emoji", "list"]
         stdout: StdioCollector {
             onStreamFinished: root.parse(text)
         }
         onExited: exitCode => {
             if (exitCode !== 0)
-                console.warn("Emoji: couldn't read the emoji list from `caelestia emoji`");
+                console.warn("Emoji: couldn't read the emoji list from `caelestia emoji list`");
         }
     }
 

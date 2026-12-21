@@ -261,7 +261,7 @@ if $RESTART; then
         warn "could not find the caelestia CLI; restart the shell yourself"
     fi
 else
-    note "not restarting; run 'caelestia shell -k && caelestia shell -d' to pick up the new build"
+    note "not restarting; run 'caelestia shell restart -d' to pick up the new build"
 fi
 
 bold "done"

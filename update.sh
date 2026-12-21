@@ -129,7 +129,7 @@ echo
 if confirm "Rebuild and reinstall now (sudo cmake --install build)?"; then
     cmake --build build
     sudo cmake --install build
-    echo "==> Done. Restart the shell to pick up changes: caelestia shell -d"
+    echo "==> Done. Restart the shell to pick up changes: caelestia shell start -d"
 else
     echo "==> Skipped build/install. Run manually when ready:"
     echo "    cmake --build build && sudo cmake --install build"

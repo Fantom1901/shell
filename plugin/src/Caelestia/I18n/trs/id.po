@@ -4904,8 +4904,8 @@ msgid "Unload the shell at a critical level"
 msgstr "Melepas muatan shell pada tingkat kritis"
 
 #: modules/nexus/pages/BatteryPage.qml modules/nexus/SettingsIndex.qml
-msgid "Warn, then shut the shell down (caelestia shell -k) to stop it using power. Plugging in cancels it"
-msgstr "Peringatkan, kemudian matikan shell bawah (caelestia shell -k) untuk menghentikannya menggunakan daya. Mencantol ke dalam membatalkannya"
+msgid "Warn, then shut the shell down (caelestia shell stop) to stop it using power. Plugging in cancels it"
+msgstr "Peringatkan, kemudian matikan shell bawah (caelestia shell stop) untuk menghentikannya menggunakan daya. Mencantol ke dalam membatalkannya"
 
 #: modules/nexus/pages/BatteryPage.qml modules/nexus/SettingsIndex.qml
 msgid "Critical level"
@@ -10417,8 +10417,8 @@ msgid "The update did not finish."
 msgstr "Pemutakhiran belum selesai."
 
 #: services/ShellUpdater.qml
-msgid "Installed, but the shell didn't restart. Run 'caelestia shell -r' to load the update."
-msgstr "Terpasang, tetapi shell tidak restart. Jalankan 'caelestia shell -r' untuk memuat update."
+msgid "Installed, but the shell didn't restart. Run 'caelestia shell restart -d' to load the update."
+msgstr "Terpasang, tetapi shell tidak restart. Jalankan 'caelestia shell restart -d' untuk memuat update."
 
 #: services/Stocks.qml
 msgid "Could not read the stock search"

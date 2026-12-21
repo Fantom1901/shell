@@ -6278,9 +6278,9 @@ msgstr "Выгружать оболочку при критическом уро
 
 #: modules/nexus/pages/BatteryPage.qml modules/nexus/SettingsIndex.qml
 msgid ""
-"Warn, then shut the shell down (caelestia shell -k) to stop it using power. "
+"Warn, then shut the shell down (caelestia shell stop) to stop it using power. "
 "Plugging in cancels it"
-msgstr "Предупредить, затем выключить оболочку (caelestia shell -k), чтобы прекратить расход энергии. Подключение к питанию отменяет это"
+msgstr "Предупредить, затем выключить оболочку (caelestia shell stop), чтобы прекратить расход энергии. Подключение к питанию отменяет это"
 
 #: modules/nexus/pages/BatteryPage.qml modules/nexus/SettingsIndex.qml
 msgid "Critical level"
@@ -13775,10 +13775,10 @@ msgstr "Обновление не завершилось."
 
 #: services/ShellUpdater.qml
 msgid ""
-"Installed, but the shell didn't restart. Run 'caelestia shell -r' to load "
+"Installed, but the shell didn't restart. Run 'caelestia shell restart -d' to load "
 "the update."
 msgstr ""
-"Установлено, но оболочка не перезапустилась. Выполните 'caelestia shell -r', "
+"Установлено, но оболочка не перезапустилась. Выполните 'caelestia shell restart -d', "
 "чтобы загрузить обновление."
 
 #: services/Stocks.qml

@@ -266,7 +266,7 @@ for p in $(pids); do kill -9 "$p" 2>/dev/null; done`
         onTriggered: {
             root.state = "error";
             root.failedStage = 3;
-            root.errorText = Tr.tr("Installed, but the shell didn't restart. Run 'caelestia shell -r' to load the update.");
+            root.errorText = Tr.tr("Installed, but the shell didn't restart. Run 'caelestia shell restart -d' to load the update.");
         }
     }
 }

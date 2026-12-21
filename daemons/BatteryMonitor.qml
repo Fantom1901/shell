@@ -541,7 +541,7 @@ Scope {
         target: PowerProfiles
     }
 
-    // NOTE(fork): counts the critical-battery warning down and then unloads the shell (`caelestia shell -k`)
+    // NOTE(fork): counts the critical-battery warning down and then unloads the shell (`caelestia shell stop`)
     Timer {
         id: shutdownTimer
 
@@ -562,7 +562,7 @@ Scope {
 
     // Split out so the command is in one place
     function runShutdown(): void {
-        Quickshell.execDetached(["caelestia", "shell", "-k"]);
+        Quickshell.execDetached(["caelestia", "shell", "stop"]);
     }
 
     // Gives Hyprland's monitor list a moment to load before the startup state is applied,
