@@ -146,6 +146,42 @@ install)
         fi
     fi
 
+    # The shell builds against caelestia-lib, and the cli shares it, so both come along with the
+    # shell: from the checkouts install-deps.sh keeps of cykler-caelestia/lib and /cli. Each is only
+    # rebuilt when the pull moved it (or it was never built), and installed straight away, since
+    # what comes after it builds against the installed copy: the lib before the cli and the shell
+    stack_src="${XDG_DATA_HOME:-$HOME/.local/share}/cykler-caelestia"
+    for part in lib cli; do
+        dir="$stack_src/$part"
+        [[ -d "$dir/.git" ]] || continue
+        if [[ -n "$(git -C "$dir" status --porcelain)" ]]; then
+            echo "WARN:$dir has local changes, so it was left as it is"
+            continue
+        fi
+        before=$(git -C "$dir" rev-parse HEAD)
+        if ! timeout 60 git -C "$dir" pull --ff-only --quiet >/dev/null 2>&1; then
+            echo "WARN:could not update $dir; building the shell against what is installed"
+            continue
+        fi
+        [[ "$(git -C "$dir" rev-parse HEAD)" == "$before" && -f "$dir/build/build.ninja" ]] && continue
+
+        echo "STEP:building caelestia-$part"
+        stack_args=(-S "$dir" -B "$dir/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+            -DDISTRIBUTOR=cykler-caelestia)
+        git -C "$dir" describe --tags --abbrev=0 &>/dev/null || stack_args+=(-DVERSION=0.0.0)
+        if ! cmake "${stack_args[@]}" >/dev/null 2>&1 || ! cmake --build "$dir/build" >/dev/null 2>&1; then
+            echo "ERROR:caelestia-$part failed to build"
+            restore
+            exit 4
+        fi
+        echo "STEP:installing caelestia-$part (waiting for your password)"
+        if ! pkexec sh -c 'cmake --install "$1" >/dev/null && ldconfig' sh "$dir/build" 2>/dev/null; then
+            echo "ERROR:caelestia-$part install failed or was cancelled"
+            restore
+            exit 5
+        fi
+    done
+
     echo "STEP:building"
     # Checked on every run, not just when build/ is missing. A build directory
     # left over from a plain `cmake -B build` is configured for /usr/local, and

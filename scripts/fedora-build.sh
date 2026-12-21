@@ -9,10 +9,12 @@
 #   m3shapes        a QML module the shell imports; not packaged anywhere
 #   libcava         Fedora's cava is the program only, no library and no .pc,
 #                   so the plugin's pkg-config check fails without this
-#   caelestia-cli   the `caelestia` command; not on PyPI
 #   symbols font    Material Symbols Rounded, which draws every icon; Fedora's
 #                   material-icons-fonts is the older, different set
 #   gpu-screen-recorder  what `caelestia record` runs; only in personal COPRs
+#
+# caelestia-lib and the cli are built from cykler-caelestia/lib and /cli by the
+# dotfiles' install-deps.sh, on Fedora and Arch alike.
 #
 # Each builds from a pinned version into a scratch directory and installs into
 # the same places the shell itself does (/usr for the libraries, so Qt and
@@ -22,9 +24,6 @@
 CAELESTIA_M3SHAPES_URL=https://github.com/soramanew/m3shapes.git
 CAELESTIA_LIBCAVA_VER=1.0.0
 CAELESTIA_LIBCAVA_URL=https://github.com/LukashonakV/cava/archive/$CAELESTIA_LIBCAVA_VER.tar.gz
-CAELESTIA_CLI_VER=1.1.3
-CAELESTIA_CLI_URL=https://github.com/caelestia-dots/cli/releases/download/v$CAELESTIA_CLI_VER/caelestia-$CAELESTIA_CLI_VER.tar.gz
-CAELESTIA_CLI_VENV=/opt/caelestia-cli
 CAELESTIA_SYMBOLS_URL='https://github.com/google/material-design-icons/raw/master/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf'
 CAELESTIA_FONT_DIR=/usr/local/share/fonts/cykler-caelestia
 CAELESTIA_GSR_VER=6.2.1
@@ -100,32 +99,6 @@ caelestia_fedora_build_libcava() {
     return $rc
 }
 
-caelestia_fedora_cli_installed() {
-    [[ -x $CAELESTIA_CLI_VENV/bin/caelestia ]] || command -v caelestia >/dev/null 2>&1
-}
-
-# Into its own venv under /opt, linked into /usr/local/bin where the shell's own
-# scripts look for it (see real_cli in scripts/rebuild.sh). A venv rather than
-# pip into the system, which Fedora's python refuses, and rather than ~/.local,
-# which a Hyprland session started from a display manager may not have on PATH.
-# --system-site-packages so it can see the python3-gobject the calendar uses.
-caelestia_fedora_build_cli() {
-    echo "==> Installing caelestia-cli $CAELESTIA_CLI_VER into $CAELESTIA_CLI_VENV"
-    sudo python3 -m venv --system-site-packages "$CAELESTIA_CLI_VENV" &&
-        sudo "$CAELESTIA_CLI_VENV/bin/pip" install --quiet --upgrade pip &&
-        sudo "$CAELESTIA_CLI_VENV/bin/pip" install --quiet --upgrade "$CAELESTIA_CLI_URL" &&
-        sudo ln -sf "$CAELESTIA_CLI_VENV/bin/caelestia" /usr/local/bin/caelestia || return 1
-    # the completions the AUR package ships, from the same release
-    local tmp
-    tmp=$(_caelestia_tmp)
-    if curl -fsSL "$CAELESTIA_CLI_URL" | tar -xz -C "$tmp" 2>/dev/null; then
-        local comp="$tmp/caelestia-$CAELESTIA_CLI_VER/completions/caelestia.fish"
-        [[ -f $comp ]] && sudo install -Dm644 "$comp" /usr/share/fish/vendor_completions.d/caelestia.fish
-    fi
-    rm -rf "$tmp"
-    return 0
-}
-
 caelestia_fedora_symbols_installed() {
     # not piped into grep -q: under pipefail fc-list dies of SIGPIPE when grep
     # stops reading, and the font reads as missing every run
@@ -182,9 +155,6 @@ caelestia_fedora_build_all() {
     fi
     if $force || ! caelestia_fedora_libcava_installed; then
         caelestia_fedora_build_libcava || failed+=(libcava)
-    fi
-    if $force || ! caelestia_fedora_cli_installed; then
-        caelestia_fedora_build_cli || failed+=(caelestia-cli)
     fi
     if $force || ! caelestia_fedora_symbols_installed; then
         caelestia_fedora_fetch_symbols || failed+=("Material Symbols font")
