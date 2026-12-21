@@ -49,7 +49,7 @@ Item {
     property real tabPos: root.tab
     // How many notifications are up, which is what makes the dino game reachable: it is the
     // reward for an empty dock, not something to play over the things waiting to be read
-    readonly property int notifCount: Notifs.list.reduce((acc, n) => n.closed ? acc : acc + 1, 0)
+    readonly property int notifCount: Notifs.list.length
     // The dino game is up in place of the empty notification dock, started with space and put
     // away again by its close button. On the screen state so the drawer knows to take the keys
     readonly property bool dinoShown: root.screenState.dinoGame && Config.sidebar.dinoGame

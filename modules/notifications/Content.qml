@@ -12,7 +12,6 @@ import qs.components.containers
 import qs.components.widgets.notifs
 import qs.services
 import qs.modules.utilities as Utilities
-import qs.components.widgets
 
 Item {
     id: root
@@ -28,6 +27,8 @@ Item {
     // Which corner it sits in: the thin margin (the one against the screen frame) goes on that side
     property bool atLeft
     property bool atBottom
+    // NOTE(fork): whether any popup is up on this screen, for the frame's unread dot (modules/drawers/ContentWindow.qml)
+    readonly property bool hasPopups: popups.groups.length > 0
     readonly property int padding: Tokens.padding.large
     readonly property int clampedPadding: CUtils.clamp(padding - Config.border.thickness, 0, padding)
     readonly property int nonAnimHeight: {
@@ -215,7 +216,7 @@ Item {
                 onDismissed: wrapper.forEachPopup(n => n.dismiss())
                 onClicked: event => {
                     if (GlobalConfig.notifs.actionOnClick && event.button === Qt.LeftButton && !dragged && card.single)
-                        card.notifs[0].invokeDefaultAction();
+                        Notifs.invokeDefaultAction(card.notifs[0]); // NOTE(fork): also focuses the source window
                 }
 
                 NotifGroupCard {

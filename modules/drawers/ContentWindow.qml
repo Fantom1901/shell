@@ -61,8 +61,9 @@ StyledWindow {
     property color surfaceColour: Colours.tPalette.surface
 
     // NOTE(fork): the dot in the frame's top-right corner (border.notifBadge), shown for as long as anything is
-    // left in the notification centre. Held back while a popup is up, where it would merge into the popup's panel
-    readonly property bool badgeShown: contentItem.Config.border.notifBadge && Notifs.notClosed.length > 0 && Notifs.popups.length === 0 && !hasFullscreen
+    // left in the notification centre. Held back while a popup is up on this screen, where it would merge into the
+    // popup's panel
+    readonly property bool badgeShown: contentItem.Config.border.notifBadge && Notifs.list.length > 0 && !panels.notifications.hasPopups && !hasFullscreen
     property real badgeProg: badgeShown ? 1 : 0
     // Where the dot sits: tucked into the frame's corner, halfway along the diagonal from the screen's corner to
     // the frame's rounded inner edge, where the frame is at its thickest
@@ -123,7 +124,7 @@ StyledWindow {
     // the keyboard while any is up. So
     // does the timer panel, which has a field whether or not a tab is up behind it, and an empty
     // notification dock, where space starts the dino game
-    WlrLayershell.keyboardFocus: screenState.launcher || screenState.session || (screenState.dashboard && screenState.processList) || (screenState.sidebar && (screenState.notifPopoutTabKey !== "notifications" || screenState.timerPane || screenState.dinoGame || Notifs.list.every(n => n.closed))) ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: screenState.launcher || screenState.session || (screenState.dashboard && screenState.processList) || (screenState.sidebar && (screenState.notifPopoutTabKey !== "notifications" || screenState.timerPane || screenState.dinoGame || Notifs.list.length === 0)) ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     mask: hasFullscreen ? emptyRegion : regions
 
@@ -466,6 +467,7 @@ StyledWindow {
 
             screen: root.screen
             screenState: root.screenState
+            fullscreen: root.hasFullscreen
             bar: bar
             borderThickness: root.borderThickness
 

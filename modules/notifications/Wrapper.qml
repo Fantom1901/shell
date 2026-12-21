@@ -16,6 +16,7 @@ Item {
     property alias utilitiesSame: content.utilitiesSame
     property alias atLeft: content.atLeft
     property alias atBottom: content.atBottom
+    readonly property alias hasPopups: content.hasPopups
     // Whether the sidebar stack is on the popups' side, which is what makes them as wide as the sidebar
     property bool stackSame: true
 

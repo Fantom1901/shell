@@ -100,7 +100,7 @@ RowLayout {
             };
         case "notifs":
             {
-                const n = Notifs.notClosed.length;
+                const n = Notifs.list.length;
                 return {
                     shown: true,
                     icon: PersistentState.doNotDisturb ? "notifications_off" : n > 0 ? "notifications_unread" : "notifications",
