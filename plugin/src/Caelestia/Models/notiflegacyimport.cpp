@@ -103,7 +103,7 @@ void importLegacyNotifs(const QSqlDatabase& db, const QString& dir) {
     QSqlQuery query(conn);
     query.prepare(k_insert.toString());
     const auto items = doc.array();
-    for (const auto    for (const auto& item : doc.array()) { item : items) {
+    for (const auto& item : items) {
         const auto obj = item.toObject();
         if (obj.isEmpty())
             continue;
