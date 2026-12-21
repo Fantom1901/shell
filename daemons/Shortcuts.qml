@@ -308,7 +308,7 @@ Scope {
         // qmllint enable unresolved-type
         name: "ocr"
         description: "Run OCR"
-        onPressed: Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/ocr.sh`])
+        onPressed: ShellState.runRegionTool("ocr", [])
     }
 
     // qmllint disable unresolved-type
@@ -322,7 +322,7 @@ Scope {
             if (!GlobalConfig.plugins.qrScan.enabled)
                 return;
             const open = GlobalConfig.plugins.qrScan.action === QrScanAction.Open;
-            Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/qrscan.sh`, ...(open ? ["open"] : [])]);
+            ShellState.runRegionTool("qrscan", open ? ["open"] : []);
         }
     }
 

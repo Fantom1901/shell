@@ -7,19 +7,14 @@
 #
 # The consent cookie skips the consent page Google otherwise answers with for this upload.
 #
-# Any arguments are the browser command to open the result in (Nexus → Apps → Web browser); with
-# none, the desktop's default browser opens it through xdg-open.
+# The first argument is the capture of the region, which the shell picks with its own region
+# picker (see modules/areapicker/AreaPicker.qml). Any further arguments are the browser command to
+# open the result in (Nexus → Apps → Web browser); with none, the desktop's default browser opens it
+# through xdg-open.
 
-image=$(mktemp --tmpdir caelestia-lens.XXXXXX.png)
-trap 'rm -f "$image"' EXIT
-
-region=$(slurp)
-[ -z "$region" ] && exit 0
-
-if ! grim -g "$region" "$image"; then
-    notify-send -a caelestia-shell -u low "Google Lens" "Unable to capture the selected region"
-    exit 1
-fi
+image=$1
+shift
+[ -f "$image" ] || exit 0
 
 lens_url=$(curl \
     --silent --show-error --fail \

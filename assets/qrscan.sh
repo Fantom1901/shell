@@ -1,24 +1,25 @@
 #!/usr/bin/env bash
 
-# NOTE(fork): the QR & barcode scanner plugin. Picks a region of the screen and
-# decodes every QR code and barcode in it with zbarimg (the zbar package).
+# NOTE(fork): the QR & barcode scanner plugin. Decodes every QR code and barcode
+# in a capture of a screen region with zbarimg (the zbar package). The shell picks
+# the region with its own region picker and passes the capture as the first
+# argument (see modules/areapicker/AreaPicker.qml).
 # What it does with the result is the plugin's action setting: "copy" (the
 # default) puts it on the clipboard, and "open" hands it to the desktop's own
 # handler, falling back to a copy when nothing will open it. Backs the
 # launcher's qrscan action, the right-click menu entry, the hot corner and the
 # Super + Shift + Q keybind.
 
-mode=${1:-copy}
+image=$1
+mode=${2:-copy}
+[ -f "$image" ] || exit 0
 
 if ! command -v zbarimg >/dev/null 2>&1; then
     notify-send -a caelestia-shell -u low "QR & barcode scanner" "zbarimg is not installed (the zbar package)"
     exit 1
 fi
 
-region=$(slurp)
-[ -z "$region" ] && exit 0
-
-codes=$(grim -g "$region" - | zbarimg --quiet --raw - 2>/dev/null)
+codes=$(zbarimg --quiet --raw "$image" 2>/dev/null)
 
 if [ -z "$codes" ]; then
     notify-send -a caelestia-shell -u low "QR & barcode scanner" "No QR code or barcode found"

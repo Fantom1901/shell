@@ -577,17 +577,17 @@ CustomMouseArea {
                 ShellState.openScreenshot(false);
                 break;
             case HotCornerAction.Ocr:
-                Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/ocr.sh`]);
+                ShellState.runRegionTool("ocr", []);
                 break;
             case HotCornerAction.Lens:
-                Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/lens.sh`, ...GlobalConfig.general.apps.browser]);
+                ShellState.runRegionTool("lens", GlobalConfig.general.apps.browser);
                 break;
             case HotCornerAction.ColourPicker:
                 Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/colourpicker.sh`]);
                 break;
             case HotCornerAction.Qr: {
                 const open = GlobalConfig.plugins.qrScan.action === QrScanAction.Open;
-                Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/qrscan.sh`, ...(open ? ["open"] : [])]);
+                ShellState.runRegionTool("qrscan", open ? ["open"] : []);
                 break;
             }
             }

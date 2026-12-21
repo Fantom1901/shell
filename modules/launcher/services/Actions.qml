@@ -52,7 +52,10 @@ Searcher {
             } else if (command[0] === "webcam") {
                 list.screenState.launcher = false;
                 Webcam.toggle();
-            } else if (["ocr", "lens", "colourpicker", "qrscan"].includes(command[0])) {
+            } else if (command[0] === "colourpicker") {
+                list.screenState.launcher = false;
+                Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/colourpicker.sh`]);
+            } else if (["ocr", "lens", "qrscan"].includes(command[0])) {
                 list.screenState.launcher = false;
                 // Lens ends in a browser, so it is handed the one picked in Nexus → Apps (nothing,
                 // when none is, leaves it to xdg-open). The scanner is told to open the code when
@@ -62,7 +65,9 @@ Searcher {
                     extra = GlobalConfig.general.apps.browser;
                 else if (command[0] === "qrscan" && GlobalConfig.plugins.qrScan.action === QrScanAction.Open)
                     extra = ["open"];
-                Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/${command[0]}.sh`, ...extra]);
+                // NOTE(fork): the region is picked with the shell's own region picker, which hands
+                // the script a capture of it (see modules/areapicker/AreaPicker.qml)
+                ShellState.runRegionTool(command[0], extra);
             } else if (command[0] === "ipc" && command.length > 2) {
                 list.screenState.launcher = false;
                 InternalIpc.call(command[1], command[2], command.slice(3));

@@ -707,17 +707,17 @@ Variants {
                     ShellState.openScreenshot(false);
                     return;
                 case "ocr":
-                    Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/ocr.sh`]);
+                    ShellState.runRegionTool("ocr", []);
                     return;
                 case "lens":
-                    Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/lens.sh`, ...apps.browser]);
+                    ShellState.runRegionTool("lens", apps.browser);
                     return;
                 case "colourPicker":
                     Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/colourpicker.sh`]);
                     return;
                 case "qrscan": {
                     const open = GlobalConfig.plugins.qrScan.action === QrScanAction.Open;
-                    Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/qrscan.sh`, ...(open ? ["open"] : [])]);
+                    ShellState.runRegionTool("qrscan", open ? ["open"] : []);
                     return;
                 }
                 case "webcam":
