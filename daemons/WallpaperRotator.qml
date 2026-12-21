@@ -11,23 +11,46 @@ import qs.services
 Scope {
     id: root
 
+    // The pick at start-up waits for the wallpaper folder to have been read
+    property bool startPending
+
     function rotate(): void {
         // The wallpaper is hidden, so a switch would recolour the shell with nothing to show for it
         if (!GlobalConfig.background.wallpaperEnabled)
             return;
 
-        // NOTE(fork): with per-screen wallpapers on, a rotation is for the screen in view, so the
-        // other screens keep what they have
-        Wallpapers.setRandom(Hypr.focusedMonitor?.name ?? "");
+        // With per-screen wallpapers on, a rotation is for the screen in view, so the other screens
+        // keep what they have
+        WallpaperSelection.setRandom(Hypr.focusedMonitor?.name ?? "");
+    }
+
+    function tryStart(): void {
+        if (!root.startPending || Wallpapers.model.loading || Wallpapers.model.entries.length === 0)
+            return;
+        root.startPending = false;
+        root.rotate();
     }
 
     Component.onCompleted: {
-        if (GlobalConfig.background.randomWallpaperOnStart)
-            root.rotate();
+        root.startPending = GlobalConfig.background.randomWallpaperOnStart;
+        root.tryStart();
+    }
+
+    Connections {
+        function onLoadingChanged(): void {
+            root.tryStart();
+        }
+
+        function onEntriesChanged(): void {
+            root.tryStart();
+        }
+
+        target: Wallpapers.model
+        enabled: root.startPending
     }
 
     Timer {
-        // A zero interval would switch wallpapers as fast as the CLI can run
+        // A zero interval would switch wallpapers as fast as they can load
         interval: Math.max(1000, GlobalConfig.background.wallpaperCycleInterval)
         running: GlobalConfig.background.wallpaperCycle && GlobalConfig.background.wallpaperEnabled
         repeat: true

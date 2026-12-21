@@ -91,7 +91,7 @@ Item {
         id: impl
 
         anchors.fill: parent
-        source: Wallpapers.displayFor(root.screen.name)
+        source: WallpaperSelection.displayFor(root.screen.name)
         paused: PowerSaving.pauseWallpaper
         playing: !SessionManager.locked && !Hypr.hasFullscreenWindow(Hypr.monitorFor(root.screen))
     }

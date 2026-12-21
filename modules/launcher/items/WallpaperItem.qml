@@ -14,7 +14,7 @@ Item {
     required property FileSystemEntry modelData
     required property ScreenState screenState
 
-    readonly property bool isVideo: Wallpapers.isVideo(modelData.path)
+    readonly property bool isVideo: MediaUtils.isVideo(modelData.path)
 
     scale: 0.5
     opacity: 0
@@ -33,7 +33,7 @@ Item {
 
         radius: Tokens.rounding.large
         onClicked: {
-            Wallpapers.setWallpaper(root.modelData.path, root.screenState.modelData.name);
+            WallpaperSelection.setWallpaper(root.modelData.path, root.screenState.modelData.name);
             root.screenState.launcher = false;
         }
     }

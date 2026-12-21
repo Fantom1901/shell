@@ -79,7 +79,7 @@ PageBase {
 
             WallpaperImpl {
                 anchors.fill: parent
-                source: Wallpapers.displayFor(root.nState.screen?.name ?? "")
+                source: WallpaperSelection.displayFor(root.nState.screen?.name ?? "")
                 opacity: Config.background.wallpaperEnabled ? 1 : 0
 
                 Behavior on opacity {
@@ -183,7 +183,7 @@ PageBase {
                             value: "light"
                         }
                     ]
-                    onPicked: v => WallpaperModes.setMode(Wallpapers.actualCurrent, v)
+                    onPicked: v => WallpaperModes.setMode(Wallpapers.currentCommitted, v)
                 }
             }
         }

@@ -19,9 +19,9 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    readonly property bool isAnimatedMode: Wallpapers.wallpaperMode === "animated"
-    readonly property string animatedRootDir: `${Paths.wallsdir}/Animated`
-    readonly property bool flatAnimatedDir: isAnimatedMode && Wallpapers.animatedList.length > 0 && Wallpapers.animatedList.every(w => w.parentDir === animatedRootDir)
+    readonly property bool isAnimatedMode: WallpaperSelection.wallpaperMode === "animated"
+    readonly property string animatedRootDir: `${LibConfig.wallpapersDir}/Animated`
+    readonly property bool flatAnimatedDir: isAnimatedMode && WallpaperSelection.animatedList.length > 0 && WallpaperSelection.animatedList.every(w => w.parentDir === animatedRootDir)
 
     title: Tr.tr("Wallpapers")
     isSubPage: true
@@ -35,7 +35,7 @@ PageBase {
         SegmentedBar {
             Layout.alignment: Qt.AlignHCenter
             Layout.bottomMargin: Tokens.spacing.small
-            currentIndex: Wallpapers.wallpaperMode === "animated" ? 1 : 0
+            currentIndex: WallpaperSelection.wallpaperMode === "animated" ? 1 : 0
             model: [
                 {
                     icon: "image",
@@ -46,7 +46,7 @@ PageBase {
                     text: Tr.tr("Animated")
                 }
             ]
-            onActivated: idx => Wallpapers.setWallpaperMode(idx === 1 ? "animated" : "static")
+            onActivated: idx => WallpaperSelection.setWallpaperMode(idx === 1 ? "animated" : "static")
         }
 
         ButtonRow {
@@ -86,7 +86,7 @@ PageBase {
                 verticalPadding: Tokens.padding.medium
                 type: IconTextButton.Tonal
                 onClicked: {
-                    Wallpapers.setRandom(root.nState.screen?.name ?? "");
+                    WallpaperSelection.setRandom(root.nState.screen?.name ?? "");
                     root.nState.closeSubPage();
                 }
             }
@@ -184,11 +184,11 @@ PageBase {
             Layout.topMargin: Tokens.spacing.medium
             imgHeight: Math.round(width * 0.3)
             radius: Tokens.rounding.extraLarge
-            source: Quickshell.shellPath("assets/wallpaper.webp")
+            source: Wallpapers.defaultWallpaper()
             text: Tr.tr("Featured wallpaper")
             fillLabel: false
             onClicked: {
-                Wallpapers.setWallpaper(Quickshell.shellPath("assets/wallpaper.webp"), root.nState.screen?.name ?? "");
+                WallpaperSelection.setWallpaper(Wallpapers.defaultWallpaper(), root.nState.screen?.name ?? "");
                 root.nState.closeSubPage();
             }
         }
@@ -211,13 +211,13 @@ PageBase {
                 id: localWalls
 
                 model: {
-                    const walls = Wallpapers.list;
-                    const baseDir = Paths.wallsdir;
+                    const walls = WallpaperSelection.list;
+                    const baseDir = LibConfig.wallpapersDir;
                     const categories = {};
                     const list = [];
                     for (const w of walls) {
                         if (!root.flatAnimatedDir && w.parentDir !== baseDir) {
-                            const category = Wallpapers.getCategoryFor(w);
+                            const category = Wallpapers.categoryFor(w);
                             if (category && (!(category in categories) || categories[category].name.localeCompare(w.name) > 0))
                                 categories[category] = w;
                         } else {
@@ -245,18 +245,18 @@ PageBase {
                         if (!modelData)
                             return "";
 
-                        if (!root.flatAnimatedDir && modelData.parentDir !== Paths.wallsdir) {
-                            const category = Wallpapers.getCategoryFor(modelData);
+                        if (!root.flatAnimatedDir && modelData.parentDir !== LibConfig.wallpapersDir) {
+                            const category = Wallpapers.categoryFor(modelData);
                             return category.slice(0, 1).toUpperCase() + category.slice(1);
                         }
                         return modelData.name;
                     }
                     onClicked: {
-                        if (!root.flatAnimatedDir && modelData.parentDir !== Paths.wallsdir) {
-                            root.nState.selectedWallpaperCategory = Wallpapers.getCategoryFor(modelData);
+                        if (!root.flatAnimatedDir && modelData.parentDir !== LibConfig.wallpapersDir) {
+                            root.nState.selectedWallpaperCategory = Wallpapers.categoryFor(modelData);
                             root.nState.openSubPage(2); // Category page
                         } else {
-                            Wallpapers.setWallpaper(modelData.path, root.nState.screen?.name ?? "");
+                            WallpaperSelection.setWallpaper(modelData.path, root.nState.screen?.name ?? "");
                             root.nState.closeSubPage();
                         }
                     }
@@ -284,14 +284,14 @@ PageBase {
 
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
-                        text: Wallpapers.wallpaperMode === "animated" ? "movie" : "hide_image"
+                        text: WallpaperSelection.wallpaperMode === "animated" ? "movie" : "hide_image"
                         color: Colours.palette.outline
                         fontStyle: Tokens.font.icon.extraLarge
                     }
 
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
-                        text: Wallpapers.wallpaperMode === "animated" ? Tr.tr("No animated wallpapers found") : Tr.tr("No local wallpapers found")
+                        text: WallpaperSelection.wallpaperMode === "animated" ? Tr.tr("No animated wallpapers found") : Tr.tr("No local wallpapers found")
                         color: Colours.palette.outline
                         font: Tokens.font.title.small
                     }

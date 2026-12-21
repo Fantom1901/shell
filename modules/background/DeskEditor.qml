@@ -260,7 +260,7 @@ Item {
             sections[name] = root.copyNode(GlobalConfig[name]);
         root.pageSnapshot = {
             sections: sections,
-            wallpaper: root.panels[root.page] ? "" : Wallpapers.actualCurrent
+            wallpaper: root.panels[root.page] ? "" : Wallpapers.currentCommitted
         };
     }
 
@@ -271,8 +271,8 @@ Item {
         if (snap) {
             for (const name in snap.sections)
                 root.restoreNode(GlobalConfig[name], snap.sections[name]);
-            if (snap.wallpaper && snap.wallpaper !== Wallpapers.actualCurrent)
-                Wallpapers.setWallpaper(snap.wallpaper);
+            if (snap.wallpaper && snap.wallpaper !== Wallpapers.currentCommitted)
+                WallpaperSelection.setWallpaper(snap.wallpaper);
         }
         root.close();
     }
@@ -717,7 +717,7 @@ Item {
                     }));
             return JSON.stringify({
                 layout: layout,
-                wallpaper: Wallpapers.actualCurrent
+                wallpaper: Wallpapers.currentCommitted
             });
         }
 
@@ -765,8 +765,8 @@ Item {
                         node[key] = e[key];
             });
 
-            if (state.wallpaper && state.wallpaper !== Wallpapers.actualCurrent)
-                Wallpapers.setWallpaper(state.wallpaper);
+            if (state.wallpaper && state.wallpaper !== Wallpapers.currentCommitted)
+                WallpaperSelection.setWallpaper(state.wallpaper);
             settle.restart();
         }
 

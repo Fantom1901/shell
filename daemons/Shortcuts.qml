@@ -389,20 +389,34 @@ Scope {
     }
 
     InternalIpc.Handler {
+        // NOTE(fork): get/set are the shared wallpaper, which the colour scheme follows and every
+        // screen without one of its own shows; getFor/setFor are one screen's with per-screen
+        // wallpapers on (services/WallpaperSelection.qml)
         function get(): string {
             return Wallpapers.currentCommitted;
         }
 
         function set(path: string): void {
-            Wallpapers.setWallpaper(path);
+            WallpaperSelection.setWallpaper(path);
         }
 
+        function getFor(screen: string): string {
+            return WallpaperSelection.pathFor(screen);
+        }
+
+        function setFor(screen: string, path: string): void {
+            WallpaperSelection.setWallpaper(path, screen);
+        }
+
+        // Static and animated ones alike
         function list(): string {
             return Wallpapers.model.entries.map(w => w.path).join("\n");
         }
 
+        // NOTE(fork): with per-screen wallpapers on, for the screen in view, like the rotation
+        // (daemons/WallpaperRotator.qml)
         function random(): void {
-            Wallpapers.setRandom();
+            WallpaperSelection.setRandom(Hypr.focusedMonitor?.name ?? "");
         }
 
         function pause(): void {

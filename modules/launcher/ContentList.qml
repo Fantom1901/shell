@@ -133,8 +133,8 @@ Item {
                     isRound: true
                     horizontalPadding: Tokens.padding.medium
                     verticalPadding: Tokens.padding.extraSmall
-                    type: Wallpapers.wallpaperMode === "static" ? IconTextButton.Filled : IconTextButton.Tonal
-                    onClicked: Wallpapers.setWallpaperMode("static")
+                    type: WallpaperSelection.wallpaperMode === "static" ? IconTextButton.Filled : IconTextButton.Tonal
+                    onClicked: WallpaperSelection.setWallpaperMode("static")
                 }
 
                 IconTextButton {
@@ -144,8 +144,8 @@ Item {
                     isRound: true
                     horizontalPadding: Tokens.padding.medium
                     verticalPadding: Tokens.padding.extraSmall
-                    type: Wallpapers.wallpaperMode === "animated" ? IconTextButton.Filled : IconTextButton.Tonal
-                    onClicked: Wallpapers.setWallpaperMode("animated")
+                    type: WallpaperSelection.wallpaperMode === "animated" ? IconTextButton.Filled : IconTextButton.Tonal
+                    onClicked: WallpaperSelection.setWallpaperMode("animated")
                 }
 
                 IconTextButton {
@@ -157,7 +157,7 @@ Item {
                     verticalPadding: Tokens.padding.extraSmall
                     type: IconTextButton.Tonal
                     onClicked: {
-                        Wallpapers.setRandom(root.screenState.modelData.name ?? "");
+                        WallpaperSelection.setRandom(root.screenState.modelData.name ?? "");
                         root.screenState.launcher = false;
                     }
                 }
@@ -191,7 +191,7 @@ Item {
         anchors.verticalCenterOffset: root.state === "wallpapers" ? Tokens.padding.large : 0
 
         MaterialIcon {
-            text: root.state === "wallpapers" ? (Wallpapers.wallpaperMode === "animated" ? "movie" : "wallpaper_slideshow") : "manage_search"
+            text: root.state === "wallpapers" ? (WallpaperSelection.wallpaperMode === "animated" ? "movie" : "wallpaper_slideshow") : "manage_search"
             color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.extraLarge
 
@@ -202,7 +202,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
 
             StyledText {
-                text: root.state === "wallpapers" ? (Wallpapers.wallpaperMode === "animated" ? Tr.tr("No animated wallpapers found") : Tr.tr("No wallpapers found")) : Tr.tr("No results")
+                text: root.state === "wallpapers" ? (WallpaperSelection.wallpaperMode === "animated" ? Tr.tr("No animated wallpapers found") : Tr.tr("No wallpapers found")) : Tr.tr("No results")
                 color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.builders.large.weight(Font.Medium).build()
             }
@@ -211,8 +211,8 @@ Item {
                 text: {
                     if (root.state !== "wallpapers")
                         return Tr.tr("Try searching for something else");
-                    if (Wallpapers.list.length === 0)
-                        return (Wallpapers.wallpaperMode === "animated" ? Tr.tr("Try putting some videos in %1") : Tr.tr("Try putting some wallpapers in %1")).arg(Paths.shortenHome(Paths.wallsdir));
+                    if (WallpaperSelection.list.length === 0)
+                        return (WallpaperSelection.wallpaperMode === "animated" ? Tr.tr("Try putting some videos in %1") : Tr.tr("Try putting some wallpapers in %1")).arg(Paths.shortenHome(LibConfig.wallpapersDir));
                     return Tr.tr("Try searching for something else");
                 }
                 color: Colours.palette.onSurfaceVariant

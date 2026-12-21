@@ -7,6 +7,7 @@ import Caelestia.Scheme
 import qs.components.controls
 import qs.services
 import qs.modules.launcher.items
+import qs.modules.launcher.services
 
 PathView {
     id: root
@@ -18,7 +19,7 @@ PathView {
 
     readonly property int itemWidth: Tokens.sizes.launcher.wallpaperWidth * 0.8 + Tokens.padding.medium * 2
     // NOTE(fork): the screen the launcher is open on, which is the screen a pick sets when
-    // per-screen wallpapers are on (services/Wallpapers.qml)
+    // per-screen wallpapers are on (services/WallpaperSelection.qml)
     readonly property string screenName: (QsWindow.window as QsWindow)?.screen?.name ?? ""
 
     readonly property int numItems: {
@@ -54,21 +55,22 @@ PathView {
         readonly property string search: root.search.text.split(" ").slice(1).join(" ")
 
         values: {
-            // Read the list here so the model rebuilds when the static/animated filter changes
-            const walls = Wallpapers.list;
-            return walls.length >= 0 ? Wallpapers.query(search) : [];
+            // NOTE(fork): read the list here so the model rebuilds when the static/animated filter
+            // changes (WallpaperSearch searches the filtered list)
+            const walls = WallpaperSelection.list;
+            return walls.length >= 0 ? WallpaperSearch.query(search) : [];
         }
-        onValuesChanged: root.currentIndex = search ? 0 : Math.max(0, values.findIndex(w => w.path === Wallpapers.pathFor(root.screenName)))
+        onValuesChanged: root.currentIndex = search ? 0 : Math.max(0, values.findIndex(w => w.path === WallpaperSelection.pathFor(root.screenName)))
     }
 
-    Component.onCompleted: currentIndex = Math.max(0, Wallpapers.list.findIndex(w => w.path === Wallpapers.pathFor(root.screenName)))
-    Component.onDestruction: Wallpapers.stopPreview()
+    Component.onCompleted: currentIndex = Math.max(0, WallpaperSelection.list.findIndex(w => w.path === WallpaperSelection.pathFor(root.screenName)))
+    Component.onDestruction: WallpaperSelection.stopPreview()
 
     onCurrentItemChanged: {
         if (currentItem)
-            Wallpapers.preview((currentItem as WallpaperItem).modelData.path, root.screenName);
+            WallpaperSelection.preview((currentItem as WallpaperItem).modelData.path, root.screenName);
         else
-            Wallpapers.stopPreview();
+            WallpaperSelection.stopPreview();
     }
 
     implicitWidth: Math.min(numItems, count) * itemWidth
