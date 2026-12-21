@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -61,7 +62,7 @@ WidgetCard {
 
         MaterialIcon {
             text: Weather.icon
-            color: Colours.palette.m3secondary
+            color: Colours.palette.secondary
             fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.4).build()
         }
 
@@ -74,7 +75,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: Weather.temp
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.headline.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -82,7 +83,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: Weather.description
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }
@@ -107,7 +108,7 @@ WidgetCard {
         visible: weather.classic && !weather.compact
         implicitHeight: forecastRow.implicitHeight + Tokens.padding.small * 2
         radius: Tokens.rounding.large
-        color: Colours.palette.m3surfaceContainerHigh
+        color: Colours.palette.surfaceContainerHigh
         opacity: 0.85
 
         RowLayout {
@@ -137,27 +138,27 @@ WidgetCard {
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: fc.index === 0 ? Tr.tr("Today") : Qt.locale().dayName(new Date(fc.modelData.date).getDay(), Locale.ShortFormat)
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
 
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: fc.modelData.icon
-                        color: Colours.palette.m3secondary
+                        color: Colours.palette.secondary
                     }
 
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: Weather.formatTemp(fc.modelData.maxTempC, true)
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.label.small
                     }
 
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: Weather.formatTemp(fc.modelData.minTempC, true)
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
@@ -196,7 +197,7 @@ WidgetCard {
                 anchors.centerIn: parent
                 visible: weather.nextHours.length === 0
                 text: Tr.tr("No forecast yet")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 
@@ -220,7 +221,7 @@ WidgetCard {
                         anchors.rightMargin: Tokens.spacing.extraSmall / 2
                         visible: hourCol.index === 0
                         radius: Tokens.rounding.medium
-                        color: Qt.alpha(Colours.palette.m3primary, 0.1)
+                        color: Qt.alpha(Colours.palette.primary, 0.1)
                     }
 
                     Binding {
@@ -241,21 +242,21 @@ WidgetCard {
                         StyledText {
                             Layout.alignment: Qt.AlignHCenter
                             text: weather.hourLabel(hourCol.modelData, hourCol.index)
-                            color: hourCol.index === 0 ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                            color: hourCol.index === 0 ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                             font: hourCol.index === 0 ? Tokens.font.label.builders.small.weight(Font.Bold).build() : Tokens.font.label.small
                         }
 
                         MaterialIcon {
                             Layout.alignment: Qt.AlignHCenter
                             text: hourCol.modelData.icon
-                            color: Colours.palette.m3secondary
+                            color: Colours.palette.secondary
                             fontStyle: Tokens.font.icon.medium
                         }
 
                         StyledText {
                             Layout.alignment: Qt.AlignHCenter
                             text: Weather.formatTemp(hourCol.modelData.tempC, true)
-                            color: Colours.palette.m3onSurface
+                            color: Colours.palette.onSurface
                             font: Tokens.font.label.builders.large.weight(Font.DemiBold).build()
                         }
                     }
@@ -286,11 +287,11 @@ WidgetCard {
 
                     ctx.beginPath();
                     trace();
-                    ctx.strokeStyle = Colours.palette.m3primary;
+                    ctx.strokeStyle = Colours.palette.primary;
                     ctx.lineWidth = 2;
                     ctx.stroke();
 
-                    ctx.fillStyle = Colours.palette.m3primary;
+                    ctx.fillStyle = Colours.palette.primary;
                     for (const [x, y] of pts) {
                         ctx.beginPath();
                         ctx.arc(x, y, 3, 0, Math.PI * 2);
@@ -336,13 +337,13 @@ WidgetCard {
 
                 MaterialIcon {
                     text: Weather.icon
-                    color: Colours.palette.m3secondary
+                    color: Colours.palette.secondary
                     fontStyle: Tokens.font.icon.large
                 }
 
                 StyledText {
                     text: Weather.temp
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.builders.large.weight(Font.DemiBold).build()
                 }
 
@@ -356,7 +357,7 @@ WidgetCard {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: Weather.description
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
 
@@ -366,7 +367,7 @@ WidgetCard {
                         elide: Text.ElideRight
                         // TRANSLATORS: today's high and low, e.g. "High 13° · Low 9°"
                         text: Weather.forecast.length > 0 ? Tr.tr("High %1 \u00b7 Low %2").arg(Weather.formatTemp(Weather.forecast[0].maxTempC, true)).arg(Weather.formatTemp(Weather.forecast[0].minTempC, true)) : ""
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
@@ -436,12 +437,12 @@ WidgetCard {
                 anchors.bottom: parent.bottom
                 implicitWidth: height
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3secondaryContainer
+                color: Colours.palette.secondaryContainer
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: Weather.icon
-                    color: Colours.palette.m3onSecondaryContainer
+                    color: Colours.palette.onSecondaryContainer
                     fontStyle: Tokens.font.icon.medium
                 }
             }
@@ -453,7 +454,7 @@ WidgetCard {
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignHCenter
                 text: Weather.temp
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.headline.builders.medium.weight(Font.DemiBold).build()
             }
         }
@@ -469,7 +470,7 @@ component DetailTile: StyledRect {
     Layout.fillWidth: true
     Layout.fillHeight: true
     radius: Tokens.rounding.medium
-    color: Colours.palette.m3surfaceContainerHigh
+    color: Colours.palette.surfaceContainerHigh
     clip: true
 
     // The icon is a large faint mark behind the reading rather than a glyph beside its label: a
@@ -480,7 +481,7 @@ component DetailTile: StyledRect {
         anchors.rightMargin: -Tokens.padding.extraSmall
         anchors.bottomMargin: -Tokens.padding.small
         text: tile.icon
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         opacity: 0.18
         fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.1).build()
     }
@@ -496,7 +497,7 @@ component DetailTile: StyledRect {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: tile.label
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
 
@@ -504,7 +505,7 @@ component DetailTile: StyledRect {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: tile.value
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
         }
     }
@@ -518,13 +519,13 @@ component Stat: RowLayout {
 
     MaterialIcon {
         text: parent.icon
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         fontStyle: Tokens.font.icon.small
     }
 
     StyledText {
         text: parent.text
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.small
     }
 }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.misc
@@ -36,7 +37,7 @@ Item {
 
             MaterialIcon {
                 text: "event"
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.small
             }
 
@@ -44,7 +45,7 @@ Item {
                 Layout.fillWidth: true
                 text: Tr.tr("Coming up")
                 elide: Text.ElideRight
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.title.small
             }
 
@@ -62,7 +63,7 @@ Item {
             Layout.fillWidth: true
             visible: !CalendarEvents.ready || root.groups.length === 0
             wrapMode: Text.Wrap
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.medium
             text: {
                 if (!CalendarEvents.available)
@@ -101,7 +102,7 @@ Item {
                         StyledText {
                             Layout.leftMargin: Tokens.padding.small
                             text: CalendarEvents.dayLabel(group.modelData.day)
-                            color: Colours.palette.m3onSurfaceVariant
+                            color: Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.builders.medium.weight(Font.Medium).build()
                         }
 

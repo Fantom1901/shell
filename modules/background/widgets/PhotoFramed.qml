@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -53,7 +54,7 @@ Item {
         layer.smooth: true
         layer.effect: MultiEffect {
             shadowEnabled: true
-            shadowColor: Colours.palette.m3shadow
+            shadowColor: "black"
             shadowOpacity: 0.4
             shadowBlur: 0.5
             shadowVerticalOffset: 3
@@ -64,7 +65,7 @@ Item {
 
             anchors.fill: parent
             radius: Tokens.rounding.extraSmall
-            color: Colours.palette.m3secondaryFixed
+            color: Colours.palette.secondaryFixed
             antialiasing: true
 
             ClipRect {
@@ -76,13 +77,13 @@ Item {
                 anchors.margins: Tokens.padding.medium
                 height: parent.height - Tokens.padding.medium - caption.height
                 radius: 2
-                color: Colours.palette.m3onSecondaryFixedVariant
+                color: Colours.palette.onSecondaryFixedVariant
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     visible: !root.entry
                     text: "photo"
-                    color: Colours.palette.m3secondaryFixedDim
+                    color: Colours.palette.secondaryFixedDim
                     fontStyle: Tokens.font.icon.large
                 }
 
@@ -111,7 +112,7 @@ Item {
                     visible: root.count > 1
                     icon: "chevron_left"
                     type: IconButton.Text
-                    inactiveOnColour: Colours.palette.m3onSecondaryFixedVariant
+                    inactiveOnColour: Colours.palette.onSecondaryFixedVariant
                     onClicked: root.step(-1)
                 }
 
@@ -125,7 +126,7 @@ Item {
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideMiddle
                         text: root.entry ? root.entry.baseName : Tr.tr("No photos in the folder")
-                        color: Colours.palette.m3onSecondaryFixed
+                        color: Colours.palette.onSecondaryFixed
                         font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
                     }
 
@@ -135,7 +136,7 @@ Item {
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
                         text: root.entry ? Qt.formatDate(root.entry.lastModified, "d MMM yyyy") : ""
-                        color: Colours.palette.m3onSecondaryFixedVariant
+                        color: Colours.palette.onSecondaryFixedVariant
                         font: Tokens.font.label.small
                     }
                 }
@@ -144,7 +145,7 @@ Item {
                     visible: root.count > 1
                     icon: "chevron_right"
                     type: IconButton.Text
-                    inactiveOnColour: Colours.palette.m3onSecondaryFixedVariant
+                    inactiveOnColour: Colours.palette.onSecondaryFixedVariant
                     onClicked: root.step(1)
                 }
             }

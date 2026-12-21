@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -42,7 +43,7 @@ Item {
     StyledRect {
         anchors.fill: parent
         radius: Tokens.rounding.full
-        color: Colours.tPalette.m3surfaceContainerHigh
+        color: Colours.tPalette.surfaceContainerHigh
     }
 
     // The selection. Placed over its choice by binding to where that choice is, so a row that is
@@ -57,7 +58,7 @@ Item {
         width: root.selectedItem?.width ?? 0
         height: row.height
         radius: Tokens.rounding.full
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         visible: root.selectedItem !== null && width > 0
 
         onVisibleChanged: if (visible)
@@ -98,7 +99,7 @@ Item {
                 required property var modelData
                 required property int index
                 readonly property bool selected: root.selectedIndex === index
-                readonly property color onColour: choice.selected ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                readonly property color onColour: choice.selected ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
 
                 Layout.fillWidth: root.fillWidth
                 Layout.fillHeight: true

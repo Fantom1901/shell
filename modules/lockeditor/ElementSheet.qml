@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.canvas
@@ -30,12 +31,12 @@ StyledRect {
     implicitWidth: 1120
     implicitHeight: 720
     radius: Tokens.rounding.extraLarge
-    color: Colours.palette.m3surfaceContainer
+    color: Colours.palette.surfaceContainer
 
     // An outline rather than a drop shadow: a shadow would have the whole sheet, live previews and
     // all, redrawn through a layer every time any of them changed
     border.width: 1
-    border.color: Colours.palette.m3outlineVariant
+    border.color: Colours.palette.outlineVariant
 
     MouseArea {
         anchors.fill: parent
@@ -63,7 +64,7 @@ StyledRect {
             StyledText {
                 Layout.fillWidth: true
                 text: Tr.tr("Add to the lock screen")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.headline.small
                 elide: Text.ElideRight
             }
@@ -71,7 +72,7 @@ StyledRect {
             StyledText {
                 Layout.fillWidth: true
                 text: Tr.tr("Point at one to preview it, click it to add it.")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 elide: Text.ElideRight
             }
@@ -125,7 +126,7 @@ StyledRect {
                     StyledText {
                         Layout.topMargin: group.index === 0 ? 0 : Tokens.spacing.large
                         text: group.modelData.name
-                        color: Colours.palette.m3primary
+                        color: Colours.palette.primary
                         font: Tokens.font.label.large
                     }
 
@@ -150,11 +151,11 @@ StyledRect {
                                 Layout.alignment: Qt.AlignTop
                                 implicitHeight: 56
                                 radius: Tokens.rounding.large
-                                color: tile.current ? Colours.palette.m3secondaryContainer : Colours.palette.m3surfaceContainerHigh
+                                color: tile.current ? Colours.palette.secondaryContainer : Colours.palette.surfaceContainerHigh
 
                                 StateLayer {
                                     radius: tile.radius
-                                    color: tile.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                                    color: tile.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                                     onContainsMouseChanged: {
                                         if (containsMouse)
                                             root.previewKind = tile.modelData.id;
@@ -172,12 +173,12 @@ StyledRect {
                                         implicitWidth: 40
                                         implicitHeight: 40
                                         radius: Tokens.rounding.medium
-                                        color: tile.current ? Colours.palette.m3primary : Colours.palette.m3surfaceContainerHighest
+                                        color: tile.current ? Colours.palette.primary : Colours.palette.surfaceContainerHighest
 
                                         MaterialIcon {
                                             anchors.centerIn: parent
                                             text: tile.modelData.icon
-                                            color: tile.current ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                                            color: tile.current ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                                             fontStyle: Tokens.font.icon.medium
                                         }
                                     }
@@ -185,7 +186,7 @@ StyledRect {
                                     StyledText {
                                         Layout.fillWidth: true
                                         text: tile.modelData.name
-                                        color: tile.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                                        color: tile.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                                         font: Tokens.font.body.medium
                                         elide: Text.ElideRight
                                     }
@@ -230,7 +231,7 @@ StyledRect {
 
             Rectangle {
                 anchors.fill: parent
-                color: Colours.palette.m3scrim
+                color: "black"
                 opacity: 0.4
             }
 
@@ -275,7 +276,7 @@ StyledRect {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.previewInfo?.name ?? ""
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.medium
                     elide: Text.ElideRight
                 }
@@ -283,7 +284,7 @@ StyledRect {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.previewInfo?.description ?? ""
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                     wrapMode: Text.WordWrap
                     maximumLineCount: 2

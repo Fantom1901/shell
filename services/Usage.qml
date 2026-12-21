@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.utils
 
 // NOTE(fork): reads back what daemons/UsageTracker.qml records: screen time per app and per
@@ -399,8 +400,8 @@ Singleton {
             other: 0.0
         };
         if (cat === "system" || cat === "other")
-            return Qt.alpha(Colours.palette.m3onSurfaceVariant, 0.55);
-        return Qt.hsla(hues[cat] ?? 0.6, Colours.light ? 0.55 : 0.6, Colours.light ? 0.5 : 0.72, 1);
+            return Qt.alpha(Colours.palette.onSurfaceVariant, 0.55);
+        return Qt.hsla(hues[cat] ?? 0.6, (Colours.mode === Colours.Light) ? 0.55 : 0.6, (Colours.mode === Colours.Light) ? 0.5 : 0.72, 1);
     }
 
     // One app's or site's hours of the day (in seconds), for today or summed over the last week

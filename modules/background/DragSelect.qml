@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -37,9 +38,9 @@ Item {
         height: Math.abs(root.endY - root.startY)
 
         radius: Tokens.rounding.extraSmall
-        color: Qt.alpha(Colours.palette.m3primary, 0.18)
+        color: Qt.alpha(Colours.palette.primary, 0.18)
         border.width: 1
-        border.color: Qt.alpha(Colours.palette.m3primary, 0.85)
+        border.color: Qt.alpha(Colours.palette.primary, 0.85)
 
         // Shows at once when the drag starts and fades out once it is let go, where it was left
         opacity: root.dragging ? 1 : 0

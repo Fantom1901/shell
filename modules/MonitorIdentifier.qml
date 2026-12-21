@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.services
@@ -48,7 +49,7 @@ Variants {
             implicitWidth: Tokens.padding.large * 14
             implicitHeight: Tokens.padding.large * 14
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
             opacity: root.active ? 0.92 : 0
 
             // Prevent the MouseArea behind from stealing this click
@@ -66,14 +67,14 @@ Variants {
                     text: win.monitor?.id ?? "?"
                     font.pointSize: 96
                     font.bold: true
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: win.monitorData?.name ?? Hyprctl.monitors[win.monitor?.id]?.name ?? ""
                     font: Tokens.font.body.medium
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                 }
             }
 

@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import M3Shapes
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -141,7 +142,7 @@ ListView {
             anchors.centerIn: parent
             implicitSize: root.dotSize * 1.5
             shape: root.shapeQueue[char.index % root.shapeQueue.length] ?? MaterialShape.Circle
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
 
             Behavior on color {
                 CAnim {}

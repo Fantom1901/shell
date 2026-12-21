@@ -48,7 +48,7 @@ StyledWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.alpha(Colours.palette.m3scrim, 0.55 * root.reveal)
+        color: Qt.alpha("black", 0.55 * root.reveal)
     }
 
     HyprlandFocusGrab {

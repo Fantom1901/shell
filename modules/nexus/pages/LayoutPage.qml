@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -367,7 +368,7 @@ PageBase {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
             text: root.editLayer === "shell" ? Tr.tr("Drag a tile to move that part of the shell. It snaps to the places it supports, and the change applies straight away.") : Tr.tr("Now editing the desktop: the widgets and app icons sit on the wallpaper, underneath everything else. Drag them to a corner.")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.body.small
         }
 
@@ -397,9 +398,9 @@ PageBase {
 
             Layout.fillWidth: true
             Layout.preferredHeight: width / root.aspect
-            color: Colours.palette.m3surfaceContainerLowest
+            color: Colours.palette.surfaceContainerLowest
             radius: Tokens.rounding.large
-            border.color: Colours.palette.m3outlineVariant
+            border.color: Colours.palette.outlineVariant
             border.width: 1
 
             // Slots the dragged tile can land on
@@ -419,8 +420,8 @@ PageBase {
                     width: r.width
                     height: r.height
                     radius: Tokens.rounding.small
-                    color: ghost.hot ? Qt.alpha(Colours.palette.m3primary, 0.25) : "transparent"
-                    border.color: ghost.hot ? Colours.palette.m3primary : Colours.palette.m3outline
+                    color: ghost.hot ? Qt.alpha(Colours.palette.primary, 0.25) : "transparent"
+                    border.color: ghost.hot ? Colours.palette.primary : Colours.palette.outline
                     border.width: ghost.hot ? 2 : 1
                     opacity: ghost.hot ? 1 : 0.5
                     z: 50
@@ -443,8 +444,8 @@ PageBase {
                     property real dragDX
                     property real dragDY
 
-                    readonly property color fill: modelData.kind === "bar" ? Colours.palette.m3primary : modelData.kind === "panel" ? Colours.palette.m3secondaryContainer : modelData.kind === "side" ? Colours.palette.m3tertiaryContainer : Colours.palette.m3surfaceContainerHighest
-                    readonly property color ink: modelData.kind === "bar" ? Colours.palette.m3onPrimary : modelData.kind === "panel" ? Colours.palette.m3onSecondaryContainer : modelData.kind === "side" ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurface
+                    readonly property color fill: modelData.kind === "bar" ? Colours.palette.primary : modelData.kind === "panel" ? Colours.palette.secondaryContainer : modelData.kind === "side" ? Colours.palette.tertiaryContainer : Colours.palette.surfaceContainerHighest
+                    readonly property color ink: modelData.kind === "bar" ? Colours.palette.onPrimary : modelData.kind === "panel" ? Colours.palette.onSecondaryContainer : modelData.kind === "side" ? Colours.palette.onTertiaryContainer : Colours.palette.onSurface
 
                     readonly property bool active: root.inActiveLayer(modelData.kind)
 
@@ -496,7 +497,7 @@ PageBase {
                         radius: tile.modelData.kind === "bar" ? Tokens.rounding.small : Tokens.rounding.medium
                         color: Qt.alpha(tile.fill, tile.dragging ? 1 : 0.85)
                         border.width: tile.dragging ? 2 : 1
-                        border.color: tile.dragging ? Colours.palette.m3primary : Qt.alpha(tile.ink, 0.3)
+                        border.color: tile.dragging ? Colours.palette.primary : Qt.alpha(tile.ink, 0.3)
                     }
 
                     RowLayout {
@@ -594,7 +595,7 @@ PageBase {
 
                     MaterialIcon {
                         text: row.modelData.icon
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                     }
 
@@ -607,7 +608,7 @@ PageBase {
 
                     StyledText {
                         text: root.prettySlot(root.currentSlot(row.modelData.id))
-                        color: Colours.palette.m3primary
+                        color: Colours.palette.primary
                         font: Tokens.font.label.medium
                     }
                 }
@@ -618,7 +619,7 @@ PageBase {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
             text: Tr.tr("The sidebar and utilities share one side; notification popups and toasts can each go in any corner, and share a column when they pick the same one. With \"Mirror panels with a right-hand bar\" on in the Taskbar settings, every side panel also flips when the bar is on the right.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 

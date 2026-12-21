@@ -4,6 +4,7 @@ import QtQuick
 import M3Shapes
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -66,14 +67,14 @@ Item {
             implicitSize: root.size
             shape: root.shapes[root.shapeIndex]
             animationDuration: PowerSaving.animations ? Tokens.anim.durations.large : 0
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
         }
 
         MaterialIcon {
             anchors.centerIn: parent
             visible: !root.entry
             text: "photo"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.large
         }
 
@@ -105,7 +106,7 @@ Item {
         visible: !root.entry
         horizontalAlignment: Text.AlignHCenter
         text: Tr.tr("No photos in the folder")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
         wrapMode: Text.Wrap
     }

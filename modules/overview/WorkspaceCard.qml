@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -83,7 +84,7 @@ ClippingRectangle {
 
     // Animated through a plain property: ClippingRectangle's border is an alias into an
     // inner rectangle, and a Behavior directly on border.color crashes Quickshell
-    property color borderColour: root.active ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3primary, 0)
+    property color borderColour: root.active ? Colours.palette.primary : Qt.alpha(Colours.palette.primary, 0)
 
     signal pointerMoved
     // Pressed on the tile itself rather than on a window, so the whole workspace can be dragged
@@ -280,7 +281,7 @@ ClippingRectangle {
     // Occupied workspaces sit one step up the surface ladder from the empty ones, so the tones
     // read as panel, tile, window preview.
 
-    color: root.occupied ? Colours.tPalette.m3surfaceContainerHigh : Colours.tPalette.m3surfaceContainer
+    color: root.occupied ? Colours.tPalette.surfaceContainerHigh : Colours.tPalette.surfaceContainer
 
     // NOTE(fork): tiles are told apart by their tone, not outlined; only the focused workspace
     // takes a ring, in the primary colour. The width stays put (the windows are laid out inside
@@ -400,7 +401,7 @@ ClippingRectangle {
         opacity: edgeBar.bounds ? 1 : 0
         z: 5
         radius: Tokens.rounding.full
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
 
         x: {
             const b = edgeBar.bounds;
@@ -445,7 +446,7 @@ ClippingRectangle {
         opacity: slot.card && slot.other ? 1 : 0
         z: 5
         radius: Tokens.rounding.full
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
 
         x: {
             if (!slot.card || !slot.other)
@@ -505,9 +506,9 @@ ClippingRectangle {
         anchors.fill: parent
         anchors.margins: 3
         radius: root.radius - 3
-        color: Qt.alpha(Colours.palette.m3tertiary, 0.12)
+        color: Qt.alpha(Colours.palette.tertiary, 0.12)
         border.width: 1
-        border.color: Colours.palette.m3tertiary
+        border.color: Colours.palette.tertiary
         opacity: root.selected ? 1 : 0
 
         Behavior on opacity {
@@ -521,9 +522,9 @@ ClippingRectangle {
     StyledRect {
         anchors.fill: parent
         radius: root.radius
-        color: Qt.alpha(Colours.palette.m3primary, 0.18)
+        color: Qt.alpha(Colours.palette.primary, 0.18)
         border.width: 1
-        border.color: Colours.palette.m3primary
+        border.color: Colours.palette.primary
         opacity: root.dropTarget ? 1 : 0
 
         Behavior on opacity {
@@ -541,7 +542,7 @@ ClippingRectangle {
         anchors.centerIn: parent
         visible: !root.occupied
         text: root.wsLabel
-        color: Qt.alpha(root.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant, root.active || root.selected ? 0.55 : 0.28)
+        color: Qt.alpha(root.active ? Colours.palette.primary : Colours.palette.onSurfaceVariant, root.active || root.selected ? 0.55 : 0.28)
         font: Tokens.font.headline.builders.large.scale(Math.max(1, root.cardHeight / 130)).weight(Font.DemiBold).build()
     }
 
@@ -560,7 +561,7 @@ ClippingRectangle {
         radius: Tokens.rounding.full
         // Filled tonal pills: the focused workspace's in the primary colour, the rest in the
         // secondary container, solid so they stay readable over a bright window preview
-        color: root.active ? Colours.palette.m3primary : Colours.palette.m3secondaryContainer
+        color: root.active ? Colours.palette.primary : Colours.palette.secondaryContainer
 
         // The handle for carrying the whole workspace: a window preview usually covers all of the
         // tile, so there is often no bare part of it to grab. A click here still opens it.
@@ -582,7 +583,7 @@ ClippingRectangle {
 
             anchors.centerIn: parent
             text: root.wsLabel
-            color: root.active ? Colours.palette.m3onPrimary : Colours.palette.m3onSecondaryContainer
+            color: root.active ? Colours.palette.onPrimary : Colours.palette.onSecondaryContainer
             font: Tokens.font.label.builders.large.weight(Font.DemiBold).build()
         }
     }
@@ -596,14 +597,14 @@ ClippingRectangle {
         implicitWidth: Math.max(implicitHeight, count.implicitWidth + Tokens.padding.small * 2)
         implicitHeight: count.implicitHeight + Tokens.padding.extraSmall * 2
         radius: Tokens.rounding.full
-        color: Colours.palette.m3surfaceContainerHighest
+        color: Colours.palette.surfaceContainerHighest
 
         StyledText {
             id: count
 
             anchors.centerIn: parent
             text: root.windows.length
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.builders.large.weight(Font.DemiBold).build()
         }
     }

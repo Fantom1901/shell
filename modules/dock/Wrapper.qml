@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -175,7 +176,7 @@ Item {
         anchors.fill: content
         visible: root.floating
         radius: Tokens.rounding.extraLarge
-        color: Colours.tPalette.m3surface
+        color: Colours.tPalette.surface
     }
 
     Item {

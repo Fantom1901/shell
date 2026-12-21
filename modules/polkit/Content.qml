@@ -7,6 +7,7 @@ import Quickshell
 import Caelestia.Blobs
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -178,7 +179,7 @@ Item {
 
         // Hosted, the drawers window dims the screen instead, under the panel: dimmed from here, over
         // the top of it, the panel would be dimmed too
-        color: Qt.alpha(Colours.palette.m3scrim, root.hosted ? 0 : 0.45 * root.openProg)
+        color: Qt.alpha("black", root.hosted ? 0 : 0.45 * root.openProg)
 
         // Swallows clicks meant for whatever is underneath
         MouseArea {
@@ -200,13 +201,13 @@ Item {
         layer.effect: MultiEffect {
             shadowEnabled: PowerSaving.shadows
             blurMax: 15
-            shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.7)
+            shadowColor: Qt.alpha("black", 0.7)
         }
 
         BlobGroup {
             id: blobGroup
 
-            color: Colours.tPalette.m3surface
+            color: Colours.tPalette.surface
             smoothing: root.Config.border.smoothing
         }
 
@@ -261,7 +262,7 @@ Item {
             opacity: root.hosted ? 0 : root.pillProg
             visible: opacity > 0.01
             text: "shield_lock"
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.large
         }
 
@@ -287,7 +288,7 @@ Item {
                     implicitWidth: implicitHeight
                     implicitHeight: shield.implicitHeight + Tokens.padding.medium * 2
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     MaterialIcon {
                         id: shield
@@ -295,7 +296,7 @@ Item {
                         anchors.centerIn: parent
                         visible: root.actionIcon === ""
                         text: "shield_lock"
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         fontStyle: Tokens.font.icon.medium
                     }
 
@@ -310,7 +311,7 @@ Item {
                         sourceComponent: ColouredIcon {
                             anchors.fill: parent
                             source: root.actionIcon
-                            colour: Colours.palette.m3onSecondaryContainer
+                            colour: Colours.palette.onSecondaryContainer
                             layer.enabled: root.heldIcon.endsWith("symbolic")
                         }
                     }
@@ -324,7 +325,7 @@ Item {
                         Layout.fillWidth: true
 
                         text: Tr.tr("Authentication required")
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.title.small
                         elide: Text.ElideRight
                     }
@@ -337,7 +338,7 @@ Item {
                         Layout.fillWidth: true
 
                         text: root.heldMessage
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                         maximumLineCount: 3
@@ -394,7 +395,7 @@ Item {
                 // NOTE(fork): a hidden answer is shown as the lock screen shows one, as shapes
                 // settling into dots (see PasswordShapes.qml), drawn over the field's own text,
                 // which goes see-through along with its cursor while they are there
-                color: shapes.shown ? "transparent" : Colours.palette.m3onSurface
+                color: shapes.shown ? "transparent" : Colours.palette.onSurface
                 cursorVisible: !shapes.shown
 
                 onAccepted: root.submit()
@@ -423,7 +424,7 @@ Item {
 
                 visible: text !== ""
                 text: root.notice
-                color: root.noticeIsError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: root.noticeIsError ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 maximumLineCount: 2

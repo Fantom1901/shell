@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -153,7 +154,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Colours.palette.m3surfaceContainerHighest
+        color: Colours.palette.surfaceContainerHighest
     }
 
     Repeater {
@@ -312,14 +313,14 @@ Item {
             implicitWidth: 22
             implicitHeight: 22
             radius: Tokens.rounding.full
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             border.width: 2
-            border.color: Colours.palette.m3onPrimary
+            border.color: Colours.palette.onPrimary
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "place"
-                color: Colours.palette.m3onPrimary
+                color: Colours.palette.onPrimary
                 fontStyle: Tokens.font.icon.small
                 fill: 1
             }
@@ -331,9 +332,9 @@ Item {
             implicitWidth: 6
             implicitHeight: 6
             radius: width / 2
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             border.width: 1
-            border.color: Colours.palette.m3onPrimary
+            border.color: Colours.palette.onPrimary
         }
     }
 
@@ -344,14 +345,14 @@ Item {
         implicitWidth: attribution.implicitWidth + Tokens.padding.small * 2
         implicitHeight: attribution.implicitHeight + Tokens.padding.extraSmall * 2
         topLeftRadius: Tokens.rounding.small
-        color: Qt.alpha(Colours.palette.m3surface, 0.75)
+        color: Qt.alpha(Colours.palette.surface, 0.75)
 
         StyledText {
             id: attribution
 
             anchors.centerIn: parent
             text: "© OpenStreetMap"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }

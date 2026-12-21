@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -23,7 +24,7 @@ Item {
     property int shownSeconds: root.seconds
 
     property bool interactive: true
-    property color accent: Colours.palette.m3primary
+    property color accent: Colours.palette.primary
 
     // One turn of the rim, and the smallest step it snaps to
     readonly property int turnSeconds: 3600
@@ -77,7 +78,7 @@ Item {
         strokeWidth: 12
         value: root.fill
         fgColour: root.accent
-        bgColour: Colours.palette.m3surfaceContainerHighest
+        bgColour: Colours.palette.surfaceContainerHighest
         // The grip below stands at the end of the arc already; the ring's own end dot sits at the
         // other end of it, where it reads as a speck of nothing at the top of the dial
         hasEndIndicator: false

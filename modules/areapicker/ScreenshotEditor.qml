@@ -9,6 +9,7 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -454,7 +455,7 @@ FloatingWindow {
     }
 
     title: Tr.tr("Screenshot editor")
-    color: Colours.tPalette.m3surface
+    color: Colours.tPalette.surface
     surfaceFormat.opaque: false
 
     // Open at a size that shows the whole capture without filling the screen.
@@ -780,7 +781,7 @@ FloatingWindow {
             Layout.topMargin: Tokens.padding.small
             Layout.bottomMargin: Tokens.padding.small
             implicitWidth: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         IconButton {
@@ -807,7 +808,7 @@ FloatingWindow {
             Layout.topMargin: Tokens.padding.small
             Layout.bottomMargin: Tokens.padding.small
             implicitWidth: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         IconButton {
@@ -847,7 +848,7 @@ FloatingWindow {
                 }
                 return "";
             }
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
             elide: Text.ElideRight
         }
@@ -1080,7 +1081,7 @@ FloatingWindow {
                                     visible: overlay.isSelected
                                     color: "transparent"
                                     border.width: scene.lineWidth
-                                    border.color: Colours.palette.m3primary
+                                    border.color: Colours.palette.primary
                                 }
 
                                 // Corner handles resize the image, keeping its shape unless
@@ -1099,9 +1100,9 @@ FloatingWindow {
                                         width: scene.handleSize
                                         height: scene.handleSize
                                         radius: width / 2
-                                        color: Colours.palette.m3primary
+                                        color: Colours.palette.primary
                                         border.width: scene.lineWidth
-                                        border.color: Colours.palette.m3onPrimary
+                                        border.color: Colours.palette.onPrimary
 
                                         MouseArea {
                                             property point start
@@ -1318,7 +1319,7 @@ FloatingWindow {
                             height: root.pendingCrop.height
                             color: "transparent"
                             border.width: scene.lineWidth
-                            border.color: Colours.palette.m3primary
+                            border.color: Colours.palette.primary
 
                             // Dragging inside the crop moves it, keeping it on the capture.
                             MouseArea {
@@ -1353,9 +1354,9 @@ FloatingWindow {
                                     width: scene.handleSize
                                     height: scene.handleSize
                                     radius: width / 2
-                                    color: Colours.palette.m3primary
+                                    color: Colours.palette.primary
                                     border.width: scene.lineWidth
-                                    border.color: Colours.palette.m3onPrimary
+                                    border.color: Colours.palette.onPrimary
 
                                     MouseArea {
                                         // The corner opposite the handle, which stays where it is.

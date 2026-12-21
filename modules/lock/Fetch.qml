@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -18,7 +19,7 @@ StyledRect {
 
     implicitHeight: layout.implicitHeight + content.anchors.margins * 2
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     clip: true
 
     Item {
@@ -57,7 +58,7 @@ StyledRect {
                     implicitWidth: prompt.implicitWidth + Tokens.padding.large * 2
                     implicitHeight: prompt.implicitHeight + Tokens.padding.medium * 2
 
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     radius: Tokens.rounding.medium
 
                     MonoText {
@@ -65,7 +66,7 @@ StyledRect {
 
                         anchors.centerIn: parent
                         text: ">"
-                        color: Colours.palette.m3onPrimary
+                        color: Colours.palette.onPrimary
                     }
                 }
 
@@ -166,7 +167,7 @@ StyledRect {
         ColouredIcon {
             source: SysInfo.osLogo
             implicitSize: height
-            colour: Colours.palette.m3primary
+            colour: Colours.palette.primary
             layer.enabled: Config.lock.recolourLogo
         }
     }

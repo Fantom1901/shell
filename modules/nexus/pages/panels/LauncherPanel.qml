@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -114,7 +115,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("The commands shown when the action prefix is typed. Drag to reorder, switch one off to hide it, or remove it. Add a custom command below to run anything on your system.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -172,7 +173,7 @@ PageBase {
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("Add a custom command")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.medium
                 }
 

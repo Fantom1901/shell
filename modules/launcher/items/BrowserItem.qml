@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.launcher.services
@@ -49,7 +50,7 @@ Item {
 
         // The address it will actually open, so a bare host or a search is visible before Enter
         StyledText {
-            color: root.url ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+            color: root.url ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
             text: root.url || Tr.trCtx("Type a link or search term", "launcher browser hint")
             elide: Text.ElideMiddle
             font: Tokens.font.body.medium
@@ -61,7 +62,7 @@ Item {
         StyledRect {
             visible: !!root.url
 
-            color: Colours.palette.m3tertiary
+            color: Colours.palette.tertiary
             radius: Tokens.rounding.large
             clip: true
 
@@ -75,7 +76,7 @@ Item {
 
                 onClicked: root.onClicked()
 
-                color: Colours.palette.m3onTertiary
+                color: Colours.palette.onTertiary
             }
 
             StyledText {
@@ -86,7 +87,7 @@ Item {
                 anchors.rightMargin: Tokens.spacing.small
 
                 text: root.address ? Tr.tr("Open in new tab") : Tr.tr("Search the web")
-                color: Colours.palette.m3onTertiary
+                color: Colours.palette.onTertiary
                 font: Tokens.font.label.medium
 
                 opacity: stateLayer.containsMouse ? 1 : 0
@@ -106,7 +107,7 @@ Item {
                 anchors.rightMargin: Tokens.padding.medium
 
                 text: "open_in_new"
-                color: Colours.palette.m3onTertiary
+                color: Colours.palette.onTertiary
                 fontStyle: Tokens.font.icon.large
             }
 

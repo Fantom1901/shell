@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -109,7 +110,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.medium
             text: Tr.tr("Written to ~/.config/caelestia/hypr-user.lua and applied right away, so they survive a restart. Settings left alone use your Hyprland config.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.center
@@ -73,7 +74,7 @@ Item {
             implicitWidth: dial.implicitWidth + Tokens.padding.extraLarge * 2 * root.faceScale
             implicitHeight: implicitWidth
             radius: implicitWidth / 2
-            color: Qt.alpha(Colours.palette.m3surface, 0.45)
+            color: Qt.alpha(Colours.palette.surface, 0.45)
 
             AnalogueClock {
                 id: dial

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.center
@@ -36,7 +37,7 @@ FocusScope {
             Layout.alignment: Qt.AlignVCenter
             visible: (root.opts.label ?? "") !== ""
             text: root.opts.label ?? ""
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.mono.builders.medium.scale(root.s * 1.15).weight(Font.Bold).build()
         }
 

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -11,13 +12,13 @@ import qs.services
 StyledRect {
     id: root
 
-    readonly property color colour: Colours.palette.m3tertiary
+    readonly property color colour: Colours.palette.tertiary
     readonly property int padding: Config.bar.clock.background ? Tokens.padding.medium : Tokens.padding.extraSmall
 
     implicitWidth: layout.implicitWidth + padding * 2
     implicitHeight: Tokens.sizes.bar.innerWidth
 
-    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.clock.background ? Colours.tPalette.m3surfaceContainer.a : 0)
+    color: Qt.alpha(Colours.tPalette.surfaceContainer, Config.bar.clock.background ? Colours.tPalette.surfaceContainer.a : 0)
     radius: Tokens.rounding.full
 
     RowLayout {
@@ -43,7 +44,7 @@ StyledRect {
             visible: Config.bar.clock.showDate
             Layout.preferredWidth: 1
             Layout.preferredHeight: Tokens.font.body.small.pointSize
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         StyledText {

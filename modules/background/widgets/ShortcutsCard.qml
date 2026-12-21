@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -70,7 +71,7 @@ WidgetCard {
         visible: shortcuts.apps.length === 0
         wrapMode: Text.Wrap
         text: Tr.tr("Pin apps in the launcher to see them here")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
@@ -96,13 +97,13 @@ WidgetCard {
                 Layout.preferredWidth: 1
                 Layout.preferredHeight: 1
                 radius: Tokens.rounding.large
-                color: Qt.alpha(Colours.palette.m3surfaceContainerHighest, 0.6)
+                color: Qt.alpha(Colours.palette.surfaceContainerHighest, 0.6)
 
                 StateLayer {
                     id: gridLayer
 
                     radius: Tokens.rounding.large
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     disabled: shortcuts.preview
                     onClicked: shortcuts.launch(gridTile.modelData)
                     onContainsMouseChanged: {
@@ -156,7 +157,7 @@ WidgetCard {
                     width: Math.min(parent.width, parent.height)
                     height: width
                     radius: Tokens.rounding.large
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     disabled: shortcuts.preview
                     onClicked: shortcuts.launch(rowTile.modelData)
                 }

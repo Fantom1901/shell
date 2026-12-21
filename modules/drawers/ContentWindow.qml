@@ -8,9 +8,11 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import Caelestia.Blobs
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.containers
+import qs.components.effects
 import qs.services
 import qs.modules.bar
 import qs.modules.festive
@@ -56,7 +58,7 @@ StyledWindow {
 
     readonly property real borderLayoutThickness: hasFullscreen ? 0 : contentItem.Config.border.thickness
 
-    property color surfaceColour: Colours.tPalette.m3surface
+    property color surfaceColour: Colours.tPalette.surface
 
     // NOTE(fork): the dot in the frame's top-right corner (border.notifBadge), shown for as long as anything is
     // left in the notification centre. Held back while a popup is up, where it would merge into the popup's panel
@@ -214,7 +216,7 @@ StyledWindow {
     StyledRect {
         anchors.fill: parent
         opacity: (root.screenState.session && Config.session.enabled) || panels.popouts.detachedMode !== "" ? 0.5 : 0
-        color: Colours.palette.m3scrim
+        color: "black"
 
         Behavior on opacity {
             Anim {
@@ -228,7 +230,7 @@ StyledWindow {
     StyledRect {
         anchors.fill: parent
         visible: authBg.hosting
-        color: Qt.alpha(Colours.palette.m3scrim, 0.45 * NotchIsland.authProg)
+        color: Qt.alpha("black", 0.45 * NotchIsland.authProg)
     }
 
     // NOTE(fork): the lights plugin's string along the top of the screen. Drawn here, under the frame,
@@ -257,7 +259,7 @@ StyledWindow {
         layer.effect: MultiEffect {
             shadowEnabled: PowerSaving.shadows
             blurMax: 15
-            shadowColor: Qt.alpha(Colours.palette.m3shadow, Math.max(0, root.shadowOpacity))
+            shadowColor: Qt.alpha("black", Math.max(0, root.shadowOpacity))
         }
 
         BlobGroup {
@@ -540,18 +542,13 @@ StyledWindow {
         radius: d / 2
         visible: root.badgeProg > 0.01
         scale: root.badgeProg
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
     }
 
     // Screen rounding: black inverted corners drawn over the frame's edges
-    Loader {
+    InvertedCorners {
         anchors.fill: parent
-        asynchronous: true
-        active: Config.border.screenRounding * root.roundingScale > 0
-
-        sourceComponent: ScreenCorners {
-            radius: Config.border.screenRounding * root.roundingScale
-        }
+        radius: Config.border.screenRounding * root.roundingScale
     }
 
     ShellState.ComponentRef {

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -44,10 +45,10 @@ ConnectedRect {
         }
     ]
     readonly property var stateColours: ({
-            awake: Colours.palette.m3primary,
-            locked: Colours.palette.m3secondary,
-            dark: Colours.palette.m3tertiary,
-            asleep: Colours.palette.m3outline
+            awake: Colours.palette.primary,
+            locked: Colours.palette.secondary,
+            dark: Colours.palette.tertiary,
+            asleep: Colours.palette.outline
         })
 
     // While a handle is held, the minute it is over, so the track recolours as it moves
@@ -119,7 +120,7 @@ ConnectedRect {
 
             StyledText {
                 text: Tr.tr("Drag a handle along the line to change when it happens, or past the end for never")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
         }
@@ -174,7 +175,7 @@ ConnectedRect {
                 radius: 11
                 color: "transparent"
                 border.width: 2
-                border.color: Colours.palette.m3outlineVariant
+                border.color: Colours.palette.outlineVariant
             }
 
             Repeater {
@@ -186,7 +187,7 @@ ConnectedRect {
                     x: plot.x0 + modelData * plot.step - width / 2
                     y: plot.trackY + plot.trackHeight + 8
                     text: modelData === 0 ? "0" : modelData === 60 ? Tr.tr("1 h") : Tr.tr("%1 min").arg(modelData)
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
@@ -195,7 +196,7 @@ ConnectedRect {
                 x: plot.neverX - width / 2
                 y: plot.trackY + plot.trackHeight + 8
                 text: Tr.tr("Never")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
 
@@ -240,7 +241,7 @@ ConnectedRect {
                         implicitWidth: chipRow.implicitWidth + Tokens.padding.medium * 2
                         implicitHeight: 30
                         radius: Tokens.rounding.full
-                        color: marker.held ? Colours.palette.m3secondaryContainer : Colours.layer(Colours.palette.m3surfaceContainerHigh, 2)
+                        color: marker.held ? Colours.palette.secondaryContainer : Colours.layer(Colours.palette.surfaceContainerHigh, 2)
 
                         Row {
                             id: chipRow
@@ -258,14 +259,14 @@ ConnectedRect {
                             StyledText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: marker.modelData.label
-                                color: Colours.palette.m3onSurface
+                                color: Colours.palette.onSurface
                                 font: Tokens.font.label.medium
                             }
 
                             StyledText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: root.describe(marker.minutes)
-                                color: Colours.palette.m3onSurfaceVariant
+                                color: Colours.palette.onSurfaceVariant
                                 font: Tokens.font.label.medium
                             }
                         }
@@ -280,7 +281,7 @@ ConnectedRect {
                         radius: width / 2
                         color: marker.tone
                         border.width: 3
-                        border.color: Colours.palette.m3surfaceContainer
+                        border.color: Colours.palette.surfaceContainer
 
                         Behavior on width {
                             Anim {

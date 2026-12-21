@@ -7,6 +7,7 @@ import Quickshell
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -818,7 +819,7 @@ Item {
         width: implicitWidth
         height: implicitHeight
         radius: Tokens.rounding.full
-        color: Colours.palette.m3surfaceContainer
+        color: Colours.palette.surfaceContainer
 
         Elevation {
             anchors.fill: parent
@@ -868,7 +869,7 @@ Item {
             y: toolbarRow.y + (goo.target?.y ?? 0)
             height: goo.target?.height ?? 0
             radius: Tokens.rounding.full
-            color: Colours.palette.m3secondaryContainer
+            color: Colours.palette.secondaryContainer
             opacity: goo.target ? 1 : 0
 
             // Leading edge fast, trailing edge slow
@@ -1012,7 +1013,7 @@ Item {
         opacity: Math.min(1, root.drawerProgress * 1.5) * root.progress
         enabled: root.drawerOpen
         radius: Tokens.rounding.extraLarge
-        color: Colours.palette.m3surfaceContainer
+        color: Colours.palette.surfaceContainer
 
         Elevation {
             anchors.fill: parent
@@ -1115,6 +1116,6 @@ Item {
         Layout.topMargin: Tokens.padding.small
         Layout.bottomMargin: Tokens.padding.small
         implicitWidth: 1
-        color: Colours.palette.m3outlineVariant
+        color: Colours.palette.outlineVariant
     }
 }

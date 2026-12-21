@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -114,7 +115,7 @@ WidgetCard {
                 visible: !root.christmasDay
                 elide: Text.ElideRight
                 text: Tr.tr("and %1 h %2 min").arg(root.hours).arg(root.minutes)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }
@@ -189,14 +190,14 @@ WidgetCard {
                         Layout.fillWidth: true
                         implicitHeight: 22
                         radius: Tokens.rounding.small
-                        color: door.opened || door.isToday ? Qt.alpha(door.tint, door.isToday ? 0.9 : 0.55) : Qt.alpha(Colours.palette.m3onSurface, 0.06)
+                        color: door.opened || door.isToday ? Qt.alpha(door.tint, door.isToday ? 0.9 : 0.55) : Qt.alpha(Colours.palette.onSurface, 0.06)
                         border.width: door.isToday ? 2 : 0
                         border.color: root.gold
 
                         StyledText {
                             anchors.centerIn: parent
                             text: `${door.day}`
-                            color: door.opened || door.isToday ? "#ffffff" : Colours.palette.m3onSurfaceVariant
+                            color: door.opened || door.isToday ? "#ffffff" : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.small
                         }
                     }
@@ -259,7 +260,7 @@ WidgetCard {
             anchors.right: parent.right
             y: 3
             height: 1.5
-            color: Qt.alpha(Colours.palette.m3onSurface, 0.25)
+            color: Qt.alpha(Colours.palette.onSurface, 0.25)
         }
 
         Row {
@@ -287,7 +288,7 @@ WidgetCard {
                         width: 4
                         height: 4
                         radius: 1
-                        color: Qt.alpha(Colours.palette.m3onSurface, 0.4)
+                        color: Qt.alpha(Colours.palette.onSurface, 0.4)
                     }
 
                     // The glow, then the glass

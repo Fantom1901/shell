@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -122,7 +123,7 @@ PageBase {
                         StyledText {
                             Layout.fillWidth: true
                             text: Tr.tr("%1 · Built into cykler-caelestia").arg(PluginCatalog.categoryName(root.plugin.category))
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                             font: Tokens.font.label.medium
                         }
                     }
@@ -144,7 +145,7 @@ PageBase {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.plugin.description
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                     wrapMode: Text.Wrap
                 }
@@ -164,7 +165,7 @@ PageBase {
                             implicitWidth: chipRow.implicitWidth + Tokens.padding.medium * 2
                             implicitHeight: chipRow.implicitHeight + Tokens.padding.small * 2
                             radius: height / 2
-                            color: Colours.tPalette.m3surfaceContainerHigh
+                            color: Colours.tPalette.surfaceContainerHigh
 
                             RowLayout {
                                 id: chipRow
@@ -224,7 +225,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: root.plugin.usage ?? ""
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                         wrapMode: Text.Wrap
                     }
@@ -233,7 +234,7 @@ PageBase {
                         Layout.fillWidth: true
                         visible: !root.installed && PluginCatalog.hasSettings(root.plugin.id)
                         text: Tr.tr("Its settings show here once it is installed.")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                         wrapMode: Text.Wrap
                     }

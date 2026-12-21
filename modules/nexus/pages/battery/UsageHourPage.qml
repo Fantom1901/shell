@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -142,7 +143,7 @@ PageBase {
                         const rough = root.detail === "minutes" ? Tr.tr("To the nearest minute, apps only. ") : "";
                         return partial + rough + Tr.tr("Hover a stretch to see what it was");
                     }
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
@@ -160,7 +161,7 @@ PageBase {
 
                     anchors.fill: parent
                     radius: Tokens.rounding.small
-                    color: Colours.palette.m3surfaceContainerHighest
+                    color: Colours.palette.surfaceContainerHighest
                     clip: true
 
                     // The part of the hour from before anything but its total was kept
@@ -168,13 +169,13 @@ PageBase {
                         width: (root.detail === "none" ? 3600 : root.detailFrom - root.hour * 3600) / 3600 * track.width
                         height: track.height
                         visible: width > 0 && root.totalSecs > 0
-                        color: Qt.alpha(Colours.palette.m3onSurface, 0.06)
+                        color: Qt.alpha(Colours.palette.onSurface, 0.06)
 
                         StyledText {
                             anchors.centerIn: parent
                             visible: parent.width > implicitWidth + Tokens.padding.medium * 2
                             text: Tr.tr("not recorded")
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                             font: Tokens.font.label.small
                         }
                     }
@@ -251,7 +252,7 @@ PageBase {
 
                         x: Math.max(0, Math.min(marksRow.width - width, marksRow.width * index / 4 - width / 2))
                         text: index === 4 ? root.clock((root.hour + 1) % 24, 0) : root.clock(root.hour, index * 15)
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                     }
                 }
@@ -289,7 +290,7 @@ PageBase {
 
                         StyledText {
                             text: Usage.categoryName(parent.modelData)
-                            color: Colours.palette.m3onSurfaceVariant
+                            color: Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.small
                         }
                     }
@@ -352,7 +353,7 @@ PageBase {
                 visible: root.listed.length === 0
                 horizontalAlignment: Text.AlignHCenter
                 text: Tr.tr("Nothing recorded in this hour")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
 
@@ -418,7 +419,7 @@ PageBase {
             StyledText {
                 Layout.preferredWidth: 104
                 text: sessionRow.session ? `${Usage.clock(sessionRow.session.start)} – ${Usage.clock(sessionRow.session.end)}` : ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 
@@ -427,7 +428,7 @@ PageBase {
                 implicitWidth: 4
                 implicitHeight: 28
                 radius: 2
-                color: sessionRow.mixed ? Colours.palette.m3outlineVariant : Usage.categoryColour(Usage.categoryOf(sessionRow.sid))
+                color: sessionRow.mixed ? Colours.palette.outlineVariant : Usage.categoryColour(Usage.categoryOf(sessionRow.sid))
             }
 
             // Its icon, or up to three of a mix's, overlapping
@@ -462,7 +463,7 @@ PageBase {
                             anchors.centerIn: parent
                             visible: !sessionIcon.visible
                             text: Usage.symbolOf(iconSlot.iid)
-                            color: Colours.palette.m3onSurfaceVariant
+                            color: Colours.palette.onSurfaceVariant
                             font: Tokens.font.icon.medium
                         }
                     }
@@ -494,14 +495,14 @@ PageBase {
                     visible: sessionRow.mixed || Usage.isSite(sessionRow.sid)
                     text: sessionRow.mixed ? Tr.tr("Switching around · %1 switches").arg(sessionRow.session?.switches ?? 0) : Usage.nameOf(sessionRow.session?.app ?? "")
                     elide: Text.ElideRight
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
 
             StyledText {
                 text: sessionRow.session ? Usage.duration(sessionRow.session.end - sessionRow.session.start) : ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }
@@ -512,7 +513,7 @@ PageBase {
 
         Layout.fillWidth: true
         implicitHeight: cardLayout.implicitHeight + Tokens.padding.large * 2
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
         radius: Tokens.rounding.extraLarge
 
         ColumnLayout {
@@ -548,7 +549,7 @@ PageBase {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
             text: parent.label
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
     }

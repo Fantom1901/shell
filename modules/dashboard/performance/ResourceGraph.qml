@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -60,19 +61,19 @@ StyledRect {
             }
         case PerfGraphColours.Monochrome:
             return {
-                cpu: p.m3primary,
-                gpu: p.m3onPrimaryContainer,
-                mem: p.m3inversePrimary,
-                net: p.m3primaryFixedDim,
-                disk: p.m3outline
+                cpu: p.primary,
+                gpu: p.onPrimaryContainer,
+                mem: p.inversePrimary,
+                net: p.primaryFixedDim,
+                disk: p.outline
             };
         default:
             return {
-                cpu: p.m3primary,
-                gpu: p.m3secondary,
-                mem: p.m3tertiary,
-                net: p.m3success,
-                disk: p.m3onSurfaceVariant
+                cpu: p.primary,
+                gpu: p.secondary,
+                mem: p.tertiary,
+                net: p.success,
+                disk: p.onSurfaceVariant
             };
         }
     }
@@ -110,7 +111,7 @@ StyledRect {
         hidden = h;
     }
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.extraLarge
 
     implicitWidth: Tokens.sizes.dashboard.perfHeroCardWidth * 2 + Tokens.spacing.medium
@@ -237,7 +238,7 @@ StyledRect {
         StyledRect {
             Layout.fillHeight: true
             implicitWidth: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         ColumnLayout {
@@ -249,7 +250,7 @@ StyledRect {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
-                color: Colours.tPalette.m3surfaceContainerHigh
+                color: Colours.tPalette.surfaceContainerHigh
                 radius: Tokens.rounding.large
 
                 Canvas {
@@ -269,7 +270,7 @@ StyledRect {
 
                         // Grid
                         ctx.lineWidth = 1;
-                        ctx.strokeStyle = Qt.alpha(Colours.palette.m3outlineVariant, 0.6);
+                        ctx.strokeStyle = Qt.alpha(Colours.palette.outlineVariant, 0.6);
                         ctx.beginPath();
                         for (let i = 1; i < 4; i++) {
                             const y = Math.round(h * i / 4) + 0.5;
@@ -371,7 +372,7 @@ StyledRect {
                         y: graph.y
                         implicitWidth: 1
                         implicitHeight: graph.height
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                     }
 
                     Repeater {
@@ -387,7 +388,7 @@ StyledRect {
                             radius: Tokens.rounding.full
                             color: modelData.colour
                             border.width: 2
-                            border.color: Colours.palette.m3surfaceContainerHigh
+                            border.color: Colours.palette.surfaceContainerHigh
                         }
                     }
 
@@ -401,7 +402,7 @@ StyledRect {
                         implicitWidth: tipLayout.implicitWidth + Tokens.padding.medium * 2
                         implicitHeight: tipLayout.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.medium
-                        color: Colours.palette.m3inverseSurface
+                        color: Colours.palette.inverseSurface
 
                         ColumnLayout {
                             id: tipLayout
@@ -414,7 +415,7 @@ StyledRect {
                                     const secs = Math.round((root.viewSamples - 1 - graphHover.slot) * ResourceHistory.interval / 1000);
                                     return secs <= 0 ? Tr.tr("Now") : Tr.tr("%1 s ago").arg(secs);
                                 }
-                                color: Colours.palette.m3inverseOnSurface
+                                color: Colours.palette.inverseOnSurface
                                 opacity: 0.8
                                 font: Tokens.font.label.small
                             }
@@ -444,7 +445,7 @@ StyledRect {
                                                 mem: Tr.tr("Memory"),
                                                 net: Tr.tr("Network")
                                             })[tipRow.modelData.key] ?? ""
-                                        color: Colours.palette.m3inverseOnSurface
+                                        color: Colours.palette.inverseOnSurface
                                         font: Tokens.font.label.small
                                     }
 
@@ -456,7 +457,7 @@ StyledRect {
                                             const v = graphHover.valueOf(tipRow.modelData.key);
                                             return tipRow.modelData.key === "net" ? Units.formatBytes(v, true) : Strings.percentOne(v);
                                         }
-                                        color: Colours.palette.m3inverseOnSurface
+                                        color: Colours.palette.inverseOnSurface
                                         font: Tokens.font.label.builders.small.weight(Font.Medium).build()
                                     }
                                 }
@@ -469,7 +470,7 @@ StyledRect {
                     anchors.centerIn: parent
                     text: Tr.tr("Collecting data...")
                     font: Tokens.font.body.small
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     visible: ResourceHistory.revision >= 0 && ResourceHistory.cpu.length < 2
                 }
             }
@@ -490,7 +491,7 @@ StyledRect {
                     Layout.fillWidth: true
                     implicitHeight: Tokens.padding.small
                     value: 1 - root.zoomIndex / (root.zoomSteps.length - 1)
-                    fgColour: Colours.palette.m3primary
+                    fgColour: Colours.palette.primary
                 }
 
                 IconButton {
@@ -511,7 +512,7 @@ StyledRect {
                         return Tr.tr("%1s").arg(secs);
                     }
                     font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                 }
             }
         }
@@ -571,7 +572,7 @@ StyledRect {
                         Layout.fillWidth: true
                         text: row.label
                         font: Tokens.font.body.small
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         elide: Text.ElideRight
                     }
 
@@ -584,7 +585,7 @@ StyledRect {
                     MaterialIcon {
                         visible: !isNaN(row.temperature)
                         text: row.temperature > 90 ? "thermometer_alert" : "thermometer"
-                        color: row.temperature > 90 ? Colours.palette.m3error : row.colour
+                        color: row.temperature > 90 ? Colours.palette.error : row.colour
                         fontStyle: Tokens.font.icon.small
                         fill: 1
                     }
@@ -593,7 +594,7 @@ StyledRect {
                         visible: !isNaN(row.temperature)
                         text: Units.formatSensorTemp(row.temperature)
                         font: Tokens.font.body.small
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                     }
                 }
             }

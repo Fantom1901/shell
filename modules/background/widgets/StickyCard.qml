@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Io
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.services
@@ -160,7 +161,7 @@ WidgetCard {
         // growing it, so the widget keeps the footprint its variant asks for however much is written
         implicitHeight: 60
         radius: Tokens.rounding.large
-        color: Colours.tPalette.m3surfaceContainerHigh
+        color: Colours.tPalette.surfaceContainerHigh
         opacity: 0.85
         clip: true
 
@@ -197,7 +198,7 @@ WidgetCard {
                 width: noteFlick.width
                 visible: !sticky.editing
                 text: sticky.body !== "" ? sticky.note : Tr.tr("Click to write a note")
-                color: sticky.body !== "" ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                color: sticky.body !== "" ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.medium
                 wrapMode: Text.Wrap
             }
@@ -210,9 +211,9 @@ WidgetCard {
                 wrapMode: TextEdit.Wrap
                 selectByMouse: true
                 persistentSelection: true
-                color: Colours.palette.m3onSurface
-                selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
-                selectedTextColor: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
+                selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
+                selectedTextColor: Colours.palette.onSurface
                 font: Tokens.font.body.medium
                 renderType: Text.NativeRendering
 
@@ -250,7 +251,7 @@ WidgetCard {
         Layout.minimumHeight: 60
         implicitHeight: 60
         radius: Tokens.rounding.large
-        color: Colours.tPalette.m3surfaceContainerHigh
+        color: Colours.tPalette.surfaceContainerHigh
         clip: true
 
         VerticalFadeFlickable {
@@ -290,7 +291,7 @@ WidgetCard {
                     y: (index + 1) * pageFlick.rule - 2
                     width: pageFlick.width
                     height: 1
-                    color: Qt.alpha(Colours.palette.m3outlineVariant, 0.7)
+                    color: Qt.alpha(Colours.palette.outlineVariant, 0.7)
                 }
             }
 
@@ -307,9 +308,9 @@ WidgetCard {
                 wrapMode: TextEdit.Wrap
                 selectByMouse: sticky.editing
                 persistentSelection: true
-                color: Colours.palette.m3onSurface
-                selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
-                selectedTextColor: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
+                selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
+                selectedTextColor: Colours.palette.onSurface
                 font: Tokens.font.body.medium
                 renderType: Text.NativeRendering
 
@@ -344,7 +345,7 @@ WidgetCard {
                 width: linedInput.width
                 visible: sticky.body === "" && !sticky.editing
                 text: Tr.tr("Click to write a note")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.medium
                 elide: Text.ElideRight
             }
@@ -355,7 +356,7 @@ WidgetCard {
             x: pageFlick.margin
             width: 1
             height: parent.height
-            color: Qt.alpha(Colours.palette.m3error, 0.5)
+            color: Qt.alpha(Colours.palette.error, 0.5)
         }
 
         HoverHandler {
@@ -393,7 +394,7 @@ WidgetCard {
                     minimumPointSize: Tokens.font.title.medium.pointSize
                     textFormat: Text.PlainText
                     text: sticky.body !== "" ? sticky.headText : Tr.tr("Click to write a note")
-                    color: sticky.body !== "" ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                    color: sticky.body !== "" ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                     font: sticky.body !== "" ? Tokens.font.headline.small : Tokens.font.body.medium
                 }
 
@@ -404,9 +405,9 @@ WidgetCard {
                     visible: sticky.editing
                     clip: true
                     selectByMouse: true
-                    color: Colours.palette.m3onSurface
-                    selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
-                    selectedTextColor: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
+                    selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
+                    selectedTextColor: Colours.palette.onSurface
                     font: Tokens.font.headline.small
                     renderType: Text.NativeRendering
 
@@ -428,7 +429,7 @@ WidgetCard {
                 implicitWidth: 28
                 implicitHeight: 3
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
             }
 
             Item {
@@ -444,7 +445,7 @@ WidgetCard {
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: sticky.restText
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                 }
 
@@ -463,9 +464,9 @@ WidgetCard {
                         width: restFlick.width
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
-                        color: Colours.palette.m3onSurfaceVariant
-                        selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
-                        selectedTextColor: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurfaceVariant
+                        selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
+                        selectedTextColor: Colours.palette.onSurface
                         font: Tokens.font.body.small
                         renderType: Text.NativeRendering
 

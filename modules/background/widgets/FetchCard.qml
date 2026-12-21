@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.effects
@@ -103,7 +104,7 @@ WidgetCard {
 
             StyledText {
                 text: ">"
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.mono.builders.small.weight(Font.DemiBold).build()
             }
 
@@ -111,7 +112,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 text: "caelestiafetch"
                 elide: Text.ElideRight
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.mono.small
             }
         }
@@ -120,7 +121,7 @@ WidgetCard {
             Layout.fillWidth: true
             text: `${SysInfo.user}@${SysInfo.hostname}`
             elide: Text.ElideRight
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: Tokens.font.mono.builders.small.weight(Font.DemiBold).build()
         }
 
@@ -129,7 +130,7 @@ WidgetCard {
             Layout.topMargin: Tokens.spacing.extraSmall
             Layout.bottomMargin: Tokens.spacing.extraSmall
             implicitHeight: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         Repeater {
@@ -145,7 +146,7 @@ WidgetCard {
 
                 StyledText {
                     text: infoRow.modelData.label + " ".repeat(fetch.labelChars - infoRow.modelData.label.length)
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     font: Tokens.font.mono.small
                 }
 
@@ -153,7 +154,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     text: infoRow.modelData.value
                     elide: Text.ElideRight
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.mono.small
                 }
             }
@@ -194,7 +195,7 @@ WidgetCard {
             implicitHeight: 34
             topLeftRadius: fetch.radius
             topRightRadius: fetch.radius
-            color: Qt.alpha(Colours.palette.m3surfaceContainerHighest, 0.55)
+            color: Qt.alpha(Colours.palette.surfaceContainerHighest, 0.55)
 
             Row {
                 anchors.left: parent.left
@@ -203,7 +204,7 @@ WidgetCard {
                 spacing: Tokens.spacing.small
 
                 Repeater {
-                    model: [Colours.palette.m3error, Colours.palette.m3tertiary, Colours.palette.m3primary]
+                    model: [Colours.palette.error, Colours.palette.tertiary, Colours.palette.primary]
 
                     StyledRect {
                         required property color modelData
@@ -221,7 +222,7 @@ WidgetCard {
                 width: Math.min(implicitWidth, parent.width - 140)
                 elide: Text.ElideRight
                 text: `${fetch.prompt}: ~`
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.mono.small
             }
 
@@ -230,7 +231,7 @@ WidgetCard {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 implicitHeight: 1
-                color: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+                color: Qt.alpha(Colours.palette.outlineVariant, 0.6)
             }
         }
 
@@ -277,7 +278,7 @@ WidgetCard {
 
                             StyledText {
                                 text: termRow.modelData.label + " ".repeat(fetch.labelChars - termRow.modelData.label.length + 1)
-                                color: Colours.palette.m3primary
+                                color: Colours.palette.primary
                                 font: Tokens.font.mono.builders.small.weight(Font.DemiBold).build()
                             }
 
@@ -285,7 +286,7 @@ WidgetCard {
                                 Layout.fillWidth: true
                                 text: termRow.modelData.value
                                 elide: Text.ElideRight
-                                color: Colours.palette.m3onSurface
+                                color: Colours.palette.onSurface
                                 font: Tokens.font.mono.small
                             }
                         }
@@ -334,19 +335,19 @@ WidgetCard {
 
         StyledText {
             text: fetch.prompt
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: Tokens.font.mono.builders.small.weight(Font.DemiBold).build()
         }
 
         StyledText {
             text: " ~ "
-            color: Colours.palette.m3tertiary
+            color: Colours.palette.tertiary
             font: Tokens.font.mono.small
         }
 
         StyledText {
             text: "$ "
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.mono.small
         }
 
@@ -355,7 +356,7 @@ WidgetCard {
             visible: !promptLine.waiting
             elide: Text.ElideRight
             text: promptLine.command
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.mono.small
         }
 
@@ -366,7 +367,7 @@ WidgetCard {
             visible: promptLine.waiting
             implicitWidth: 8
             implicitHeight: 15
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
 
             Timer {
                 interval: 600
@@ -398,7 +399,7 @@ WidgetCard {
         ColouredIcon {
             source: SysInfo.osLogo
             implicitSize: 84
-            colour: Colours.palette.m3primary
+            colour: Colours.palette.primary
         }
     }
 }

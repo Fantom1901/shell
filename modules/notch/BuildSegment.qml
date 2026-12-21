@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -23,7 +24,7 @@ Item {
     readonly property bool running: Builds.running
     readonly property bool failed: Builds.failed(root.run)
     readonly property bool known: Builds.progress >= 0
-    readonly property color accent: root.failed ? Colours.palette.m3error : Colours.palette.m3primary
+    readonly property color accent: root.failed ? Colours.palette.error : Colours.palette.primary
 
     readonly property int nameWidth: 220
     readonly property real textProg: Math.max(0, Math.min(1, (root.expandProg - 0.4) / 0.6))
@@ -61,8 +62,8 @@ Item {
             visible: root.running
             strokeWidth: Math.max(3, Math.round(width / 12))
             value: root.known ? Builds.progress : 0.25
-            fgColour: Colours.palette.m3primary
-            bgColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+            fgColour: Colours.palette.primary
+            bgColour: Qt.alpha(Colours.palette.outlineVariant, 0.6)
 
             RotationAnimator on rotation {
                 running: root.running && !root.known && PowerSaving.animations
@@ -125,7 +126,7 @@ Item {
                 StyledText {
                     Layout.maximumWidth: root.nameWidth
                     text: root.run?.title || Builds.repo
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.large
                     elide: Text.ElideRight
                 }
@@ -133,7 +134,7 @@ Item {
                 StyledText {
                     Layout.maximumWidth: root.nameWidth
                     text: root.status
-                    color: root.failed ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    color: root.failed ? Colours.palette.error : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                     elide: Text.ElideRight
                 }

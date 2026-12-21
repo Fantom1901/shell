@@ -1,4 +1,5 @@
 import QtQuick
+import Caelestia.Scheme
 import qs.services
 
 // A small filled line of recent readings, newest at the right edge. Shared by the resource tiles and the
@@ -14,7 +15,7 @@ Canvas {
     // What a full-height point means. Zero scales to the busiest value shown, for readings that have no
     // natural ceiling (bytes a second)
     property real maximum: 1
-    property color colour: Colours.palette.m3primary
+    property color colour: Colours.palette.primary
     property real lineWidth: 2
     // Drawn hanging from the top edge instead of standing on the bottom one, so two of them can meet
     // back to back along a shared baseline

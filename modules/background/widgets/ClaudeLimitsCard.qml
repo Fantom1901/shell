@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.misc
@@ -44,10 +45,10 @@ WidgetCard {
     // Amber past three quarters, red once it is all but gone
     function colourFor(used: real): color {
         if (used >= 90)
-            return Colours.palette.m3error;
+            return Colours.palette.error;
         if (used >= 75)
-            return Colours.light ? "#b06000" : "#fdd663";
-        return Colours.palette.m3primary;
+            return (Colours.mode === Colours.Light) ? "#b06000" : "#fdd663";
+        return Colours.palette.primary;
     }
 
     title: ClaudeLimits.plan ? Tr.tr("Claude %1").arg(ClaudeLimits.planName()) : Tr.tr("Claude limits")
@@ -80,7 +81,7 @@ WidgetCard {
 
                 StyledText {
                     text: row.modelData.name
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.builders.medium.weight(Font.Medium).build()
                 }
 
@@ -88,13 +89,13 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: row.modelData.data ? Tr.tr("resets in %1").arg(ClaudeLimits.untilLabel(row.modelData.data.resetsAt)) : Tr.tr("No reading")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 
                 StyledText {
                     text: `${Math.round(row.used)}%`
-                    color: row.used >= 75 ? row.colour : Colours.palette.m3onSurfaceVariant
+                    color: row.used >= 75 ? row.colour : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
                 }
             }
@@ -103,7 +104,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 implicitHeight: 8
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3surfaceContainerHighest
+                color: Colours.palette.surfaceContainerHighest
 
                 StyledRect {
                     width: row.used > 0 ? Math.max(height, parent.width * row.used / 100) : 0
@@ -147,7 +148,7 @@ WidgetCard {
                     strokeWidth: 8
                     value: ring.used / 100
                     fgColour: ring.colour
-                    bgColour: Colours.palette.m3surfaceContainerHighest
+                    bgColour: Colours.palette.surfaceContainerHighest
 
                     Behavior on clampedVal {
                         Anim {
@@ -158,7 +159,7 @@ WidgetCard {
                     StyledText {
                         anchors.centerIn: parent
                         text: `${Math.round(ring.used)}%`
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
                     }
                 }
@@ -167,7 +168,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     text: ring.modelData.name
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.builders.medium.weight(Font.Medium).build()
                 }
 
@@ -176,7 +177,7 @@ WidgetCard {
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
                     text: ring.modelData.data ? Tr.tr("Resets %1").arg(ClaudeLimits.resetLabel(ring.modelData.data.resetsAt)) : Tr.tr("No reading")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -191,7 +192,7 @@ WidgetCard {
         verticalAlignment: Text.AlignVCenter
         wrapMode: Text.Wrap
         text: root.note
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 }

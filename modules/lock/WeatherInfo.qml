@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.weather
@@ -21,7 +22,7 @@ StyledRect {
         return base + content.anchors.bottomMargin;
     }
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     // The card's actual height is a fixed share of its column, not this implicitHeight - if the
     // forecast threshold is a bit generous for that share, clip rather than overlap or bleed into
     // the widget below

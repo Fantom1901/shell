@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -20,30 +21,30 @@ StyledRect {
     readonly property color fill: {
         // Switched on is the tonal fill, so a toggle never outshouts the one primary button (Save)
         if (root.checked && root.fillChecked)
-            return Colours.palette.m3secondaryContainer;
+            return Colours.palette.secondaryContainer;
         switch (root.tone) {
         case "primary":
-            return Colours.palette.m3primary;
+            return Colours.palette.primary;
         case "error":
-            return Colours.palette.m3error;
+            return Colours.palette.error;
         case "plain":
             return "transparent";
         default:
-            return Colours.palette.m3secondaryContainer;
+            return Colours.palette.secondaryContainer;
         }
     }
     // The colour drawn on the fill. It was called onFill, and beside the `fill` property above that
     // name never resolved: the label and icon came out black
     readonly property color ink: {
         if (root.checked)
-            return Colours.palette.m3onSecondaryContainer;
+            return Colours.palette.onSecondaryContainer;
         if (root.tone === "primary")
-            return Colours.palette.m3onPrimary;
+            return Colours.palette.onPrimary;
         if (root.tone === "error")
-            return Colours.palette.m3onError;
+            return Colours.palette.onError;
         if (root.tone === "plain")
-            return Colours.palette.m3onSurface;
-        return Colours.palette.m3onSecondaryContainer;
+            return Colours.palette.onSurface;
+        return Colours.palette.onSecondaryContainer;
     }
 
     signal activated

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Io
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -70,7 +71,7 @@ StyledRect {
 
     Layout.fillWidth: true
     implicitHeight: layout.implicitHeight + Tokens.padding.large * 2
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.extraLarge
 
     // Asks UPower for the first battery's charge history. Answers newest first, so it is sorted
@@ -138,7 +139,7 @@ StyledRect {
                             parts.push(Tr.tr("last full %1").arg(root.ago(root.lastFull.t)));
                         return parts.join(" · ");
                     }
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
@@ -192,14 +193,14 @@ StyledRect {
                         x: chart.plotLeft
                         width: parent.width - chart.plotLeft
                         height: 1
-                        color: Colours.palette.m3outlineVariant
+                        color: Colours.palette.outlineVariant
                         opacity: 0.5
                     }
 
                     StyledText {
                         anchors.verticalCenter: parent.top
                         text: `${parent.modelData}%`
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                     }
                 }
@@ -208,8 +209,8 @@ StyledRect {
             Canvas {
                 id: canvas
 
-                readonly property color line: Colours.palette.m3primary
-                readonly property color charge: Colours.palette.m3tertiary
+                readonly property color line: Colours.palette.primary
+                readonly property color charge: Colours.palette.tertiary
 
                 anchors.fill: parent
                 onLineChanged: requestPaint()
@@ -291,7 +292,7 @@ StyledRect {
                     x: Math.max(chart.plotLeft, Math.min(chart.width - width, chart.xFor(t) - width / 2))
                     y: chart.plotBottom + 6
                     text: modelData === 0 ? Tr.tr("Now") : root.range === "day" ? Qt.formatTime(new Date(t * 1000), "hh:mm") : Qt.formatDate(new Date(t * 1000), "ddd")
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
@@ -300,7 +301,7 @@ StyledRect {
                 anchors.centerIn: parent
                 visible: root.loaded && root.points.length < 2
                 text: Tr.tr("No history yet")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.medium
             }
 
@@ -328,7 +329,7 @@ StyledRect {
                 x: hover.at ? chart.xFor(hover.at.t) : 0
                 width: 1
                 height: chart.plotBottom
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
             }
 
             Rectangle {
@@ -338,7 +339,7 @@ StyledRect {
                 width: 8
                 height: 8
                 radius: 4
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
             }
 
             StyledRect {
@@ -348,14 +349,14 @@ StyledRect {
                 implicitWidth: tip.implicitWidth + Tokens.padding.medium * 2
                 implicitHeight: tip.implicitHeight + Tokens.padding.small * 2
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3inverseSurface
+                color: Colours.palette.inverseSurface
 
                 StyledText {
                     id: tip
 
                     anchors.centerIn: parent
                     text: hover.at ? `${Math.round(hover.at.v)}% · ${root.range === "day" ? Qt.formatTime(new Date(hover.at.t * 1000), "hh:mm") : Qt.formatDateTime(new Date(hover.at.t * 1000), "ddd hh:mm")}${hover.at.charging ? " · " + Tr.tr("charging") : ""}` : ""
-                    color: Colours.palette.m3inverseOnSurface
+                    color: Colours.palette.inverseOnSurface
                     font: Tokens.font.label.small
                 }
             }

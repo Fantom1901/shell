@@ -4,9 +4,10 @@ import Quickshell
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
-import qs.components.images
+import qs.components.widgets
 import qs.modules.dashboard.media
 import qs.services
 
@@ -28,7 +29,7 @@ ClipRect {
 
     implicitHeight: layout.implicitHeight + layout.anchors.margins * 2
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
 
     FadeImage {
         anchors.fill: parent
@@ -48,7 +49,7 @@ ClipRect {
         // could leave it stuck invisible, so the dimming overlay is all that's added on top
         StyledRect {
             anchors.fill: parent
-            color: Colours.palette.m3surface
+            color: Colours.palette.surface
             opacity: 0.7
         }
     }
@@ -66,7 +67,7 @@ ClipRect {
             Layout.fillWidth: true
             animate: true
             text: root.source.title || Tr.tr("Nothing playing")
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             horizontalAlignment: Text.AlignHCenter
             font: Tokens.font.title.medium
             elide: Text.ElideRight
@@ -76,7 +77,7 @@ ClipRect {
             Layout.fillWidth: true
             animate: true
             text: root.source.artist || Tr.tr("Try playing some music!")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             horizontalAlignment: Text.AlignHCenter
             font: Tokens.font.body.small
             elide: Text.ElideRight

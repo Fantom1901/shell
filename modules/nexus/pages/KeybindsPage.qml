@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -58,7 +59,7 @@ PageBase {
             Layout.fillWidth: true
             visible: !Keybinds.available
             text: Tr.tr("No keybinds were found in your Hyprland config (hypr/variables.lua).")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             wrapMode: Text.WordWrap
         }
 

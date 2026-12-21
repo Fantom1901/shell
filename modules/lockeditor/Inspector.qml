@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -26,13 +27,13 @@ StyledRect {
     readonly property var opts: element ? ElementCatalog.optionsFor(element.id, element.options) : ({})
 
     radius: Tokens.rounding.extraLarge
-    color: Colours.palette.m3surfaceContainer
+    color: Colours.palette.surfaceContainer
 
     layer.enabled: true
     layer.effect: MultiEffect {
         shadowEnabled: true
         blurMax: 16
-        shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.6)
+        shadowColor: Qt.alpha("black", 0.6)
     }
 
     // Swallows presses, so clicking the panel doesn't drop the selection behind it
@@ -70,7 +71,7 @@ StyledRect {
                 MaterialIcon {
                     visible: !root.element && !root.editor.multiple
                     text: root.kind?.icon ?? "layers"
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     fontStyle: Tokens.font.icon.medium
                 }
 
@@ -78,7 +79,7 @@ StyledRect {
                     Layout.fillWidth: true
                     // TRANSLATORS: %1 = how many elements are picked
                     text: root.editor.multiple ? Tr.tr("%1 picked").arg(root.editor.selection.length) : root.kind?.name ?? Tr.tr("Elements")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.large
                     elide: Text.ElideRight
                 }
@@ -94,7 +95,7 @@ StyledRect {
                 Layout.fillWidth: true
                 visible: !!root.kind
                 text: root.kind?.description ?? ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.WordWrap
             }
@@ -105,7 +106,7 @@ StyledRect {
                 Layout.fillWidth: true
                 visible: root.editor.multiple
                 text: root.editor.selectionGrouped ? Tr.tr("A group: clicking any of it picks all of it, and it moves as one. Double-click one to change it on its own.") : Tr.tr("They move together while picked. Group them to keep them together.")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.WordWrap
             }
@@ -258,7 +259,7 @@ StyledRect {
                     Layout.fillWidth: true
                     implicitHeight: 44
                     radius: Tokens.rounding.medium
-                    color: Colours.palette.m3surfaceContainerHighest
+                    color: Colours.palette.surfaceContainerHighest
 
                     StateLayer {
                         radius: pickedRow.radius
@@ -279,14 +280,14 @@ StyledRect {
 
                         MaterialIcon {
                             text: pickedRow.rowKind?.icon ?? "help"
-                            color: Colours.palette.m3primary
+                            color: Colours.palette.primary
                             fontStyle: Tokens.font.icon.small
                         }
 
                         StyledText {
                             Layout.fillWidth: true
                             text: pickedRow.detail !== "" ? `${pickedRow.rowKind?.name ?? ""} · ${pickedRow.detail}` : pickedRow.rowKind?.name ?? ""
-                            color: Colours.palette.m3onSurface
+                            color: Colours.palette.onSurface
                             font: Tokens.font.body.medium
                             elide: Text.ElideRight
                         }
@@ -395,9 +396,9 @@ StyledRect {
                             implicitWidth: 24
                             implicitHeight: 24
                             radius: 7
-                            color: current ? Colours.palette.m3primary : "transparent"
+                            color: current ? Colours.palette.primary : "transparent"
                             border.width: current ? 0 : 1.5
-                            border.color: Colours.palette.m3outline
+                            border.color: Colours.palette.outline
 
                             StateLayer {
                                 radius: point.radius
@@ -410,7 +411,7 @@ StyledRect {
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("Pinned by this point, so it keeps its place from that side on other screen sizes")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                     wrapMode: Text.WordWrap
                 }
@@ -538,7 +539,7 @@ StyledRect {
                 Layout.fillWidth: true
                 visible: !!root.element && root.element.showOn !== "always" && root.element.showOn !== undefined
                 text: Tr.tr("Elements shown until a key is pressed make a curtain: the first key or click swaps them for the ones shown once signing in. Preview either side from the bar at the top.")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
                 wrapMode: Text.WordWrap
             }
@@ -630,7 +631,7 @@ StyledRect {
                 Layout.fillWidth: true
                 visible: !root.element && !root.editor.multiple
                 text: Tr.tr("Click an element on the screen, or in the list below, to change it. Drag it to move it and pull its round corner to resize it. While snapping is on it lines up with the screen's middle, its margins, the other elements and the grid as it comes near them.")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.WordWrap
             }
@@ -657,7 +658,7 @@ StyledRect {
                     Layout.fillWidth: true
                     implicitHeight: Math.max(48, layerText.implicitHeight + Tokens.padding.small * 2)
                     radius: Tokens.rounding.medium
-                    color: Colours.palette.m3surfaceContainerHighest
+                    color: Colours.palette.surfaceContainerHighest
 
                     // Hovering a row outlines its element on the screen, so the list can be matched
                     // to what's drawn
@@ -680,7 +681,7 @@ StyledRect {
 
                         MaterialIcon {
                             text: layer.layerKind?.icon ?? "help"
-                            color: Colours.palette.m3primary
+                            color: Colours.palette.primary
                             fontStyle: Tokens.font.icon.small
                             opacity: layer.hidden ? 0.4 : 1
                         }
@@ -695,7 +696,7 @@ StyledRect {
                             StyledText {
                                 Layout.fillWidth: true
                                 text: layer.layerKind?.name ?? layer.modelData.element.id
-                                color: Colours.palette.m3onSurface
+                                color: Colours.palette.onSurface
                                 font: Tokens.font.body.medium
                                 elide: Text.ElideRight
                             }
@@ -704,7 +705,7 @@ StyledRect {
                                 Layout.fillWidth: true
                                 visible: text !== ""
                                 text: layer.hidden ? Tr.tr("Hidden") : layer.detail
-                                color: Colours.palette.m3onSurfaceVariant
+                                color: Colours.palette.onSurfaceVariant
                                 font: Tokens.font.label.medium
                                 elide: Text.ElideRight
                                 maximumLineCount: 1
@@ -732,7 +733,7 @@ StyledRect {
                 Layout.fillWidth: true
                 visible: !root.element && !root.editor.multiple
                 text: Tr.tr("Shift+click picks more than one, and so does dragging a box over empty space; Ctrl+A picks everything. Ctrl+G groups what's picked and Ctrl+Shift+G ungroups it. Arrows move it a grid step (ten pixels with snapping off) and Shift+arrows a single pixel, and holding Ctrl while dragging places it freely. Delete removes it and Ctrl+D copies it. Ctrl+Z and Ctrl+Shift+Z undo and redo, Ctrl+S saves, and Esc steps back out.")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
                 wrapMode: Text.WordWrap
             }
@@ -742,7 +743,7 @@ StyledRect {
     component Heading: StyledText {
         Layout.fillWidth: true
         Layout.topMargin: Tokens.spacing.medium
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         font: Tokens.font.label.large
     }
 
@@ -761,7 +762,7 @@ StyledRect {
         MaterialIcon {
             anchors.centerIn: parent
             text: iconBtn.icon
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
 
@@ -786,7 +787,7 @@ StyledRect {
 
         StyledText {
             text: choice.label
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.body.medium
         }
 
@@ -806,16 +807,16 @@ StyledRect {
                     implicitWidth: chipText.implicitWidth + Tokens.padding.medium * 2
                     implicitHeight: 32
                     radius: Tokens.rounding.full
-                    color: current ? Colours.palette.m3primary : "transparent"
+                    color: current ? Colours.palette.primary : "transparent"
                     border.width: current ? 0 : 1
-                    border.color: Colours.palette.m3outline
+                    border.color: Colours.palette.outline
 
                     StyledText {
                         id: chipText
 
                         anchors.centerIn: parent
                         text: chip.modelData.label
-                        color: chip.current ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                        color: chip.current ? Colours.palette.onPrimary : Colours.palette.onSurface
                         font: Tokens.font.label.large
                     }
 
@@ -845,7 +846,7 @@ StyledRect {
         StyledText {
             Layout.fillWidth: true
             text: multi.label
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.body.medium
             wrapMode: Text.WordWrap
         }
@@ -867,9 +868,9 @@ StyledRect {
                     implicitWidth: pickRow.implicitWidth + Tokens.padding.medium * 2
                     implicitHeight: 32
                     radius: Tokens.rounding.full
-                    color: current ? Colours.palette.m3primary : "transparent"
+                    color: current ? Colours.palette.primary : "transparent"
                     border.width: current ? 0 : 1
-                    border.color: Colours.palette.m3outline
+                    border.color: Colours.palette.outline
 
                     Row {
                         id: pickRow
@@ -880,13 +881,13 @@ StyledRect {
                         StyledText {
                             visible: pick.current
                             text: pick.position + 1
-                            color: Colours.palette.m3onPrimary
+                            color: Colours.palette.onPrimary
                             font: Tokens.font.label.large
                         }
 
                         StyledText {
                             text: pick.modelData.label
-                            color: pick.current ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                            color: pick.current ? Colours.palette.onPrimary : Colours.palette.onSurface
                             font: Tokens.font.label.large
                         }
                     }
@@ -914,7 +915,7 @@ StyledRect {
         StyledText {
             Layout.fillWidth: true
             text: toggle.label
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.body.medium
             wrapMode: Text.WordWrap
         }
@@ -951,13 +952,13 @@ StyledRect {
             StyledText {
                 Layout.fillWidth: true
                 text: slider.label
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.body.medium
             }
 
             StyledText {
                 text: slider.display(slider.value)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.large
             }
         }
@@ -988,7 +989,7 @@ StyledRect {
 
         StyledText {
             text: textOption.label
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.body.medium
         }
 

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -26,7 +27,7 @@ StyledText {
 
     readonly property string phrase: {
         const parts = phrases[step % 12].split("%1");
-        const word = root.accent ? `<font color="${Colours.palette.m3primary}">${hourWords[hour]}</font>` : hourWords[hour];
+        const word = root.accent ? `<font color="${Colours.palette.primary}">${hourWords[hour]}</font>` : hourWords[hour];
         return parts.join(word);
     }
 
@@ -35,6 +36,6 @@ StyledText {
     textFormat: Text.StyledText
     wrapMode: Text.WordWrap
     lineHeight: 0.92
-    color: Colours.palette.m3onSurface
+    color: Colours.palette.onSurface
     font: Tokens.font.headline.builders.large.scale(root.faceScale * 3.4).weight(Font.Bold).build()
 }

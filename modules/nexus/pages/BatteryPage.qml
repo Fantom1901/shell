@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -243,7 +244,7 @@ PageBase {
                 Layout.fillWidth: true
                 Layout.bottomMargin: Tokens.spacing.small
                 text: Tr.tr("Actions applied automatically when the battery falls below a level, while on battery power")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 wrapMode: Text.WordWrap
             }
@@ -333,7 +334,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: root.hasBattery ? Tr.tr("Applied whenever a profile is switched to, manually or automatically. The plugged in, battery and threshold settings above take priority over these") : Tr.tr("Applied whenever a profile is switched to, from the card at the top of this page")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

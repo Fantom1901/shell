@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -36,7 +37,7 @@ ConnectedRect {
 
             MaterialIcon {
                 text: "swipe"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
                 fill: 1
             }
@@ -62,7 +63,7 @@ ConnectedRect {
                 type: IconButton.Text
                 isRound: true
                 icon: "close"
-                inactiveOnColour: Colours.palette.m3error
+                inactiveOnColour: Colours.palette.error
                 font: Tokens.font.icon.medium
                 onClicked: Keybinds.removeCustomGesture(root.index)
             }

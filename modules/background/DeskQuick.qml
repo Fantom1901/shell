@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -86,7 +87,7 @@ StyledFlickable {
             StyledText {
                 Layout.fillWidth: true
                 text: Tr.tr("Hold a card to move or resize it")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.Wrap
             }
@@ -289,7 +290,7 @@ StyledFlickable {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.small
             text: Tr.tr("Drag a card's edge in the panel to resize it. Which cards show, their order and which toggles they hold are under All settings.")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.body.small
             wrapMode: Text.Wrap
         }

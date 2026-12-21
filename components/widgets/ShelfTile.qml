@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -54,7 +55,7 @@ Item {
         height: root.size
         anchors.horizontalCenter: parent.horizontalCenter
         radius: Tokens.rounding.small
-        color: root.hovered ? Colours.tPalette.m3surfaceContainerHighest : "transparent"
+        color: root.hovered ? Colours.tPalette.surfaceContainerHighest : "transparent"
         clip: true
 
         // A picture is shown as itself; anything else, or a picture that would not load, as a glyph
@@ -77,7 +78,7 @@ Item {
 
             visible: !thumb.visible
             text: Shelf.glyphFor(root.item)
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fill: 1
             opacity: drag.active ? 0.4 : 1
             fontStyle: Tokens.font.icon.builders.large.scale(Math.max(0.6, root.size / 48)).build()
@@ -93,12 +94,12 @@ Item {
         implicitWidth: 16
         implicitHeight: 16
         radius: Tokens.rounding.full
-        color: Colours.palette.m3errorContainer
+        color: Colours.palette.errorContainer
 
         MaterialIcon {
             anchors.centerIn: parent
             text: "close"
-            color: Colours.palette.m3onErrorContainer
+            color: Colours.palette.onErrorContainer
             fontStyle: Tokens.font.icon.builders.small.scale(0.75).build()
         }
 
@@ -120,7 +121,7 @@ Item {
         text: root.item.name
         elide: Text.ElideMiddle
         maximumLineCount: 1
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.label.small
     }
 }

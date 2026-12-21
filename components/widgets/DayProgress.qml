@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -194,7 +195,7 @@ ColumnLayout {
             implicitWidth: root.compact ? 28 : 36
             implicitHeight: implicitWidth
             radius: Tokens.rounding.full
-            color: Qt.alpha(root.shown ? CalendarEvents.colourOf(root.shown) : Colours.palette.m3primary, 0.2)
+            color: Qt.alpha(root.shown ? CalendarEvents.colourOf(root.shown) : Colours.palette.primary, 0.2)
 
             MaterialIcon {
                 anchors.centerIn: parent
@@ -205,7 +206,7 @@ ColumnLayout {
                         return "self_improvement";
                     return root.timed.length > 0 ? "bedtime" : "wb_sunny";
                 }
-                color: root.shown ? CalendarEvents.colourOf(root.shown) : Colours.palette.m3primary
+                color: root.shown ? CalendarEvents.colourOf(root.shown) : Colours.palette.primary
                 fontStyle: root.compact ? Tokens.font.icon.small : Tokens.font.icon.medium
             }
         }
@@ -231,7 +232,7 @@ ColumnLayout {
 
                     width: scrolls ? implicitWidth : titleBox.width
                     elide: scrolls ? Text.ElideNone : Text.ElideRight
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: root.compact ? Tokens.font.body.builders.medium.weight(Font.DemiBold).build() : Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
                     text: {
                         if (root.shown)
@@ -273,7 +274,7 @@ ColumnLayout {
             StyledText {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
                 text: {
                     if (root.hovered) {
@@ -308,7 +309,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             visible: root.timed.length > 0
             text: `${Math.round(root.headlineProgress * 100)}%`
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: root.compact ? Tokens.font.label.builders.large.weight(Font.Bold).build() : Tokens.font.title.builders.small.weight(Font.Bold).build()
         }
     }
@@ -357,7 +358,7 @@ ColumnLayout {
                         Layout.minimumWidth: 0
                         text: CalendarEvents.titleOf(chip.modelData)
                         elide: Text.ElideRight
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.label.medium
                     }
                 }
@@ -396,7 +397,7 @@ ColumnLayout {
             width: parent.width
             height: timeline.trackHeight
             radius: root.compact ? height / 2 : Tokens.rounding.small
-            color: Colours.palette.m3surfaceContainerHighest
+            color: Colours.palette.surfaceContainerHighest
             clip: true
 
             HoverHandler {
@@ -407,7 +408,7 @@ ColumnLayout {
             StyledRect {
                 width: track.width * root.progress
                 height: track.height
-                color: Qt.alpha(Colours.palette.m3primary, 0.18)
+                color: Qt.alpha(Colours.palette.primary, 0.18)
             }
 
             Repeater {
@@ -429,7 +430,7 @@ ColumnLayout {
                     color: CalendarEvents.colourOf(block.modelData.event)
                     opacity: CalendarEvents.isOver(block.modelData.event) ? 0.45 : 1
                     border.width: block.isCurrent && !root.compact ? 2 : 0
-                    border.color: Colours.palette.m3onSurface
+                    border.color: Colours.palette.onSurface
 
                     StyledText {
                         anchors.fill: parent
@@ -464,7 +465,7 @@ ColumnLayout {
                 width: 2
                 height: parent.height
                 radius: 1
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
             }
 
             StyledRect {
@@ -473,7 +474,7 @@ ColumnLayout {
                 width: 8
                 height: 8
                 radius: 4
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
             }
         }
 
@@ -489,7 +490,7 @@ ColumnLayout {
                 x: Math.max(0, Math.min(track.width - width, at - width / 2))
                 y: track.y + track.height + Tokens.spacing.extraSmall
                 text: Qt.formatTime(new Date(modelData), Units.twelveHourClock ? "h AP" : "H")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
         }

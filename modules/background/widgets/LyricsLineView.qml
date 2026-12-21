@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.services
@@ -123,12 +124,12 @@ Item {
             Layout.fillHeight: true
             Layout.preferredWidth: height
             radius: Tokens.rounding.medium
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "lyrics"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -168,7 +169,7 @@ Item {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: root.source.available ? (root.source.artist !== "" ? `${root.source.title} · ${root.source.artist}` : root.source.title) : Tr.tr("Nothing playing")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.body.builders.large.weight(Font.DemiBold).build()
                 }
 
@@ -184,7 +185,7 @@ Item {
                             return Tr.tr("No lyrics found");
                         return Tr.tr("Waiting for the first line");
                     }
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }

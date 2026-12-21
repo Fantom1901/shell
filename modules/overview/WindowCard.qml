@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -85,11 +86,11 @@ ClippingRectangle {
     // Matches the preview in the bar's active window popout, rather than staying nearly square
     // inside the tile that holds it
     radius: Tokens.rounding.medium
-    color: Colours.tPalette.m3surfaceContainerHighest
+    color: Colours.tPalette.surfaceContainerHighest
     // NOTE(fork): a soft outline in the scheme's own tone at rest, so a dark window still shows
     // where its edges are against the tile, and the primary colour under the pointer or a drop
     border.width: 2
-    border.color: root.hovered || root.dropHighlight ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3outlineVariant, 0.8)
+    border.color: root.hovered || root.dropHighlight ? Colours.palette.primary : Qt.alpha(Colours.palette.outlineVariant, 0.8)
     // The root clips the capture to its rounded corners; a plain Rectangle would only trim
     // it to the bounding box and leave the corners square
     opacity: root.ghosted ? 0.35 : 1
@@ -317,7 +318,7 @@ ClippingRectangle {
         implicitHeight: root.iconSize + Tokens.padding.extraSmall * 2
         radius: Tokens.rounding.full
         // A tonal disc, solid enough to keep a dark logo readable over a bright window
-        color: Qt.alpha(Colours.palette.m3secondaryContainer, 0.85)
+        color: Qt.alpha(Colours.palette.secondaryContainer, 0.85)
 
         IconImage {
             anchors.centerIn: parent
@@ -332,7 +333,7 @@ ClippingRectangle {
             anchors.centerIn: parent
             visible: root.appIcon === ""
             text: Icons.getAppCategoryIcon(root.ipc?.class, "window")
-            color: Colours.palette.m3onSecondaryContainer
+            color: Colours.palette.onSecondaryContainer
             fontStyle: Tokens.font.icon.size(root.iconSize * 0.8).build()
         }
     }
@@ -346,9 +347,9 @@ ClippingRectangle {
         width: root.insertSide === "l" || root.insertSide === "r" ? root.width / 2 : root.width
         height: root.insertSide === "u" || root.insertSide === "d" ? root.height / 2 : root.height
         radius: root.radius
-        color: Qt.alpha(Colours.palette.m3primary, 0.35)
+        color: Qt.alpha(Colours.palette.primary, 0.35)
         border.width: 2
-        border.color: Colours.palette.m3primary
+        border.color: Colours.palette.primary
 
         Behavior on opacity {
             Anim {

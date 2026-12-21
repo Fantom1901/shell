@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -48,7 +49,7 @@ Item {
         width: implicitWidth
         height: implicitHeight
         radius: Tokens.rounding.large
-        color: Colours.palette.m3surfaceContainerLow
+        color: Colours.palette.surfaceContainerLow
         enabled: root.open
         opacity: root.open ? 1 : 0
         transformOrigin: Item.TopLeft
@@ -131,7 +132,7 @@ Item {
             anchors.leftMargin: Tokens.padding.medium
             anchors.rightMargin: Tokens.padding.medium
             implicitHeight: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
     }
 
@@ -168,7 +169,7 @@ Item {
 
             MaterialIcon {
                 text: DeskMenuCatalog.iconFor(entry.entryId)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
             }
 
             StyledText {

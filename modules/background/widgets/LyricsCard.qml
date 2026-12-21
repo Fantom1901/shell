@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.containers
@@ -74,7 +75,7 @@ WidgetCard {
         visible: lyrics.source.available && lyrics.classic
         elide: Text.ElideRight
         text: lyrics.source.artist !== "" ? `${lyrics.source.title} · ${lyrics.source.artist}` : lyrics.source.title
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.small
     }
 
@@ -91,7 +92,7 @@ WidgetCard {
             wrapMode: Text.Wrap
             visible: !lyrics.source.available
             text: Tr.tr("Nothing playing")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
 
@@ -104,7 +105,7 @@ WidgetCard {
             wrapMode: Text.Wrap
             visible: lyrics.source.available && !Lyrics.hasLyrics
             text: Lyrics.loading ? Tr.tr("Loading lyrics...") : Tr.tr("No lyrics found")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
 
@@ -174,10 +175,10 @@ WidgetCard {
                 current: ListView.isCurrentItem
                 // Centred, the way every other line on the card is
                 center: true
-                dim: Colours.palette.m3outline
+                dim: Colours.palette.outline
                 // Brightest text colour rather than the accent, so the sweep reads on a neutral
                 // scheme too - see the note in modules/dashboard/media/LyricList.qml
-                lit: Colours.palette.m3onSurface
+                lit: Colours.palette.onSurface
                 // 0 for the lines around it, 1 for the one being sung; the halo follows this, so
                 // it fades in and out rather than switching on the change
                 glow: ListView.isCurrentItem ? 1 : 0

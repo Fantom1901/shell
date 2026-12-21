@@ -6,6 +6,7 @@ import Quickshell.Bluetooth
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -31,7 +32,7 @@ WidgetCard {
     // The ring variant draws the charge as a circle rather than as the bar beside the percentage
     readonly property bool ring: bat.variant === "ring"
     readonly property bool classic: bat.style === "default" || bat.style === "ring"
-    readonly property color accent: bat.low ? Colours.palette.m3error : bat.charging ? Colours.palette.m3tertiary : Colours.palette.m3primary
+    readonly property color accent: bat.low ? Colours.palette.error : bat.charging ? Colours.palette.tertiary : Colours.palette.primary
 
     function duration(secs: real): string {
         if (secs <= 0)
@@ -98,7 +99,7 @@ WidgetCard {
 
         StyledText {
             text: `${Math.round(Gpu.power)} W`
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.headline.builders.medium.weight(Font.DemiBold).build()
         }
 
@@ -110,7 +111,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: Tr.tr("Graphics card")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 
@@ -118,7 +119,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: Gpu.name
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -131,7 +132,7 @@ WidgetCard {
 
         StyledText {
             text: `${Math.round(bat.pct * 100)}%`
-            color: bat.low ? Colours.palette.m3error : Colours.palette.m3onSurface
+            color: bat.low ? Colours.palette.error : Colours.palette.onSurface
             font: Tokens.font.headline.builders.medium.weight(Font.DemiBold).build()
         }
 
@@ -141,7 +142,7 @@ WidgetCard {
 
             StyledText {
                 text: bat.full ? Tr.tr("Fully charged") : bat.charging ? Tr.tr("Charging") : Tr.tr("On battery")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 
@@ -149,13 +150,13 @@ WidgetCard {
                 Layout.fillWidth: true
                 implicitHeight: 8
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3surfaceContainerHighest
+                color: Colours.palette.surfaceContainerHighest
 
                 StyledRect {
                     width: parent.width * Math.max(0, Math.min(1, bat.pct))
                     height: parent.height
                     radius: Tokens.rounding.full
-                    color: bat.low ? Colours.palette.m3error : bat.charging ? Colours.palette.m3tertiary : Colours.palette.m3primary
+                    color: bat.low ? Colours.palette.error : bat.charging ? Colours.palette.tertiary : Colours.palette.primary
                 }
             }
         }
@@ -172,7 +173,7 @@ WidgetCard {
             strokeWidth: 8
             value: bat.pct
             fgColour: bat.accent
-            bgColour: Colours.palette.m3surfaceContainerHighest
+            bgColour: Colours.palette.surfaceContainerHighest
 
             // Short and without overshoot, so a reading that changes on its own does not keep redrawing
             Behavior on clampedVal {
@@ -200,7 +201,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 text: `${Math.round(bat.pct * 100)}%`
-                color: bat.low ? Colours.palette.m3error : Colours.palette.m3onSurface
+                color: bat.low ? Colours.palette.error : Colours.palette.onSurface
                 font: Tokens.font.headline.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -209,7 +210,7 @@ WidgetCard {
                 horizontalAlignment: Text.AlignRight
                 elide: Text.ElideRight
                 text: bat.full ? Tr.tr("Fully charged") : bat.charging ? Tr.tr("Charging") : Tr.tr("On battery")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }
@@ -226,14 +227,14 @@ WidgetCard {
         MaterialIcon {
             opacity: bat.rate > 0 && !bat.full ? 1 : 0
             text: bat.charging ? "bolt" : "trending_down"
-            color: bat.charging ? Colours.palette.m3tertiary : Colours.palette.m3primary
+            color: bat.charging ? Colours.palette.tertiary : Colours.palette.primary
             fontStyle: Tokens.font.icon.small
         }
 
         StyledText {
             opacity: bat.rate > 0 && !bat.full ? 1 : 0
             text: `${bat.charging ? "+" : "−"}${bat.rate.toFixed(1)} W`
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.medium
         }
 
@@ -244,7 +245,7 @@ WidgetCard {
         StyledText {
             opacity: bat.seconds >= 60 && !bat.full ? 1 : 0
             text: bat.charging ? Tr.tr("Full in %1").arg(bat.duration(bat.seconds)) : Tr.tr("%1 left").arg(bat.duration(bat.seconds))
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
     }
@@ -263,7 +264,7 @@ WidgetCard {
 
             StyledText {
                 text: `${Math.round(bat.pct * 100)}%`
-                color: bat.low ? Colours.palette.m3error : Colours.palette.m3onSurface
+                color: bat.low ? Colours.palette.error : Colours.palette.onSurface
                 font: Tokens.font.headline.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -287,7 +288,7 @@ WidgetCard {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: bat.full ? Tr.tr("Fully charged") : bat.charging ? Tr.tr("Charging") : Tr.tr("On battery")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
                 }
@@ -301,7 +302,7 @@ WidgetCard {
                             return bat.rate > 0 && !bat.full ? `${bat.charging ? "+" : "−"}${bat.rate.toFixed(1)} W` : "";
                         return bat.charging ? Tr.tr("Full in %1").arg(bat.duration(bat.seconds)) : Tr.tr("%1 left").arg(bat.duration(bat.seconds));
                     }
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -330,7 +331,7 @@ WidgetCard {
                     bottomLeftRadius: cell.index === 0 ? Tokens.rounding.small : 2
                     topRightRadius: cell.index === 9 ? Tokens.rounding.small : 2
                     bottomRightRadius: cell.index === 9 ? Tokens.rounding.small : 2
-                    color: Colours.palette.m3surfaceContainerHighest
+                    color: Colours.palette.surfaceContainerHighest
                     clip: true
 
                     StyledRect {
@@ -349,7 +350,7 @@ WidgetCard {
                 Layout.preferredHeight: 10
                 topRightRadius: 2
                 bottomRightRadius: 2
-                color: bat.pct >= 0.995 ? bat.accent : Colours.palette.m3surfaceContainerHighest
+                color: bat.pct >= 0.995 ? bat.accent : Colours.palette.surfaceContainerHighest
             }
         }
     }
@@ -371,7 +372,7 @@ WidgetCard {
 
             required property var modelData
             readonly property bool low: device.modelData.value < 0.2 && !device.modelData.charging
-            readonly property color colour: device.low ? Colours.palette.m3error : device.modelData.charging ? Colours.palette.m3tertiary : Colours.palette.m3primary
+            readonly property color colour: device.low ? Colours.palette.error : device.modelData.charging ? Colours.palette.tertiary : Colours.palette.primary
 
             width: ListView.view.width
             spacing: Tokens.spacing.small
@@ -400,7 +401,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: device.modelData.name
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.medium
                 }
 
@@ -408,7 +409,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: device.modelData.detail
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -417,7 +418,7 @@ WidgetCard {
                 implicitWidth: 56
                 implicitHeight: 6
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3surfaceContainerHighest
+                color: Colours.palette.surfaceContainerHighest
 
                 StyledRect {
                     width: Math.max(height, parent.width * Math.max(0, Math.min(1, device.modelData.value)))
@@ -431,7 +432,7 @@ WidgetCard {
                 Layout.preferredWidth: 36
                 horizontalAlignment: Text.AlignRight
                 text: Strings.percentOne(device.modelData.value)
-                color: device.low ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: device.low ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -444,7 +445,7 @@ WidgetCard {
         verticalAlignment: Text.AlignVCenter
         wrapMode: Text.Wrap
         text: Tr.tr("No batteries in reach. Connect a Bluetooth device or pair a phone to see its charge here")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 }

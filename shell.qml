@@ -22,7 +22,6 @@ import Quickshell
 import Caelestia
 import Caelestia.Config
 import qs.services
-import qs.modules.areapicker
 import qs.modules.background
 import qs.modules.bottomtext
 import qs.modules.drawers
@@ -64,6 +63,7 @@ ShellRoot {
         // NOTE(fork): reads whether Wormhole is on at startup, so its floating window rule is
         // ready before the first portal dialog request
         Wormhole;
+        LibConfig;
         Weather.reload();
 
         if (GlobalConfig.utilities.vpn.enabled)
@@ -95,7 +95,6 @@ ShellRoot {
     // NOTE(fork): the festive plugins' layer above windows; before Drawers so the panels stay over it
     Festive {}
     Drawers {}
-    AreaPicker {}
     // NOTE(fork): click a window to force quit it; see modules/forcequit
     ForceQuit {}
     // NOTE(fork): the strip over a mirrored phone's window; see modules/mirrorbar
@@ -122,7 +121,9 @@ ShellRoot {
 
     // Daemons
     Shortcuts {}
+    IpcReceiver {}
     BatteryMonitor {}
+    BlurController {}
     IdleMonitors {}
     WallpaperRotator {}
     LoginScreenSync {}

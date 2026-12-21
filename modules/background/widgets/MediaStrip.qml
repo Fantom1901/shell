@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -28,12 +29,12 @@ Item {
             Layout.fillHeight: true
             Layout.preferredWidth: height
             radius: Tokens.rounding.large
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "album"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.large
             }
 
@@ -59,7 +60,7 @@ Item {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: root.source.available ? (root.source.title || Tr.tr("Unknown title")) : Tr.tr("Nothing playing")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -67,7 +68,7 @@ Item {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: root.source.available ? (root.source.artist || Tr.tr("Unknown artist")) : Tr.tr("Play something in any app")
-                color: root.source.available ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3onSurfaceVariant
+                color: root.source.available ? Colours.palette.onSurfaceVariant : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 

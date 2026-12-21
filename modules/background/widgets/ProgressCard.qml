@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -36,7 +37,7 @@ WidgetCard {
         visible: progress.message !== ""
         wrapMode: Text.Wrap
         text: progress.message
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
@@ -73,13 +74,13 @@ WidgetCard {
                         Layout.minimumWidth: 0
                         elide: Text.ElideRight
                         text: milestone.info?.label ?? ""
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.label.medium
                     }
 
                     StyledText {
                         text: milestone.info?.status ?? ""
-                        color: milestone.info?.rest ? Colours.palette.m3secondary : milestone.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                        color: milestone.info?.rest ? Colours.palette.secondary : milestone.info?.done ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
@@ -91,8 +92,8 @@ WidgetCard {
                     from: 0
                     to: 1
                     value: milestone.info?.fraction ?? 0
-                    fgColour: milestone.info?.rest ? Colours.palette.m3secondary : milestone.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3primary
-                    bgColour: Colours.palette.m3surfaceContainerHighest
+                    fgColour: milestone.info?.rest ? Colours.palette.secondary : milestone.info?.done ? Colours.palette.tertiary : Colours.palette.primary
+                    bgColour: Colours.palette.surfaceContainerHighest
 
                     Behavior on value {
                         Anim {
@@ -110,13 +111,13 @@ WidgetCard {
                         visible: text !== ""
                         elide: Text.ElideRight
                         text: milestone.info?.target ?? ""
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
 
                     StyledText {
                         text: `${milestone.info?.percent ?? 0}%`
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
@@ -159,8 +160,8 @@ WidgetCard {
                         implicitSize: Math.max(24, Math.min(parent.width, parent.height))
                         strokeWidth: 7
                         value: ring.info?.fraction ?? 0
-                        fgColour: ring.info?.rest ? Colours.palette.m3secondary : ring.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3primary
-                        bgColour: Colours.palette.m3surfaceContainerHighest
+                        fgColour: ring.info?.rest ? Colours.palette.secondary : ring.info?.done ? Colours.palette.tertiary : Colours.palette.primary
+                        bgColour: Colours.palette.surfaceContainerHighest
 
                         Behavior on clampedVal {
                             Anim {
@@ -171,7 +172,7 @@ WidgetCard {
                         StyledText {
                             anchors.centerIn: parent
                             text: `${ring.info?.percent ?? 0}%`
-                            color: Colours.palette.m3onSurface
+                            color: Colours.palette.onSurface
                             font: Tokens.font.label.medium
                         }
                     }
@@ -182,7 +183,7 @@ WidgetCard {
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
                     text: ring.info?.label ?? ""
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.small
                 }
 
@@ -191,7 +192,7 @@ WidgetCard {
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
                     text: ring.info?.status ?? ""
-                    color: ring.info?.rest ? Colours.palette.m3secondary : ring.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                    color: ring.info?.rest ? Colours.palette.secondary : ring.info?.done ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -229,8 +230,8 @@ WidgetCard {
                         implicitSize: 26
                         strokeWidth: 3
                         value: compactRow.info?.fraction ?? 0
-                        fgColour: compactRow.info?.rest ? Colours.palette.m3secondary : compactRow.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3primary
-                        bgColour: Colours.palette.m3surfaceContainerHighest
+                        fgColour: compactRow.info?.rest ? Colours.palette.secondary : compactRow.info?.done ? Colours.palette.tertiary : Colours.palette.primary
+                        bgColour: Colours.palette.surfaceContainerHighest
 
                         Behavior on clampedVal {
                             Anim {
@@ -249,7 +250,7 @@ WidgetCard {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: compactRow.info?.label ?? ""
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.label.small
                     }
 
@@ -257,14 +258,14 @@ WidgetCard {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: compactRow.info?.status ?? ""
-                        color: compactRow.info?.rest ? Colours.palette.m3secondary : compactRow.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                        color: compactRow.info?.rest ? Colours.palette.secondary : compactRow.info?.done ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
 
                 StyledText {
                     text: `${compactRow.info?.percent ?? 0}%`
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -290,7 +291,7 @@ WidgetCard {
 
                 required property var modelData
                 readonly property var info: Milestones.resolve(field.modelData, progress.now)
-                readonly property color fg: field.info?.rest ? Colours.palette.m3secondary : field.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3primary
+                readonly property color fg: field.info?.rest ? Colours.palette.secondary : field.info?.done ? Colours.palette.tertiary : Colours.palette.primary
 
                 visible: field.info !== null
                 Layout.fillWidth: true
@@ -309,7 +310,7 @@ WidgetCard {
                         Layout.minimumWidth: 0
                         elide: Text.ElideRight
                         text: field.info?.label ?? ""
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.label.medium
                     }
 
@@ -355,7 +356,7 @@ WidgetCard {
                                 implicitWidth: grid.dot
                                 implicitHeight: grid.dot
                                 radius: Tokens.rounding.full
-                                color: fill >= 1 ? field.fg : fill > 0 ? Qt.alpha(field.fg, 0.25 + 0.5 * fill) : Qt.alpha(Colours.palette.m3outlineVariant, 0.55)
+                                color: fill >= 1 ? field.fg : fill > 0 ? Qt.alpha(field.fg, 0.25 + 0.5 * fill) : Qt.alpha(Colours.palette.outlineVariant, 0.55)
                             }
                         }
                     }
@@ -365,7 +366,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: field.info?.status ?? ""
-                    color: field.info?.rest ? Colours.palette.m3secondary : field.info?.done ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                    color: field.info?.rest ? Colours.palette.secondary : field.info?.done ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }

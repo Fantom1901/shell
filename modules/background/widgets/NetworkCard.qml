@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.services
@@ -94,14 +95,14 @@ WidgetCard {
             icon: "download"
             label: Tr.tr("Download")
             value: net.down
-            colour: Colours.palette.m3primary
+            colour: Colours.palette.primary
         }
 
         Speed {
             icon: "upload"
             label: Tr.tr("Upload")
             value: net.up
-            colour: Colours.palette.m3tertiary
+            colour: Colours.palette.tertiary
         }
     }
 
@@ -122,7 +123,7 @@ WidgetCard {
                 icon: "arrow_downward"
                 label: Tr.tr("Download")
                 value: net.down
-                colour: Colours.palette.m3primary
+                colour: Colours.palette.primary
             }
 
             Item {
@@ -133,7 +134,7 @@ WidgetCard {
                 icon: "arrow_upward"
                 label: Tr.tr("Upload")
                 value: net.up
-                colour: Colours.palette.m3tertiary
+                colour: Colours.palette.tertiary
                 mirrored: true
             }
         }
@@ -150,7 +151,7 @@ WidgetCard {
                 height: parent.height / 2 - 1
                 values: net.style === "graph" ? net.downHistory : []
                 maximum: 0
-                colour: Colours.palette.m3primary
+                colour: Colours.palette.primary
                 lineWidth: 1.5
             }
 
@@ -159,7 +160,7 @@ WidgetCard {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 implicitHeight: 1
-                color: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+                color: Qt.alpha(Colours.palette.outlineVariant, 0.6)
             }
 
             SystemSparkline {
@@ -170,7 +171,7 @@ WidgetCard {
                 values: net.style === "graph" ? net.upHistory : []
                 maximum: 0
                 inverted: true
-                colour: Colours.palette.m3tertiary
+                colour: Colours.palette.tertiary
                 lineWidth: 1.5
             }
         }
@@ -193,7 +194,7 @@ WidgetCard {
                     return [Tr.tr("Wi-Fi"), net.band(net.accessPoint.frequency), net.accessPoint.isSecure ? Tr.tr("Secured") : Tr.tr("Open")].filter(s => s).join(" · ");
                 return Nmcli.wifiEnabled ? Tr.tr("Not connected") : Tr.tr("Wi-Fi is off");
             }
-            color: net.online ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3onSurfaceVariant
+            color: net.online ? Colours.palette.onSurfaceVariant : Colours.palette.onSurfaceVariant
             font: Tokens.font.body.medium
         }
 
@@ -220,14 +221,14 @@ WidgetCard {
                 icon: "arrow_downward"
                 label: Tr.tr("Download")
                 value: Units.formatBytes(net.down, true)
-                accent: Colours.palette.m3primary
+                accent: Colours.palette.primary
             }
 
             Fact {
                 icon: "arrow_upward"
                 label: Tr.tr("Upload")
                 value: Units.formatBytes(net.up, true)
-                accent: Colours.palette.m3tertiary
+                accent: Colours.palette.tertiary
             }
         }
     }
@@ -246,13 +247,13 @@ WidgetCard {
             CompactRate {
                 icon: "arrow_downward"
                 value: net.down
-                colour: Colours.palette.m3primary
+                colour: Colours.palette.primary
             }
 
             CompactRate {
                 icon: "arrow_upward"
                 value: net.up
-                colour: Colours.palette.m3tertiary
+                colour: Colours.palette.tertiary
             }
         }
 
@@ -264,7 +265,7 @@ WidgetCard {
                 anchors.fill: parent
                 values: net.style === "compact" ? net.downHistory : []
                 maximum: Math.max(1, ...net.downHistory, ...net.upHistory)
-                colour: Colours.palette.m3primary
+                colour: Colours.palette.primary
                 lineWidth: 1.5
             }
 
@@ -272,7 +273,7 @@ WidgetCard {
                 anchors.fill: parent
                 values: net.style === "compact" ? net.upHistory : []
                 maximum: Math.max(1, ...net.downHistory, ...net.upHistory)
-                colour: Colours.palette.m3tertiary
+                colour: Colours.palette.tertiary
                 lineWidth: 1.5
             }
         }
@@ -302,13 +303,13 @@ WidgetCard {
             StyledText {
                 Layout.fillWidth: true
                 text: speed.label
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 
             StyledText {
                 text: Units.formatBytes(speed.value, true)
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.medium
             }
         }
@@ -317,7 +318,7 @@ WidgetCard {
             Layout.fillWidth: true
             implicitHeight: 4
             radius: Tokens.rounding.full
-            color: Colours.palette.m3surfaceContainerHighest
+            color: Colours.palette.surfaceContainerHighest
 
             StyledRect {
                 width: parent.width * Math.max(0, Math.min(1, speed.value / net.peak))
@@ -354,7 +355,7 @@ WidgetCard {
 
             StyledText {
                 text: rate.label
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -362,7 +363,7 @@ WidgetCard {
         StyledText {
             Layout.alignment: rate.mirrored ? Qt.AlignRight : Qt.AlignLeft
             text: Units.formatBytes(rate.value, true)
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
         }
     }
@@ -374,7 +375,7 @@ WidgetCard {
         property string icon
         property string label
         property string value
-        property color accent: Colours.palette.m3secondary
+        property color accent: Colours.palette.secondary
 
         Layout.fillWidth: true
         spacing: Tokens.spacing.small
@@ -394,7 +395,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: fact.label
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 
@@ -402,7 +403,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: fact.value
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.medium
             }
         }
@@ -425,7 +426,7 @@ WidgetCard {
 
         StyledText {
             text: Units.formatBytes(compactRate.value, true)
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
         }
     }

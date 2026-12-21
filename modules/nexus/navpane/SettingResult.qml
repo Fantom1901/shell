@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus
@@ -44,7 +45,7 @@ StyledRect {
         return h % 2 === 0 ? h : h + 1;
     }
 
-    color: root.current ? Colours.palette.m3secondaryContainer : Colours.layer(Colours.palette.m3surfaceContainerHigh, 2)
+    color: root.current ? Colours.palette.secondaryContainer : Colours.layer(Colours.palette.surfaceContainerHigh, 2)
     topLeftRadius: stateLayer.pressed ? Tokens.rounding.medium : root.current ? Tokens.rounding.extraLargeIncreased : root.first || root.touchesCurrentAbove ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
     topRightRadius: root.topLeftRadius
     bottomLeftRadius: stateLayer.pressed ? Tokens.rounding.medium : root.current ? Tokens.rounding.extraLargeIncreased : root.last || root.touchesCurrentBelow ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
@@ -95,14 +96,14 @@ StyledRect {
             implicitWidth: height
 
             radius: Tokens.rounding.full
-            color: root.current ? Colours.palette.m3primary : Colours.palette.m3secondaryContainer
+            color: root.current ? Colours.palette.primary : Colours.palette.secondaryContainer
 
             MaterialIcon {
                 anchors.centerIn: parent
                 anchors.verticalCenterOffset: 1
 
                 text: root.modelData.icon
-                color: root.current ? Colours.palette.m3onPrimary : Colours.palette.m3onSecondaryContainer
+                color: root.current ? Colours.palette.onPrimary : Colours.palette.onSecondaryContainer
                 fontStyle: Tokens.font.icon.builders.medium.weight(Font.Medium).build()
                 grade: 25
                 fill: root.modelData.noFill ? 0 : 1
@@ -123,7 +124,7 @@ StyledRect {
             StyledText {
                 Layout.fillWidth: true
                 text: root.trail
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
             }

@@ -4,6 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
+import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
@@ -25,7 +27,7 @@ Item {
     // What the bubble has to grow by to fit the detail
     readonly property real detailWidth: detail.implicitWidth
 
-    readonly property color accent: Recorder.paused ? Colours.palette.m3outline : Colours.palette.m3error
+    readonly property color accent: Recorder.paused ? Colours.palette.outline : Colours.palette.error
 
     // The text only arrives once there is room for it, so it is never drawn squashed
     readonly property real textProg: Math.max(0, Math.min(1, (root.expandProg - 0.4) / 0.6))
@@ -132,13 +134,13 @@ Item {
 
                 StyledText {
                     text: Tr.tr("Screen recording")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.large
                 }
 
                 StyledText {
                     text: Recorder.paused ? Tr.tr("Paused at %1").arg(Recorder.elapsedDisplay) : Recorder.elapsedDisplay
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.mono.small
                 }
             }

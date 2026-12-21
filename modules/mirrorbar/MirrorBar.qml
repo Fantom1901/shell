@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.services
@@ -271,9 +272,9 @@ Variants {
         StyledRect {
             anchors.fill: parent
             radius: Tokens.rounding.full
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
             border.width: GlobalConfig.border.thickness
-            border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.5)
+            border.color: Qt.alpha(Colours.palette.outlineVariant, 0.5)
 
             RowLayout {
                 id: row
@@ -293,7 +294,7 @@ Variants {
 
                         anchors.centerIn: parent
                         text: "drag_indicator"
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         fontStyle: Tokens.font.icon.small
                     }
 
@@ -370,7 +371,7 @@ Variants {
                     implicitWidth: Math.round(Tokens.padding.medium * 2 + phoneIcon.implicitHeight)
                     implicitHeight: implicitWidth
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3primaryContainer
+                    color: Colours.palette.primaryContainer
 
                     // The window the strip belongs to, brought up when the phone is pressed
                     StateLayer {
@@ -385,7 +386,7 @@ Variants {
 
                         anchors.centerIn: parent
                         text: "smartphone"
-                        color: Colours.palette.m3onPrimaryContainer
+                        color: Colours.palette.onPrimaryContainer
                         fontStyle: Tokens.font.icon.small
                     }
                 }
@@ -403,7 +404,7 @@ Variants {
                     StyledText {
                         Layout.maximumWidth: 190
                         text: win.link ? (win.link.wireless ? "Wi-Fi" : "USB") : ""
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }
@@ -422,15 +423,15 @@ Variants {
 
                 RoundAction {
                     icon: "screen_rotation"
-                    fill: Colours.palette.m3primaryContainer
-                    ink: Colours.palette.m3onPrimaryContainer
+                    fill: Colours.palette.primaryContainer
+                    ink: Colours.palette.onPrimaryContainer
                     onClicked: Scrcpy.rotate(win.deviceId)
                 }
 
                 RoundAction {
                     icon: "close"
-                    fill: Colours.palette.m3error
-                    ink: Colours.palette.m3onError
+                    fill: Colours.palette.error
+                    ink: Colours.palette.onError
                     onClicked: Scrcpy.stop(win.deviceId)
                 }
             }
@@ -444,15 +445,15 @@ Variants {
 
         property alias icon: glyph.text
         property bool active
-        property color fill: Colours.palette.m3secondaryContainer
-        property color ink: Colours.palette.m3onSecondaryContainer
+        property color fill: Colours.palette.secondaryContainer
+        property color ink: Colours.palette.onSecondaryContainer
 
         signal clicked
 
         implicitWidth: Math.round(Tokens.padding.medium * 2 + glyph.implicitHeight)
         implicitHeight: implicitWidth
         radius: Tokens.rounding.full
-        color: action.active ? Colours.palette.m3primary : action.fill
+        color: action.active ? Colours.palette.primary : action.fill
 
         StateLayer {
             onClicked: action.clicked()
@@ -462,7 +463,7 @@ Variants {
             id: glyph
 
             anchors.centerIn: parent
-            color: action.active ? Colours.palette.m3onPrimary : action.ink
+            color: action.active ? Colours.palette.onPrimary : action.ink
             fontStyle: Tokens.font.icon.small
         }
     }

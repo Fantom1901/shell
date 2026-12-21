@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -258,7 +259,7 @@ PageBase {
                     Layout.alignment: Qt.AlignHCenter
                     text: "monitor"
                     fontStyle: Tokens.font.icon.extraLarge
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                 }
 
                 StyledText {
@@ -278,7 +279,7 @@ PageBase {
                             return Tr.tr("%1 × %2 @ %3 Hz").arg(w).arg(h).arg(Monitors.formatRate(r));
                         return Tr.tr("Unavailable");
                     }
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
             }

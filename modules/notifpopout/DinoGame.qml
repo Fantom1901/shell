@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -354,7 +355,7 @@ Item {
 
         StyledText {
             text: Tr.tr("HI %1").arg(String(root.best).padStart(5, "0"))
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.mono.builders.small.weight(Font.Medium).build()
             opacity: root.best > 0 ? 0.7 : 0
 
@@ -367,7 +368,7 @@ Item {
 
         StyledText {
             text: String(root.score).padStart(5, "0")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.mono.builders.small.weight(Font.Bold).build()
         }
     }
@@ -383,7 +384,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: 21
         height: 2
-        color: Colours.palette.m3outlineVariant
+        color: Colours.palette.outlineVariant
     }
 
     Item {
@@ -413,7 +414,7 @@ Item {
             layer.enabled: true
             layer.effect: MultiEffect {
                 colorization: 1
-                colorizationColor: Colours.palette.m3primary
+                colorizationColor: Colours.palette.primary
                 brightness: 1
             }
         }
@@ -435,7 +436,7 @@ Item {
                 layer.enabled: true
                 layer.effect: MultiEffect {
                     colorization: 1
-                    colorizationColor: Colours.palette.m3primaryContainer
+                    colorizationColor: Colours.palette.primaryContainer
                     brightness: 1
                 }
             }
@@ -449,7 +450,7 @@ Item {
                 layer.enabled: true
                 layer.effect: MultiEffect {
                     colorization: 1
-                    colorizationColor: Colours.palette.m3primaryContainer
+                    colorizationColor: Colours.palette.primaryContainer
                     brightness: 1
                 }
             }
@@ -508,14 +509,14 @@ Item {
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: Tr.tr("Game over")
-            color: Colours.palette.m3error
+            color: Colours.palette.error
             font: Tokens.font.title.builders.medium.weight(Font.Bold).build()
         }
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: Tr.tr("Score: %1").arg(root.score)
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.body.medium
         }
 

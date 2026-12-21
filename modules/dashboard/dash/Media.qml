@@ -4,6 +4,7 @@ import QtQuick
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -139,7 +140,7 @@ Item {
 
         anchors.centerIn: cover
         implicitSize: cover.width + root.arcCoverGap + thickness * 2
-        fgColour: Colours.palette.m3primary
+        fgColour: Colours.palette.primary
         strokeWidth: Tokens.sizes.dashboard.mediaProgressThickness
         startAngle: -90 - sweepAngle / 2
         sweepAngle: Tokens.sizes.dashboard.mediaProgressSweep
@@ -173,7 +174,7 @@ Item {
         animate: true
         horizontalAlignment: Text.AlignHCenter
         text: root.source.available ? root.source.title || Tr.tr("Unknown title") : Tr.tr("No media")
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         font: Tokens.font.title.small
         width: root.infoW - (root.wide ? 0 : Tokens.padding.extraLargeIncreased)
         elide: Text.ElideRight
@@ -188,7 +189,7 @@ Item {
         animate: true
         horizontalAlignment: Text.AlignHCenter
         text: root.source.available ? root.source.album || Tr.tr("Unknown album") : Tr.tr("No media")
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.body.small
         width: root.infoW - (root.wide ? 0 : Tokens.padding.extraLargeIncreased)
         elide: Text.ElideRight
@@ -203,7 +204,7 @@ Item {
         animate: true
         horizontalAlignment: Text.AlignHCenter
         text: root.source.available ? root.source.artist || Tr.tr("Unknown artist") : Tr.tr("No media")
-        color: Colours.palette.m3secondary
+        color: Colours.palette.secondary
         width: root.infoW - (root.wide ? 0 : Tokens.padding.extraLargeIncreased)
         elide: Text.ElideRight
     }

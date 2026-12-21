@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -151,7 +152,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: Tr.tr("Folder the player reads tracks from")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }
@@ -159,7 +160,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: Paths.shortenHome(Paths.musicdir)
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                         elide: Text.ElideMiddle
                     }

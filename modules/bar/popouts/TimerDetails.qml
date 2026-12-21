@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -22,13 +23,13 @@ ColumnLayout {
 
     StyledText {
         text: CountdownTimer.finished ? Tr.tr("Time's up") : Tr.tr("Timer")
-        color: CountdownTimer.finished ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+        color: CountdownTimer.finished ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
     StyledText {
         text: CountdownTimer.display
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize).weight(Font.Bold).build()
     }
 
@@ -37,18 +38,18 @@ ColumnLayout {
         Layout.preferredWidth: 180
         Layout.topMargin: Tokens.spacing.extraSmall
         value: CountdownTimer.progress
-        fgColour: CountdownTimer.finished ? Colours.palette.m3tertiary : CountdownTimer.progress > 0 && !CountdownTimer.running ? Colours.palette.m3outline : Colours.palette.m3primary
+        fgColour: CountdownTimer.finished ? Colours.palette.tertiary : CountdownTimer.progress > 0 && !CountdownTimer.running ? Colours.palette.outline : Colours.palette.primary
     }
 
     StyledText {
         text: root.statusText
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.small
     }
 
     StyledText {
         text: Tr.tr("%1 in all").arg(CountdownTimer.durationDisplay)
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.label.small
     }
 

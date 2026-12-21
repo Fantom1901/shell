@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -218,7 +219,7 @@ FocusScope {
                 implicitWidth: chipLabel.implicitWidth + Tokens.padding.large * 2
                 implicitHeight: chipLabel.implicitHeight + Tokens.padding.small * 2
                 radius: Tokens.rounding.small
-                color: chip.on ? Colours.palette.m3secondaryContainer : Colours.tPalette.m3surfaceContainerHighest
+                color: chip.on ? Colours.palette.secondaryContainer : Colours.tPalette.surfaceContainerHighest
 
                 StateLayer {
                     onClicked: root.toggleMod(chip.modelData)
@@ -229,7 +230,7 @@ FocusScope {
 
                     anchors.centerIn: parent
                     text: chip.modelData.charAt(0) + chip.modelData.slice(1).toLowerCase()
-                    color: chip.on ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                    color: chip.on ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }
@@ -238,7 +239,7 @@ FocusScope {
         StyledText {
             visible: !root.prefix
             text: "+"
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
         }
 
         StyledRect {
@@ -246,9 +247,9 @@ FocusScope {
             Layout.preferredWidth: Math.max(keyLabel.implicitWidth + Tokens.padding.large * 2, 96)
             implicitHeight: keyLabel.implicitHeight + Tokens.padding.small * 2
             radius: Tokens.rounding.small
-            color: root.capturing ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHighest
+            color: root.capturing ? Colours.palette.primary : Colours.tPalette.surfaceContainerHighest
             border.width: 1
-            border.color: root.capturing ? Colours.palette.m3primary : Colours.tPalette.m3outlineVariant
+            border.color: root.capturing ? Colours.palette.primary : Colours.tPalette.outlineVariant
 
             StateLayer {
                 onClicked: {
@@ -262,7 +263,7 @@ FocusScope {
 
                 anchors.centerIn: parent
                 text: root.capturing ? Tr.tr("Press a key…") : root.key === "" ? Tr.tr("Choose key") : Keybinds.pretty(root.key)
-                color: root.capturing ? Colours.palette.m3onPrimary : root.key === "" ? Colours.palette.m3outline : Colours.palette.m3onSurface
+                color: root.capturing ? Colours.palette.onPrimary : root.key === "" ? Colours.palette.outline : Colours.palette.onSurface
                 font: Tokens.font.label.medium
             }
         }
@@ -276,7 +277,7 @@ FocusScope {
             type: IconButton.Text
             isRound: true
             icon: "close"
-            inactiveOnColour: Colours.palette.m3error
+            inactiveOnColour: Colours.palette.error
             font: Tokens.font.icon.medium
             label.fill: 0
             onClicked: root.removed()

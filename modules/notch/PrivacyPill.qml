@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -25,7 +26,7 @@ RowLayout {
         implicitWidth: implicitHeight
         implicitHeight: icon.implicitHeight + Tokens.padding.small * 2
         radius: Tokens.rounding.full
-        color: root.on ? Colours.palette.m3primaryContainer : Colours.palette.m3surfaceContainerHighest
+        color: root.on ? Colours.palette.primaryContainer : Colours.palette.surfaceContainerHighest
 
         MaterialIcon {
             id: icon
@@ -33,7 +34,7 @@ RowLayout {
             anchors.centerIn: parent
 
             text: root.camera ? (root.on ? "videocam" : "videocam_off") : (root.on ? "mic" : "mic_off")
-            color: root.on ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+            color: root.on ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
     }
@@ -45,7 +46,7 @@ RowLayout {
 
         StyledText {
             text: root.camera ? Tr.tr("Camera") : Tr.tr("Microphone")
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.large
         }
 
@@ -55,7 +56,7 @@ RowLayout {
                     return root.app ? Tr.tr("In use by %1").arg(root.app) : Tr.trCtx("In use", "camera or microphone state");
                 return root.app ? Tr.tr("%1 stopped using it").arg(root.app) : Tr.trCtx("No longer in use", "camera or microphone state");
             }
-            color: root.on ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+            color: root.on ? Colours.palette.primary : Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }

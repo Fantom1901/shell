@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -105,7 +106,7 @@ Item {
                 implicitHeight: titleText.implicitHeight + Tokens.padding.small * 2
 
                 radius: Tokens.rounding.full
-                color: Colours.tPalette.m3surfaceContainerHigh
+                color: Colours.tPalette.surfaceContainerHigh
 
                 StyledText {
                     id: titleText
@@ -117,7 +118,7 @@ Item {
 
                     text: root.chat?.title ?? Tr.tr("New chat")
                     elide: Text.ElideRight
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }
@@ -133,7 +134,7 @@ Item {
             visible: root.showingHistory || implicitHeight > 0.5
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
             clip: true
 
             Behavior on implicitHeight {
@@ -147,7 +148,7 @@ Item {
                 visible: historyList.count === 0
                 horizontalAlignment: Text.AlignHCenter
                 text: Tr.tr("Saved chats show up here")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
             }
 
             StyledListView {
@@ -174,11 +175,11 @@ Item {
                     width: ListView.view.width
                     implicitHeight: historyText.implicitHeight + Tokens.padding.small * 2
                     radius: Tokens.rounding.medium
-                    color: historyRow.current ? Colours.tPalette.m3secondaryContainer : "transparent"
+                    color: historyRow.current ? Colours.tPalette.secondaryContainer : "transparent"
 
                     StateLayer {
                         radius: historyRow.radius
-                        color: historyRow.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                        color: historyRow.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                         onClicked: {
                             AiChat.selectChat(historyRow.modelData.id);
                             root.showingHistory = false;
@@ -203,14 +204,14 @@ Item {
                                 Layout.fillWidth: true
                                 text: historyRow.modelData.title
                                 elide: Text.ElideRight
-                                color: historyRow.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                                color: historyRow.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                                 font: Tokens.font.body.small
                             }
 
                             StyledText {
                                 Layout.fillWidth: true
                                 text: root.formatWhen(historyRow.modelData.updatedAt)
-                                color: historyRow.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3outline
+                                color: historyRow.current ? Colours.palette.onSecondaryContainer : Colours.palette.outline
                                 font: Tokens.font.label.small
                             }
                         }
@@ -220,7 +221,7 @@ Item {
                             type: IconButton.Text
                             isRound: true
                             font: Tokens.font.icon.small
-                            inactiveOnColour: Colours.palette.m3error
+                            inactiveOnColour: Colours.palette.error
                             onClicked: AiChat.removeChat(historyRow.modelData.id)
                         }
                     }
@@ -239,7 +240,7 @@ Item {
             Layout.fillHeight: true
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
 
             StyledText {
                 anchors.centerIn: parent
@@ -248,7 +249,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
                 text: !Ai.configured ? Tr.tr("Set up an AI provider in Nexus → Plugins → AI search & chat to chat here") : Tr.tr("Ask anything; the conversation is saved when you send it")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.body.small
             }
 
@@ -283,7 +284,7 @@ Item {
                         anchors.left: parent.left
                         visible: messageRow.message === null
                         text: Tr.tr("Thinking...")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.body.small
                     }
 
@@ -296,7 +297,7 @@ Item {
                         implicitHeight: body.implicitHeight + Tokens.padding.medium * 2
                         visible: messageRow.message !== null
                         radius: Tokens.rounding.large
-                        color: messageRow.user ? Colours.tPalette.m3secondaryContainer : Colours.tPalette.m3surfaceContainerLow
+                        color: messageRow.user ? Colours.tPalette.secondaryContainer : Colours.tPalette.surfaceContainerLow
 
                         StyledText {
                             id: body
@@ -306,7 +307,7 @@ Item {
                             text: messageRow.message?.content ?? ""
                             wrapMode: Text.Wrap
                             textFormat: Text.PlainText
-                            color: messageRow.user ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                            color: messageRow.user ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                             font: Tokens.font.body.small
                         }
                     }
@@ -323,7 +324,7 @@ Item {
             visible: AiChat.errorText !== ""
             text: AiChat.errorText
             wrapMode: Text.Wrap
-            color: Colours.palette.m3error
+            color: Colours.palette.error
             font: Tokens.font.body.small
         }
 

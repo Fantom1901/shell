@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -67,12 +68,12 @@ ColumnLayout {
 
     readonly property color statusColour: {
         if (!Scheduling.checked || !Scheduling.available)
-            return Colours.palette.m3onSurfaceVariant;
+            return Colours.palette.onSurfaceVariant;
         if (Scheduling.applied)
-            return Colours.palette.m3tertiary;
+            return Colours.palette.tertiary;
         if (Scheduling.pendingRestart || root.fastButUnruled)
-            return Colours.palette.m3primary;
-        return Colours.palette.m3error;
+            return Colours.palette.primary;
+        return Colours.palette.error;
     }
 
     spacing: Tokens.spacing.extraSmall / 2
@@ -126,7 +127,7 @@ ColumnLayout {
         subtext: Scheduling.conflict
         value: Tr.tr("May win")
         icon: "warning"
-        iconColour: Colours.palette.m3error
+        iconColour: Colours.palette.error
     }
 
     // Installing and removing are the header's button. All that is left here is applying it again

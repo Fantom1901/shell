@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Wayland
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -45,7 +46,7 @@ StyledRect {
 
     implicitHeight: compactHeight
     radius: Tokens.rounding.large
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     clip: true
 
     // Utilities just opened, so find mounts which died while it was closed and
@@ -111,14 +112,14 @@ StyledRect {
                 implicitHeight: icon.implicitHeight + Tokens.padding.large
 
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3secondaryContainer
+                color: Colours.palette.secondaryContainer
 
                 MaterialIcon {
                     id: icon
 
                     anchors.centerIn: parent
                     text: "send_to_mobile"
-                    color: Colours.palette.m3onSecondaryContainer
+                    color: Colours.palette.onSecondaryContainer
                     fontStyle: Tokens.font.icon.large
                 }
             }
@@ -146,7 +147,7 @@ StyledRect {
                             return Tr.tr("Downloading… %1%").arg(Math.round(KdeConnect.downloadProgress * 100));
                         return Tr.tr("Drop files on a device");
                     }
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                     elide: Text.ElideRight
                 }
@@ -220,7 +221,7 @@ StyledRect {
                 implicitHeight: deviceColumn.implicitHeight + Tokens.padding.small * 2
 
                 radius: Tokens.rounding.medium
-                color: dropArea.containsDrag ? Colours.palette.m3primaryContainer : Colours.tPalette.m3surfaceContainerHigh
+                color: dropArea.containsDrag ? Colours.palette.primaryContainer : Colours.tPalette.surfaceContainerHigh
 
                 Behavior on color {
                     CAnim {}
@@ -316,10 +317,10 @@ StyledRect {
                             }
                             color: {
                                 if (dropArea.containsDrag)
-                                    return Colours.palette.m3onPrimaryContainer;
+                                    return Colours.palette.onPrimaryContainer;
                                 if (device.shareResult === "failed")
-                                    return Colours.palette.m3error;
-                                return Colours.palette.m3onSurfaceVariant;
+                                    return Colours.palette.error;
+                                return Colours.palette.onSurfaceVariant;
                             }
                             fontStyle: Tokens.font.icon.medium
                         }
@@ -327,7 +328,7 @@ StyledRect {
                         StyledText {
                             Layout.fillWidth: true
                             text: device.info.name ?? ""
-                            color: dropArea.containsDrag ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurface
+                            color: dropArea.containsDrag ? Colours.palette.onPrimaryContainer : Colours.palette.onSurface
                             font: Tokens.font.body.small
                             elide: Text.ElideRight
                         }
@@ -340,10 +341,10 @@ StyledRect {
                                 text: Icons.getBatteryIcon(device.batteryCharge / 100, device.batteryCharging)
                                 color: {
                                     if (dropArea.containsDrag)
-                                        return Colours.palette.m3onPrimaryContainer;
+                                        return Colours.palette.onPrimaryContainer;
                                     if (device.batteryCharge < 20 && !device.batteryCharging)
-                                        return Colours.palette.m3error;
-                                    return Colours.palette.m3onSurfaceVariant;
+                                        return Colours.palette.error;
+                                    return Colours.palette.onSurfaceVariant;
                                 }
                                 fontStyle: Tokens.font.icon.small
                             }
@@ -351,7 +352,7 @@ StyledRect {
                             StyledText {
                                 // TRANSLATORS: %1 = battery charge percentage of the phone
                                 text: Tr.tr("%1%").arg(device.batteryCharge)
-                                color: dropArea.containsDrag ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+                                color: dropArea.containsDrag ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
                                 font: Tokens.font.body.small
                             }
                         }
@@ -402,7 +403,7 @@ StyledRect {
                                 return Tr.tr("Allow USB debugging on the phone");
                             return "";
                         }
-                        color: device.mirrorError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                        color: device.mirrorError ? Colours.palette.error : Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                         wrapMode: Text.WordWrap
                     }
@@ -436,7 +437,7 @@ StyledRect {
                                     return pairingView.showQr ? Tr.tr("On the phone, open Wireless debugging, pick Pair device with QR code and scan this") : Tr.tr("Creating the QR code…");
                                 return Scrcpy.pairingService ? Tr.tr("Enter the code shown on the phone") : Tr.tr("On the phone, open Wireless debugging and pick Pair device with pairing code");
                             }
-                            color: device.pairing?.status === "failed" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                            color: device.pairing?.status === "failed" ? Colours.palette.error : Colours.palette.onSurfaceVariant
                             font: Tokens.font.body.small
                             wrapMode: Text.WordWrap
                         }
@@ -639,7 +640,7 @@ StyledRect {
             Layout.leftMargin: Tokens.padding.small
             visible: KdeConnect.unpairedDevices.length > 0
             text: Tr.tr("Available devices")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.body.small
         }
 
@@ -664,7 +665,7 @@ StyledRect {
                 implicitHeight: unpairedLayout.implicitHeight + Tokens.padding.small * 2
 
                 radius: Tokens.rounding.medium
-                color: Colours.tPalette.m3surfaceContainerHigh
+                color: Colours.tPalette.surfaceContainerHigh
 
                 Connections {
                     function onPairingFailed(deviceId: string, error: string): void {
@@ -694,7 +695,7 @@ StyledRect {
 
                     MaterialIcon {
                         text: unpaired.pairError ? "error" : "phonelink"
-                        color: unpaired.pairError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                        color: unpaired.pairError ? Colours.palette.error : Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                     }
 
@@ -722,7 +723,7 @@ StyledRect {
                                     return Tr.tr("Key: %1").arg(unpaired.info.verificationKey ?? "");
                                 return "";
                             }
-                            color: unpaired.pairError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                            color: unpaired.pairError ? Colours.palette.error : Colours.palette.onSurfaceVariant
                             font: Tokens.font.body.small
                             elide: Text.ElideRight
                         }

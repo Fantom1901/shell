@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -11,7 +12,7 @@ StyledRect {
     property bool first
     property bool last
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     topLeftRadius: first ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
     topRightRadius: first ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
     bottomLeftRadius: last ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall

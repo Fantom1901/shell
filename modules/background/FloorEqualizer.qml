@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.services
@@ -102,14 +103,14 @@ Item {
     function colourAt(t: real, alpha: real): color {
         if (root.colourMode === "chroma") {
             const h = (t * 0.85 + root.hueShift) % 1;
-            return Qt.hsla(h, 0.75, Colours.light ? 0.5 : 0.68, alpha);
+            return Qt.hsla(h, 0.75, (Colours.mode === Colours.Light) ? 0.5 : 0.68, alpha);
         }
         if (root.colourMode === "gradient") {
-            const a = Colours.palette.m3primary;
-            const b = Colours.palette.m3tertiary;
+            const a = Colours.palette.primary;
+            const b = Colours.palette.tertiary;
             return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, alpha);
         }
-        return Qt.alpha(Colours.palette.m3primary, alpha);
+        return Qt.alpha(Colours.palette.primary, alpha);
     }
 
     // The level at a fractional band position, linearly between cava's two nearest bands

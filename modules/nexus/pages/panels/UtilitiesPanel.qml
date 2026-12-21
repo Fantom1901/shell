@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -103,7 +104,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("The cards in the panel, top to bottom. Drag to reorder, or switch one off to hide it. A card's size is set by dragging its bottom edge in the preview.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -188,7 +189,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("The buttons in the quick toggles card, in the order they sit in it. Press the size to make a button wider; a row holds as many columns as set below.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

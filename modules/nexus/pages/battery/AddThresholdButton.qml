@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -22,7 +23,7 @@ ConnectedRect {
     bottomLeftRadius: root.last ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
     bottomRightRadius: root.last ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
 
-    color: Colours.layer(Colours.palette.m3surfaceContainerHigh, 2)
+    color: Colours.layer(Colours.palette.surfaceContainerHigh, 2)
 
     StateLayer {
         onClicked: root.clicked()
@@ -39,7 +40,7 @@ ConnectedRect {
         spacing: Tokens.spacing.medium
 
         MaterialIcon {
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.medium
             text: "add_circle"
         }
@@ -47,7 +48,7 @@ ConnectedRect {
         StyledText {
             Layout.fillWidth: true
             text: Tr.tr("Add threshold")
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: Tokens.font.body.small
         }
     }

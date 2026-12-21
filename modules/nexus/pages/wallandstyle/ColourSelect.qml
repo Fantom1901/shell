@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.services
 import qs.modules.nexus.common
 
@@ -28,8 +29,8 @@ PageBase {
             last: true
             // SEARCH: night mode light appearance
             text: Tr.tr("Dark theme")
-            checked: !Colours.light
-            onToggled: Colours.setMode(checked ? "dark" : "light")
+            checked: !(Colours.mode === Colours.Light)
+            onToggled: Colours.setMode(checked ? Colours.Dark : Colours.Light)
         }
 
         // Dynamic colours

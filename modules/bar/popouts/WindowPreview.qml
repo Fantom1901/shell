@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -65,7 +66,7 @@ Item {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.client?.lastIpcObject.class ?? ""
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     elide: Text.ElideRight
                 }
             }
@@ -79,9 +80,9 @@ Item {
             width: root.previewWidth
             height: root.previewHeight
             radius: Tokens.rounding.medium
-            color: Colours.tPalette.m3surfaceContainerHighest
+            color: Colours.tPalette.surfaceContainerHighest
             border.width: 1
-            border.color: Qt.alpha(Colours.palette.m3outline, 0.5)
+            border.color: Qt.alpha(Colours.palette.outline, 0.5)
 
             ScreencopyView {
                 id: screencopy
@@ -98,7 +99,7 @@ Item {
 
                 sourceComponent: StyledText {
                     text: Tr.tr("Preview unavailable")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                 }
             }
         }

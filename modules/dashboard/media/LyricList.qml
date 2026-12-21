@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.containers
@@ -180,7 +181,7 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 implicitWidth: shape.implicitSize + Tokens.padding.medium * 2
                 implicitHeight: shape.implicitSize + Tokens.padding.medium * 2
-                color: Colours.palette.m3primaryContainer
+                color: Colours.palette.primaryContainer
                 radius: Tokens.rounding.full
 
                 LoadingIndicator {
@@ -194,7 +195,7 @@ Item {
 
             StyledText {
                 text: Tr.tr("Loading lyrics...")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.title.medium
             }
         }
@@ -221,12 +222,12 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 text: "sentiment_sad"
                 fontStyle: Tokens.font.icon.builders.large.scale(2).build()
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
             }
 
             StyledText {
                 text: Tr.tr("No lyrics found")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.title.medium
             }
         }
@@ -297,8 +298,8 @@ Item {
             // darker of the two, so a word got slightly *dimmer* as it was sung and the sweep was
             // invisible. Lightness is the one channel every scheme has, so the sung words simply
             // get brighter; which line is current is carried by the halo (glow below).
-            dim: mouse.containsMouse ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3outline
-            lit: Colours.palette.m3onSurface
+            dim: mouse.containsMouse ? Colours.palette.onSurfaceVariant : Colours.palette.outline
+            lit: Colours.palette.onSurface
             glow: lyric.effectScale
 
             Behavior on effectScale {

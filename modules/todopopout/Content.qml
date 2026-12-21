@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -229,7 +230,7 @@ Item {
                         radius: Tokens.rounding.full
                         color: "transparent"
                         border.width: 1
-                        border.color: Colours.palette.m3outlineVariant
+                        border.color: Colours.palette.outlineVariant
 
                         StyledFlickable {
                             id: tabFlick
@@ -262,7 +263,7 @@ Item {
                                 height: (target?.height ?? 0) * (1 - Math.min(0.22, stretch / Math.max(1, (target?.width ?? 1) * 3)))
                                 y: tabRow.y + ((target?.height ?? 0) - height) / 2
                                 radius: Tokens.rounding.full
-                                color: Colours.palette.m3primary
+                                color: Colours.palette.primary
                                 visible: target !== null
 
                                 // The tab picked is scrolled into view, when the track is too short for them all
@@ -385,7 +386,7 @@ Item {
                                             }
 
                                             radius: parent.radius
-                                            color: tab.current ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                                            color: tab.current ? Colours.palette.onPrimary : Colours.palette.onSurface
                                             pressAndHoldInterval: 350
                                             preventStealing: tab.dragged
                                             cursorShape: tab.dragged ? Qt.ClosedHandCursor : Qt.PointingHandCursor
@@ -434,7 +435,7 @@ Item {
                                                 const name = tab.modelData.id === Todo.defaultListId && Todo.lists.length === 1 && tab.modelData.name === Tr.tr("Tasks") ? Tr.tr("To-Do") : tab.modelData.name;
                                                 return tab.current ? `${name} ${root.doneTasks}/${root.totalTasks}` : name;
                                             }
-                                            color: tab.current ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                                            color: tab.current ? Colours.palette.onPrimary : Colours.palette.onSurface
                                             font: Tokens.font.label.builders.large.weight(Font.DemiBold).build()
 
                                             Behavior on color {
@@ -452,7 +453,7 @@ Item {
                                     isRound: true
                                     font: Tokens.font.icon.small
                                     padding: Tokens.padding.extraSmall
-                                    inactiveOnColour: Colours.palette.m3outline
+                                    inactiveOnColour: Colours.palette.outline
 
                                     onClicked: {
                                         root.renamingListId = "";
@@ -476,18 +477,18 @@ Item {
                         implicitWidth: 44
                         implicitHeight: 44
                         radius: Tokens.rounding.full
-                        color: Colours.palette.m3primary
+                        color: Colours.palette.primary
 
                         MaterialIcon {
                             anchors.centerIn: parent
                             text: "add"
-                            color: Colours.palette.m3onPrimary
+                            color: Colours.palette.onPrimary
                             fontStyle: Tokens.font.icon.medium
                         }
 
                         StateLayer {
                             radius: Tokens.rounding.full
-                            color: Colours.palette.m3onPrimary
+                            color: Colours.palette.onPrimary
                             onClicked: addField.forceActiveFocus()
                         }
                     }
@@ -543,7 +544,7 @@ Item {
             Layout.fillWidth: true
             implicitHeight: 2
             radius: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         // A done task sits struck through at the bottom until cleared by hand, deleted one at a
@@ -583,8 +584,8 @@ Item {
                 visible: root.selectedListId !== Todo.defaultListId
                 icon: "delete"
                 text: Tr.tr("Delete list")
-                inactiveColour: Colours.palette.m3errorContainer
-                inactiveOnColour: Colours.palette.m3onErrorContainer
+                inactiveColour: Colours.palette.errorContainer
+                inactiveOnColour: Colours.palette.onErrorContainer
 
                 onClicked: {
                     root.renamingListId = "";
@@ -608,7 +609,7 @@ Item {
                 visible: root.currentTasks.length === 0
                 horizontalAlignment: Text.AlignHCenter
                 text: Tr.tr("Nothing here yet")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
             }
 
             // NOTE(fork): each row places itself from where it is in the list and glides there, so
@@ -732,13 +733,13 @@ Item {
                         required property int index
                         readonly property color accent: {
                             if (rowBg.modelData.done)
-                                return Colours.palette.m3outline;
+                                return Colours.palette.outline;
                             if (root.isOverdue(rowBg.modelData))
-                                return Colours.palette.m3error;
+                                return Colours.palette.error;
                             let h = 0;
                             for (const c of String(rowBg.modelData.id))
                                 h = (h * 31 + c.charCodeAt(0)) % 997;
-                            return [Colours.palette.m3primary, Colours.palette.m3onSurfaceVariant, Colours.palette.m3tertiary][h % 3];
+                            return [Colours.palette.primary, Colours.palette.onSurfaceVariant, Colours.palette.tertiary][h % 3];
                         }
                         // Pill ends while the task is one line; a wrapped one or one with its editor
                         // open keeps them from going lopsided
@@ -761,7 +762,7 @@ Item {
                             Qt.callLater(taskList.relayout);
                         }
 
-                        color: Qt.tint(Colours.palette.m3surfaceContainerHigh, Qt.alpha(rowBg.accent, rowBg.modelData.done ? 0.04 : 0.26))
+                        color: Qt.tint(Colours.palette.surfaceContainerHigh, Qt.alpha(rowBg.accent, rowBg.modelData.done ? 0.04 : 0.26))
                         clip: true
                         // Without this the translucent fill blends twice (itself over whatever's
                         // behind it, then that result blended again) until something forces a
@@ -832,7 +833,7 @@ Item {
                                 type: IconButton.Text
                                 isRound: true
                                 font: Tokens.font.icon.medium
-                                inactiveOnColour: row.modelData.done ? Colours.palette.m3primary : rowBg.accent
+                                inactiveOnColour: row.modelData.done ? Colours.palette.primary : rowBg.accent
 
                                 onClicked: {
                                     Todo.toggleDone(row.modelData.id);
@@ -929,7 +930,7 @@ Item {
                                         strikeout: row.modelData.done
                                     })
 
-                                    color: row.modelData.done ? Colours.palette.m3outline : Colours.palette.m3onSurface
+                                    color: row.modelData.done ? Colours.palette.outline : Colours.palette.onSurface
 
                                     Behavior on color {
                                         CAnim {}
@@ -951,13 +952,13 @@ Item {
 
                                     MaterialIcon {
                                         text: "event"
-                                        color: root.isOverdue(row.modelData) ? Colours.palette.m3error : Colours.palette.m3outline
+                                        color: root.isOverdue(row.modelData) ? Colours.palette.error : Colours.palette.outline
                                         fontStyle: Tokens.font.icon.small
                                     }
 
                                     StyledText {
                                         text: root.formatDate(row.modelData.deadline)
-                                        color: root.isOverdue(row.modelData) ? Colours.palette.m3error : Colours.palette.m3outline
+                                        color: root.isOverdue(row.modelData) ? Colours.palette.error : Colours.palette.outline
                                         font: Tokens.font.label.small
                                     }
                                 }
@@ -976,13 +977,13 @@ Item {
 
                                         MaterialIcon {
                                             text: "notifications"
-                                            color: Colours.palette.m3outline
+                                            color: Colours.palette.outline
                                             fontStyle: Tokens.font.icon.small
                                         }
 
                                         StyledText {
                                             text: root.formatDate(reminderRow.modelData.at)
-                                            color: Colours.palette.m3outline
+                                            color: Colours.palette.outline
                                             font: Tokens.font.label.small
                                         }
                                     }
@@ -998,7 +999,7 @@ Item {
                                     textFormat: Text.PlainText
                                     maximumLineCount: 3
                                     elide: Text.ElideRight
-                                    color: Colours.palette.m3onSurfaceVariant
+                                    color: Colours.palette.onSurfaceVariant
                                     font: Tokens.font.body.small
                                 }
 
@@ -1020,7 +1021,7 @@ Item {
                                             isRound: true
                                             padding: Tokens.padding.extraSmall
                                             font: Tokens.font.icon.small
-                                            inactiveOnColour: subRow.modelData.done ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                                            inactiveOnColour: subRow.modelData.done ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                                             onClicked: Todo.toggleSubtask(row.modelData.id, subRow.modelData.id)
                                         }
 
@@ -1029,7 +1030,7 @@ Item {
                                             text: subRow.modelData.text
                                             wrapMode: Text.Wrap
                                             textFormat: Text.PlainText
-                                            color: subRow.modelData.done || row.modelData.done ? Colours.palette.m3outline : Colours.palette.m3onSurface
+                                            color: subRow.modelData.done || row.modelData.done ? Colours.palette.outline : Colours.palette.onSurface
                                             font: Qt.font({
                                                 family: Tokens.font.body.small.family,
                                                 pointSize: Tokens.font.body.small.pointSize,
@@ -1055,7 +1056,7 @@ Item {
                                 type: IconButton.Text
                                 isRound: true
                                 font: Tokens.font.icon.small
-                                inactiveOnColour: row.actionsOpen ? Colours.palette.m3primary : Colours.palette.m3outline
+                                inactiveOnColour: row.actionsOpen ? Colours.palette.primary : Colours.palette.outline
                                 // Out of the way until the pointer is on the task, like the reference's
                                 // plain rows; kept while its actions are open
                                 opacity: rowHover.hovered || row.actionsOpen ? 1 : 0
@@ -1085,7 +1086,7 @@ Item {
                                 type: IconButton.Text
                                 isRound: true
                                 font: Tokens.font.icon.small
-                                inactiveOnColour: Colours.palette.m3onSurface
+                                inactiveOnColour: Colours.palette.onSurface
                                 onClicked: Todo.removeTask(row.modelData.id)
                             }
                         }
@@ -1154,7 +1155,7 @@ Item {
 
                                 StyledText {
                                     text: Tr.tr("Description")
-                                    color: Colours.palette.m3primary
+                                    color: Colours.palette.primary
                                     font: Tokens.font.label.medium
                                 }
 
@@ -1162,9 +1163,9 @@ Item {
                                     Layout.fillWidth: true
                                     implicitHeight: Math.max(notesEdit.implicitHeight, 56) + Tokens.padding.medium * 2
                                     radius: Tokens.rounding.medium
-                                    color: Colours.palette.m3surfaceContainerHighest
+                                    color: Colours.palette.surfaceContainerHighest
                                     border.width: notesEdit.activeFocus ? 1 : 0
-                                    border.color: Colours.palette.m3primary
+                                    border.color: Colours.palette.primary
 
                                     TextEdit {
                                         id: notesEdit
@@ -1174,9 +1175,9 @@ Item {
                                         text: row.modelData.notes ?? ""
                                         wrapMode: TextEdit.Wrap
                                         selectByMouse: true
-                                        color: Colours.palette.m3onSurface
-                                        selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
-                                        selectedTextColor: Colours.palette.m3onSurface
+                                        color: Colours.palette.onSurface
+                                        selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
+                                        selectedTextColor: Colours.palette.onSurface
                                         font: Tokens.font.body.small
 
                                         Component.onCompleted: {
@@ -1192,7 +1193,7 @@ Item {
                                         StyledText {
                                             visible: notesEdit.text === "" && !notesEdit.preeditText
                                             text: Tr.tr("Add some detail…")
-                                            color: Colours.palette.m3outline
+                                            color: Colours.palette.outline
                                             font: notesEdit.font
                                         }
                                     }
@@ -1205,7 +1206,7 @@ Item {
                                     StyledText {
                                         Layout.fillWidth: true
                                         text: Tr.tr("Subtasks")
-                                        color: Colours.palette.m3primary
+                                        color: Colours.palette.primary
                                         font: Tokens.font.label.medium
                                     }
 
@@ -1214,7 +1215,7 @@ Item {
 
                                         visible: subs.length > 0
                                         text: `${subs.filter(s => s.done).length}/${subs.length}`
-                                        color: Colours.palette.m3outline
+                                        color: Colours.palette.outline
                                         font: Tokens.font.label.small
                                     }
                                 }
@@ -1235,7 +1236,7 @@ Item {
                                             type: IconButton.Text
                                             isRound: true
                                             font: Tokens.font.icon.small
-                                            inactiveOnColour: subEditRow.modelData.done ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                                            inactiveOnColour: subEditRow.modelData.done ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                                             onClicked: Todo.toggleSubtask(row.modelData.id, subEditRow.modelData.id)
                                         }
 
@@ -1244,8 +1245,8 @@ Item {
                                             text: subEditRow.modelData.text
                                             selectByMouse: true
                                             clip: true
-                                            color: subEditRow.modelData.done ? Colours.palette.m3outline : Colours.palette.m3onSurface
-                                            selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
+                                            color: subEditRow.modelData.done ? Colours.palette.outline : Colours.palette.onSurface
+                                            selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
                                             font: Tokens.font.body.small
 
                                             onEditingFinished: {
@@ -1261,7 +1262,7 @@ Item {
                                             type: IconButton.Text
                                             isRound: true
                                             font: Tokens.font.icon.small
-                                            inactiveOnColour: Colours.palette.m3outline
+                                            inactiveOnColour: Colours.palette.outline
                                             onClicked: Todo.removeSubtask(row.modelData.id, subEditRow.modelData.id)
                                         }
                                     }
@@ -1272,7 +1273,7 @@ Item {
                                     Layout.fillWidth: true
                                     implicitHeight: addSubRow.implicitHeight + Tokens.padding.small * 2
                                     radius: Tokens.rounding.full
-                                    color: Colours.palette.m3surfaceContainerHighest
+                                    color: Colours.palette.surfaceContainerHighest
 
                                     RowLayout {
                                         id: addSubRow
@@ -1286,7 +1287,7 @@ Item {
 
                                         MaterialIcon {
                                             text: "add"
-                                            color: Colours.palette.m3onSurfaceVariant
+                                            color: Colours.palette.onSurfaceVariant
                                             fontStyle: Tokens.font.icon.small
                                         }
 
@@ -1296,8 +1297,8 @@ Item {
                                             Layout.fillWidth: true
                                             selectByMouse: true
                                             clip: true
-                                            color: Colours.palette.m3onSurface
-                                            selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
+                                            color: Colours.palette.onSurface
+                                            selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
                                             font: Tokens.font.body.small
 
                                             onAccepted: {
@@ -1310,7 +1311,7 @@ Item {
                                             StyledText {
                                                 visible: addSub.text === "" && !addSub.preeditText
                                                 text: Tr.tr("Add a subtask")
-                                                color: Colours.palette.m3outline
+                                                color: Colours.palette.outline
                                                 font: addSub.font
                                             }
                                         }
@@ -1431,14 +1432,14 @@ Item {
 
                                         MaterialIcon {
                                             text: "notifications"
-                                            color: Colours.palette.m3outline
+                                            color: Colours.palette.outline
                                             fontStyle: Tokens.font.icon.small
                                         }
 
                                         StyledText {
                                             Layout.fillWidth: true
                                             text: root.formatDate(reminderEditRow.modelData.at)
-                                            color: Colours.palette.m3onSurface
+                                            color: Colours.palette.onSurface
                                             font: Tokens.font.label.small
                                         }
 
@@ -1476,7 +1477,7 @@ Item {
                                     StyledText {
                                         Layout.leftMargin: Tokens.padding.small
                                         text: Tr.tr("Remind me before")
-                                        color: Colours.palette.m3outline
+                                        color: Colours.palette.outline
                                         font: Tokens.font.label.small
                                     }
 
@@ -1625,7 +1626,7 @@ Item {
         horizontalPadding: Tokens.padding.smaller ?? Tokens.padding.small
         verticalPadding: Tokens.padding.extraSmall
         spacing: Tokens.spacing.extraSmall
-        inactiveColour: Colours.tPalette.m3surfaceContainerHigh
-        inactiveOnColour: Colours.palette.m3onSurfaceVariant
+        inactiveColour: Colours.tPalette.surfaceContainerHigh
+        inactiveOnColour: Colours.palette.onSurfaceVariant
     }
 }

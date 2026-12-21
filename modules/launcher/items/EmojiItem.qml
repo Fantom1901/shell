@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -51,7 +52,7 @@ Item {
 
             text: root.modelData?.text ?? ""
             font: Tokens.font.body.medium
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             elide: Text.ElideRight
         }
     }

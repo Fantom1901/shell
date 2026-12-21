@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -42,7 +43,7 @@ Item {
 
             implicitHeight: ringingLayout.implicitHeight + Tokens.padding.large * 2
             radius: Tokens.rounding.large
-            color: Colours.palette.m3errorContainer
+            color: Colours.palette.errorContainer
             scale: Alarms.ringing ? 1 : 0.9
             opacity: Alarms.ringing ? 1 : 0
             visible: opacity > 0.01
@@ -84,7 +85,7 @@ Item {
 
                     MaterialIcon {
                         text: "alarm"
-                        color: Colours.palette.m3onErrorContainer
+                        color: Colours.palette.onErrorContainer
                         fontStyle: Tokens.font.icon.medium
                     }
 
@@ -92,7 +93,7 @@ Item {
                         Layout.fillWidth: true
 
                         text: Alarms.ringingAlarm ? (Alarms.ringingAlarm.label || Alarms.timeText(Alarms.ringingAlarm)) : ""
-                        color: Colours.palette.m3onErrorContainer
+                        color: Colours.palette.onErrorContainer
                         font: Tokens.font.body.medium
                         elide: Text.ElideRight
                     }
@@ -132,7 +133,7 @@ Item {
             // notice moving, so the minute is read as well to give the binding something to follow
             text: Alarms.nextAlarm ? Tr.tr("Next at %1 · %2").arg(Alarms.timeText(Alarms.nextAlarm)).arg(Alarms.untilText(Alarms.nextAlarm.nextAt, Time.minutes)) : Alarms.alarms.length > 0 ? Tr.tr("All alarms are off") : Tr.tr("No alarms yet")
             animate: true
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
             wrapMode: Text.WordWrap
         }
@@ -173,7 +174,7 @@ Item {
 
         implicitHeight: (row.open ? openLayout.implicitHeight : headRow.implicitHeight) + Tokens.padding.medium * 2
         radius: Tokens.rounding.large
-        color: row.isNext && row.modelData.enabled ? Colours.palette.m3secondaryContainer : Colours.tPalette.m3surfaceContainerHigh
+        color: row.isNext && row.modelData.enabled ? Colours.palette.secondaryContainer : Colours.tPalette.surfaceContainerHigh
         clip: true
 
         Behavior on implicitHeight {
@@ -216,7 +217,7 @@ Item {
                     StyledText {
                         opacity: timeEntry.activeFocus ? 0 : 1
                         text: Alarms.timeText(row.modelData)
-                        color: row.modelData.enabled ? Colours.palette.m3onSurface : Colours.palette.m3outline
+                        color: row.modelData.enabled ? Colours.palette.onSurface : Colours.palette.outline
                         font: Tokens.font.clock.size(Tokens.font.title.small.pointSize).weight(Font.Bold).build()
                     }
 
@@ -225,7 +226,7 @@ Item {
 
                         visible: text !== ""
                         text: row.modelData.label || (row.modelData.days.length > 0 ? row.modelData.days.length === 7 ? Tr.tr("Every day") : row.modelData.days.map(d => root.dayLetter(d)).join(" ") : Tr.tr("Once"))
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }
@@ -271,11 +272,11 @@ Item {
 
                             implicitHeight: dayLabel.implicitHeight + Tokens.padding.small
                             radius: Tokens.rounding.full
-                            color: day.on ? Colours.palette.m3primary : Colours.palette.m3surfaceContainerHighest
+                            color: day.on ? Colours.palette.primary : Colours.palette.surfaceContainerHighest
 
                             StateLayer {
                                 radius: parent.radius
-                                color: day.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                                color: day.on ? Colours.palette.onPrimary : Colours.palette.onSurface
 
                                 onClicked: Alarms.toggleDay(row.modelData.id, day.modelData)
                             }
@@ -286,7 +287,7 @@ Item {
                                 anchors.centerIn: parent
 
                                 text: root.dayLetter(day.modelData)
-                                color: day.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                                color: day.on ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                                 font: Tokens.font.label.small
                             }
                         }

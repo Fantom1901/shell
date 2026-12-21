@@ -9,6 +9,7 @@ import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -98,8 +99,8 @@ WidgetCard {
             // Solid primary, the same colour the row below and the wallpaper draw with: the gradient
             // this used to carry (primary at the tips, inversePrimary along the middle line) read as
             // washed out here, where most of a bar sits close to that middle line
-            primaryColor: Colours.palette.m3primary
-            secondaryColor: Colours.palette.m3primary
+            primaryColor: Colours.palette.primary
+            secondaryColor: Colours.palette.primary
             rounding: Tokens.rounding.small
             spacing: visualiser.barGap(plot.width)
             animationDuration: Tokens.anim.durations.normal
@@ -138,7 +139,7 @@ WidgetCard {
                         width: parent.width
                         height: Math.max(2, parent.height * (visualiser.levels[index] ?? 0))
                         radius: Math.min(width / 2, height / 2)
-                        color: Colours.palette.m3primary
+                        color: Colours.palette.primary
 
                         Behavior on height {
                             Anim {

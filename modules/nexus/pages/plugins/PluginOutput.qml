@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -31,7 +32,7 @@ ColumnLayout {
         last: !errorBox.visible
         visible: root.showLog && root.log.length > 0
         implicitHeight: logText.implicitHeight + Tokens.padding.large * 2
-        color: Colours.tPalette.m3surfaceContainerHigh
+        color: Colours.tPalette.surfaceContainerHigh
 
         StyledText {
             id: logText
@@ -43,7 +44,7 @@ ColumnLayout {
 
             wrapMode: Text.Wrap
             text: root.log.slice(-12).join("\n")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.mono.small
         }
     }
@@ -56,7 +57,7 @@ ColumnLayout {
         last: true
         visible: root.error !== ""
         implicitHeight: errorText.implicitHeight + Tokens.padding.large * 2
-        color: Colours.palette.m3errorContainer
+        color: Colours.palette.errorContainer
 
         RowLayout {
             id: errorText
@@ -69,14 +70,14 @@ ColumnLayout {
 
             MaterialIcon {
                 text: "error"
-                color: Colours.palette.m3onErrorContainer
+                color: Colours.palette.onErrorContainer
             }
 
             StyledText {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
                 text: root.error
-                color: Colours.palette.m3onErrorContainer
+                color: Colours.palette.onErrorContainer
                 font: Tokens.font.label.medium
             }
         }

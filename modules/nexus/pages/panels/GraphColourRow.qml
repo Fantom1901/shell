@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -86,13 +87,13 @@ ConnectedRect {
                     radius: Tokens.rounding.full
                     color: ResourceHistory.resolveColour(modelData)
                     border.width: selected ? Tokens.padding.extraSmall / 2 : 0
-                    border.color: Colours.palette.m3onSurface
+                    border.color: Colours.palette.onSurface
 
                     MaterialIcon {
                         anchors.centerIn: parent
                         visible: swatch.selected
                         text: "check"
-                        color: Colours.palette.m3surface
+                        color: Colours.palette.surface
                         fontStyle: Tokens.font.icon.small
                     }
 

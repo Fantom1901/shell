@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -130,7 +131,7 @@ PageBase {
             Layout.rightMargin: Tokens.padding.largeIncreased
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("One of these is shown at a time along the bottom of the screen. They are only a starting point, so replace them with your own.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -142,7 +143,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             visible: BottomText.texts.length === 0
             text: Tr.tr("No lines left, so nothing is shown. Add one below, or restore the defaults.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -223,7 +224,7 @@ PageBase {
                         icon: "delete"
                         type: IconButton.Text
                         isRound: true
-                        inactiveOnColour: Colours.palette.m3error
+                        inactiveOnColour: Colours.palette.error
                         font: Tokens.font.icon.medium
                         onClicked: BottomText.removeLine(lineRow.index)
                     }
@@ -265,7 +266,7 @@ PageBase {
                 Layout.fillWidth: true
                 visible: root.confirmingRemove
                 text: Tr.tr("Click again to remove every line. Restore defaults brings the shell's own back.")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 wrapMode: Text.WordWrap
             }

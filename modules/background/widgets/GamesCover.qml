@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -22,7 +23,7 @@ Item {
     ClipRect {
         anchors.fill: parent
         radius: root.radius
-        color: Colours.palette.m3surfaceContainerHigh
+        color: Colours.palette.surfaceContainerHigh
 
         StyledText {
             anchors.fill: parent
@@ -33,7 +34,7 @@ Item {
             wrapMode: Text.Wrap
             elide: Text.ElideRight
             text: root.game.name
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: root.width > 60 ? Tokens.font.label.medium : Tokens.font.label.small
         }
 
@@ -63,13 +64,13 @@ Item {
             implicitWidth: 36
             implicitHeight: 36
             radius: 18
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             opacity: root.hovered ? 1 : 0
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "play_arrow"
-                color: Colours.palette.m3onPrimary
+                color: Colours.palette.onPrimary
                 fill: 1
                 fontStyle: Tokens.font.icon.medium
             }
@@ -87,7 +88,7 @@ Item {
 
         visible: root.interactive
         radius: root.radius
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         onClicked: GameLibrary.launch(root.game.appid)
     }
 }

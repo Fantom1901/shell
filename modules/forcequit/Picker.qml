@@ -8,6 +8,7 @@ import Quickshell.Io
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -153,9 +154,9 @@ MouseArea {
             anchors.fill: parent
             anchors.margins: -root.borderWidth
             radius: root.rounding > 0 ? root.rounding + root.borderWidth : 0
-            color: Qt.alpha(Colours.palette.m3error, 0.22)
+            color: Qt.alpha(Colours.palette.error, 0.22)
             border.width: root.borderWidth
-            border.color: Colours.palette.m3error
+            border.color: Colours.palette.error
         }
 
         // The window's name and process, in the middle of it
@@ -166,7 +167,7 @@ MouseArea {
             implicitWidth: labelRow.implicitWidth + Tokens.padding.large * 2
             implicitHeight: labelRow.implicitHeight + Tokens.padding.medium * 2
             radius: Tokens.rounding.large
-            color: Qt.alpha(Colours.palette.m3scrim, 0.75)
+            color: Qt.alpha("black", 0.75)
             visible: parent.width > implicitWidth && parent.height > implicitHeight
 
             RowLayout {
@@ -233,16 +234,16 @@ MouseArea {
         implicitWidth: 30
         implicitHeight: 30
         radius: Tokens.rounding.full
-        color: Colours.palette.m3error
+        color: Colours.palette.error
         border.width: 2
-        border.color: Colours.palette.m3onError
+        border.color: Colours.palette.onError
         opacity: root.target ? 1 : 0.6
         scale: root.pressed ? 0.85 : 1
 
         MaterialIcon {
             anchors.centerIn: parent
             text: "close"
-            color: Colours.palette.m3onError
+            color: Colours.palette.onError
             fontStyle: Tokens.font.icon.small
         }
 

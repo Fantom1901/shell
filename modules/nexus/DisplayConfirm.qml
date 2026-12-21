@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -27,7 +28,7 @@ Item {
     StyledRect {
         anchors.fill: parent
         radius: Tokens.rounding.large
-        color: Qt.alpha(Colours.palette.m3scrim, 0.45)
+        color: Qt.alpha("black", 0.45)
     }
 
     MouseArea {
@@ -50,7 +51,7 @@ Item {
         width: Math.min(parent.width - Tokens.padding.extraLarge * 2, 420)
         implicitHeight: layout.implicitHeight + Tokens.padding.extraLarge * 2
         radius: Tokens.rounding.extraLarge
-        color: Colours.palette.m3surfaceContainerHigh
+        color: Colours.palette.surfaceContainerHigh
         scale: Monitors.confirming ? 1 : 0.92
 
         Behavior on scale {
@@ -70,7 +71,7 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 text: "timer"
                 fontStyle: Tokens.font.icon.large
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
             }
 
             StyledText {
@@ -78,7 +79,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: Tr.tr("Keep these display settings?")
                 font: Tokens.font.title.medium
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 wrapMode: Text.WordWrap
             }
 
@@ -87,7 +88,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: Tr.tr("Reverting in %1s").arg(Monitors.confirmSecondsLeft)
                 font: Tokens.font.body.medium
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
             }
 
             RowLayout {

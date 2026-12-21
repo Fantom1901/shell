@@ -7,6 +7,7 @@ import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import Caelestia.State
 import qs.components
 import qs.components.controls
@@ -146,7 +147,7 @@ PageBase {
             Layout.fillWidth: true
             visible: GlobalConfig.background.perScreenWallpapers
             text: Tr.tr("Picking a wallpaper on this page sets it on %1.").arg(root.nState.screen?.name ?? "")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -272,7 +273,7 @@ PageBase {
             visible: active
 
             sourceComponent: StyledRect {
-                color: Colours.tPalette.m3surfaceContainer
+                color: Colours.tPalette.surfaceContainer
                 radius: Tokens.rounding.extraLarge
                 implicitHeight: noWallsLayout.implicitHeight + Tokens.padding.extraExtraLarge * 2
 
@@ -285,14 +286,14 @@ PageBase {
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: Wallpapers.wallpaperMode === "animated" ? "movie" : "hide_image"
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         fontStyle: Tokens.font.icon.extraLarge
                     }
 
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: Wallpapers.wallpaperMode === "animated" ? Tr.tr("No animated wallpapers found") : Tr.tr("No local wallpapers found")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.title.small
                     }
                 }

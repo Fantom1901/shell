@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.canvas
@@ -31,9 +32,9 @@ Item {
     StyledRect {
         anchors.fill: parent
         radius: Tokens.rounding.extraLarge
-        color: Colours.palette.m3shadow
+        color: "black"
         border.width: 1
-        border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.4)
+        border.color: Qt.alpha(Colours.palette.outlineVariant, 0.4)
         clip: true
 
         // The wallpaper, dimmed the way the lock dims it

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -26,7 +27,7 @@ StyledRect {
 
     Layout.fillWidth: true
     implicitHeight: layout.implicitHeight + Tokens.padding.large * 2
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.extraLarge
 
     ColumnLayout {
@@ -57,7 +58,7 @@ StyledRect {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     text: root.totalWh > 0 ? (root.avgWatts >= 0 ? Tr.tr("%1 Wh used on battery, %2 on average · each app's figure is its average draw while it was running").arg(root.totalWh.toFixed(1)).arg(Usage.formatWatts(root.avgWatts)) : Tr.tr("%1 Wh used on battery").arg(root.totalWh.toFixed(1))) : Tr.tr("Nothing yet: this fills in while running on battery")
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }

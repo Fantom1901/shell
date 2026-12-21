@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.services
 import qs.utils
 
@@ -122,7 +123,7 @@ elif opts is not None:
         interval: 2500
         onTriggered: {
             const mode = root.modes[Wallpapers.actualCurrent];
-            if (mode && Colours.currentLight !== (mode === "light"))
+            if (mode && (Colours.mode === Colours.Light) !== (mode === "light"))
                 Quickshell.execDetached(["caelestia", "scheme", "set", "-m", mode]);
         }
     }

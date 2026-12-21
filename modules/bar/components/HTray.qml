@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -37,7 +38,7 @@ StyledRect {
     implicitWidth: nonAnimWidth
     implicitHeight: Tokens.sizes.bar.innerWidth
 
-    color: Qt.alpha(Colours.tPalette.m3surfaceContainer, (Config.bar.tray.background && items.count > 0) ? Colours.tPalette.m3surfaceContainer.a : 0)
+    color: Qt.alpha(Colours.tPalette.surfaceContainer, (Config.bar.tray.background && items.count > 0) ? Colours.tPalette.surfaceContainer.a : 0)
     radius: Tokens.rounding.full
 
     Row {
@@ -108,7 +109,7 @@ StyledRect {
                 anchors.right: parent.right
                 anchors.rightMargin: Config.bar.tray.background ? Tokens.padding.extraSmall : -Tokens.padding.small
                 text: "chevron_left"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
                 rotation: root.expanded ? 180 : 0
 

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.services
@@ -25,8 +26,8 @@ Item {
     // The size the line is set in when it fits; it only ever gets smaller than this
     property var fontBuilder: Tokens.font.title.builders.large
     property bool center: false
-    property color dim: Colours.palette.m3outline
-    property color lit: Colours.palette.m3onSurface
+    property color dim: Colours.palette.outline
+    property color lit: Colours.palette.onSurface
 
     readonly property var words: root.line?.words ?? []
     readonly property string plain: root.line?.text ?? ""

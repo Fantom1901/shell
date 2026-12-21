@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -31,7 +32,7 @@ StyledRect {
     }
 
     radius: Tokens.rounding.large
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
 
     ColumnLayout {
         id: layout
@@ -45,7 +46,7 @@ StyledRect {
 
             MaterialIcon {
                 text: "tune"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -59,7 +60,7 @@ StyledRect {
             StyledText {
                 visible: Audio.streams.length > 0
                 text: Tr.trN("%n app", "%n apps", Audio.streams.length)
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
 
@@ -75,7 +76,7 @@ StyledRect {
             Layout.fillWidth: true
             visible: Audio.streams.length === 0
             text: Tr.tr("No apps playing audio")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.body.small
         }
 

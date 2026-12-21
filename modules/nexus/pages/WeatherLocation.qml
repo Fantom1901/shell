@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -246,7 +247,7 @@ PageBase {
 
                 MaterialIcon {
                     text: "search"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.medium
                 }
 
@@ -264,7 +265,7 @@ PageBase {
 
                     sourceComponent: StyledText {
                         text: Tr.tr("Searching…")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
@@ -290,7 +291,7 @@ PageBase {
 
                 anchors.centerIn: parent
                 text: root.searchError
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
             }
         }
@@ -436,7 +437,7 @@ PageBase {
                         visible: root.hasChoice
                         // TRANSLATORS: latitude and longitude, already formatted
                         text: Tr.tr("%1, %2").arg(root.lat.toFixed(4)).arg(root.lon.toFixed(4))
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }

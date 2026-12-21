@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -151,7 +152,7 @@ ColumnLayout {
             StyledText {
                 Layout.fillWidth: true
                 text: root.custom.length === 0 ? Tr.tr("None yet - add some below") : Tr.tr("In order along the string. Click one to take it out")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 wrapMode: Text.WordWrap
             }
@@ -175,7 +176,7 @@ ColumnLayout {
                         radius: 17
                         color: modelData
                         border.width: 2
-                        border.color: Colours.palette.m3outlineVariant
+                        border.color: Colours.palette.outlineVariant
 
                         MaterialIcon {
                             anchors.centerIn: parent
@@ -200,7 +201,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: Tokens.spacing.small
                 text: root.custom.length >= 8 ? Tr.tr("That's the most it takes (8)") : Tr.tr("Add a colour")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
 
@@ -222,7 +223,7 @@ ColumnLayout {
                         radius: 13
                         color: modelData
                         border.width: swatchArea.containsMouse ? 2 : 1
-                        border.color: swatchArea.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outlineVariant
+                        border.color: swatchArea.containsMouse ? Colours.palette.onSurface : Colours.palette.outlineVariant
 
                         MouseArea {
                             id: swatchArea

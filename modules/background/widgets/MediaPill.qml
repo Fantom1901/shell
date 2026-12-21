@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -28,12 +29,12 @@ Item {
             Layout.fillHeight: true
             Layout.preferredWidth: height
             radius: height / 2
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "music_note"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -54,7 +55,7 @@ Item {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: root.source.available ? (root.source.title || Tr.tr("Unknown title")) : Tr.tr("Nothing playing")
-                color: root.source.available ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                color: root.source.available ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -63,7 +64,7 @@ Item {
                 visible: root.source.available
                 elide: Text.ElideRight
                 text: root.source.artist || Tr.tr("Unknown artist")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -79,8 +80,8 @@ Item {
                 value: root.progress
                 strokeWidth: 3
                 spacing: Tokens.spacing.extraSmall
-                fgColour: Colours.palette.m3primary
-                bgColour: Qt.alpha(Colours.palette.m3secondaryContainer, 0.7)
+                fgColour: Colours.palette.primary
+                bgColour: Qt.alpha(Colours.palette.secondaryContainer, 0.7)
             }
 
             // Drawn rather than an IconButton, so it can be sized to sit inside the ring with a gap
@@ -89,19 +90,19 @@ Item {
                 width: Math.round(parent.width * 0.66)
                 height: width
                 radius: width / 2
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: root.source.isPlaying ? "pause" : "play_arrow"
-                    color: Colours.palette.m3onPrimary
+                    color: Colours.palette.onPrimary
                     fill: 1
                     fontStyle: Tokens.font.icon.medium
                 }
 
                 StateLayer {
                     radius: width / 2
-                    color: Colours.palette.m3onPrimary
+                    color: Colours.palette.onPrimary
                     disabled: !root.source.canTogglePlaying
                     onClicked: root.source.togglePlaying()
                 }

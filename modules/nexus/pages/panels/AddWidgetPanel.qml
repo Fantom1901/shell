@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -143,7 +144,7 @@ PageBase {
         Layout.rightMargin: Tokens.padding.largeIncreased
         Layout.bottomMargin: Tokens.spacing.small
         wrapMode: Text.Wrap
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.label.small
     }
 
@@ -170,7 +171,7 @@ PageBase {
         implicitWidth: root.tileWidth
         implicitHeight: preview.implicitHeight + labels.implicitHeight + Tokens.padding.small * 3
         radius: Tokens.rounding.large
-        color: Colours.palette.m3surfaceContainerLow
+        color: Colours.palette.surfaceContainerLow
 
         WidgetPreview {
             id: preview
@@ -197,7 +198,7 @@ PageBase {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: tile.name
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.medium
             }
 
@@ -205,7 +206,7 @@ PageBase {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: tile.subtext
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
         }

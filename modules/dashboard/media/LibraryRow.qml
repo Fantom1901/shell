@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -53,7 +54,7 @@ Item {
         id: bg
 
         anchors.fill: parent
-        color: root.current ? Colours.palette.m3secondaryContainer : root.selected ? Qt.alpha(Colours.palette.m3primary, 0.16) : "transparent"
+        color: root.current ? Colours.palette.secondaryContainer : root.selected ? Qt.alpha(Colours.palette.primary, 0.16) : "transparent"
         radius: Tokens.rounding.medium
 
         // Under the content rather than over it, so the row's own buttons get their click and
@@ -79,7 +80,7 @@ Item {
                 implicitWidth: 40
                 implicitHeight: 40
                 radius: Tokens.rounding.small
-                color: Colours.tPalette.m3surfaceContainerHighest
+                color: Colours.tPalette.surfaceContainerHighest
 
                 CoverArt {
                     anchors.fill: parent
@@ -97,7 +98,7 @@ Item {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.item.name ?? ""
-                    color: root.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                    color: root.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                     font: Tokens.font.body.small
                     elide: Text.ElideRight
                 }
@@ -106,7 +107,7 @@ Item {
                     Layout.fillWidth: true
                     visible: (root.item.subtitle ?? "") !== ""
                     text: root.item.subtitle ?? ""
-                    color: root.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3outline
+                    color: root.current ? Colours.palette.onSecondaryContainer : Colours.palette.outline
                     font: Tokens.font.label.small
                     elide: Text.ElideMiddle
                 }
@@ -116,7 +117,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 visible: root.playing
                 text: "graphic_eq"
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -124,7 +125,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 visible: root.selectable
                 text: root.selected ? "check_box" : "check_box_outline_blank"
-                color: root.selected ? Colours.palette.m3primary : Colours.palette.m3outline
+                color: root.selected ? Colours.palette.primary : Colours.palette.outline
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -133,7 +134,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 visible: root.reorderable
                 text: "drag_indicator"
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 fontStyle: Tokens.font.icon.medium
             }
 

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -68,7 +69,7 @@ StyledRect {
 
     Layout.fillWidth: true
     implicitHeight: layout.implicitHeight + Tokens.padding.large * 2
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.extraLarge
 
     onViewChanged: root.showAll = false
@@ -102,7 +103,7 @@ StyledRect {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: root.totalSecs > 0 ? (root.range === "week" ? Tr.tr("%1 in all, about %2 a day").arg(Usage.duration(root.totalSecs)).arg(Usage.duration(root.totalSecs / 7)) : Tr.tr("%1 today").arg(Usage.duration(root.totalSecs))) : Tr.tr("Nothing recorded yet")
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
@@ -157,7 +158,7 @@ StyledRect {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             text: root.view === "sites" ? (GlobalConfig.general.screenTime.websites ? Tr.tr("No websites yet: these come from Firefox and browsers built on it") : Tr.tr("Website tracking is off")) : Tr.tr("Nothing recorded yet")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 
@@ -197,12 +198,12 @@ StyledRect {
                         text: Usage.categoryName(entry.modelData.id)
                         elide: Text.ElideRight
                         font: Tokens.font.label.large
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                     }
 
                     StyledText {
                         text: `${Usage.duration(entry.modelData.value)} · ${Math.round(entry.modelData.value / Math.max(1, root.siteSecs) * 100)}%`
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.medium
                     }
                 }

@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 import QtMultimedia
 import Quickshell
-import Caelestia.Images
+import Caelestia.Multimedia
 import Caelestia.Models
 import qs.utils
 

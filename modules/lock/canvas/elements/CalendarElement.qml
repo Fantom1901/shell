@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -30,7 +31,7 @@ ColumnLayout {
 
     StyledText {
         text: Time.format("MMMM yyyy")
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.title.builders.medium.scale(root.s).weight(Font.DemiBold).build()
     }
 
@@ -47,7 +48,7 @@ ColumnLayout {
                 width: root.cell
                 horizontalAlignment: Text.AlignHCenter
                 text: Tr.formatDateTime(new Date(2025, 0, 6 + index), "ddd").charAt(0)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.builders.large.scale(root.s).weight(Font.DemiBold).build()
             }
         }
@@ -72,14 +73,14 @@ ColumnLayout {
                     height: width
                     radius: width / 2
                     visible: day.isToday
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                 }
 
                 StyledText {
                     anchors.centerIn: parent
                     visible: day.number > 0
                     text: day.number
-                    color: day.isToday ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                    color: day.isToday ? Colours.palette.onPrimary : Colours.palette.onSurface
                     font: Tokens.font.body.builders.medium.scale(root.s).weight(day.isToday ? Font.Bold : Font.Normal).build()
                 }
             }

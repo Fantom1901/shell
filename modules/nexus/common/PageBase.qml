@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -106,8 +107,8 @@ ColumnLayout {
                     font: Tokens.font.icon.medium
                     type: IconButton.Tonal
                     isRound: true
-                    inactiveColour: Colours.tPalette.m3surfaceContainerHigh
-                    inactiveOnColour: Colours.palette.m3onSurfaceVariant
+                    inactiveColour: Colours.tPalette.surfaceContainerHigh
+                    inactiveOnColour: Colours.palette.onSurfaceVariant
                     onClicked: {
                         if (root.handlesBack)
                             root.backPressed();
@@ -199,7 +200,7 @@ ColumnLayout {
         anchors.fill: flash.parent
         visible: flash.opacity > 0
         opacity: 0
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         topLeftRadius: flash.parent?.topLeftRadius ?? 0
         topRightRadius: flash.parent?.topRightRadius ?? 0
         bottomLeftRadius: flash.parent?.bottomLeftRadius ?? 0

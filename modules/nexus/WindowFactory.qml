@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus
@@ -33,7 +34,7 @@ Singleton {
 
             // NOTE(fork): a window sits over other windows rather than the wallpaper, and in light mode
             // the usually darker apps behind it came through as smudges, so it is close to solid there
-            color: Colours.light && Colours.transparency.enabled ? Qt.alpha(Colours.palette.m3surface, Math.max(Colours.transparency.base, 0.94)) : Colours.tPalette.m3surface
+            color: (Colours.mode === Colours.Light) && Tokens.transparency.enabled ? Qt.alpha(Colours.palette.surface, Math.max(Tokens.transparency.base, 0.94)) : Colours.tPalette.surface
             surfaceFormat.opaque: false
 
             onVisibleChanged: {

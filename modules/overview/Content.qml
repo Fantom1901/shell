@@ -7,6 +7,7 @@ import Quickshell.Hyprland
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -675,7 +676,7 @@ Item {
         anchors.fill: parent
         // A light tint when the compositor blurs what is behind it (see Overview.qml), and a
         // darker one where blur is switched off (battery saving, game mode) so it still stands out
-        color: Qt.alpha(Colours.palette.m3scrim, root.blurred ? 0.18 : 0.55)
+        color: Qt.alpha("black", root.blurred ? 0.18 : 0.55)
         opacity: root.reveal
 
         MouseArea {
@@ -715,7 +716,7 @@ Item {
             topLeftRadius: Math.min(radius, fromEdge * 3)
             bottomLeftRadius: Math.min(radius, fromEdge * 3)
             // The shell's own surface, the colour of the frame it comes out of
-            color: Colours.tPalette.m3surface
+            color: Colours.tPalette.surface
             visible: width > 0.5
             clip: true
 
@@ -756,14 +757,14 @@ Item {
                             implicitWidth: implicitHeight
                             implicitHeight: headingIcon.implicitHeight + Tokens.padding.small * 2
                             radius: Tokens.rounding.full
-                            color: Colours.palette.m3primaryContainer
+                            color: Colours.palette.primaryContainer
 
                             MaterialIcon {
                                 id: headingIcon
 
                                 anchors.centerIn: parent
                                 text: "grid_view"
-                                color: Colours.palette.m3onPrimaryContainer
+                                color: Colours.palette.onPrimaryContainer
                                 fontStyle: Tokens.font.icon.small
                             }
                         }
@@ -771,7 +772,7 @@ Item {
                         StyledText {
                             anchors.verticalCenter: parent.verticalCenter
                             text: Tr.tr("Workspaces")
-                            color: Colours.palette.m3onSurface
+                            color: Colours.palette.onSurface
                             font: Tokens.font.label.builders.large.letterSpacing(1.2).weight(Font.DemiBold).build()
                         }
                     }
@@ -783,7 +784,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         animate: true
                         text: Tr.trN("%n window open", "%n windows open", root.windowCount)
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
                 }
@@ -882,7 +883,7 @@ Item {
                             implicitWidth: dot.current ? Tokens.padding.large : Tokens.padding.small
                             implicitHeight: Tokens.padding.small
                             radius: Tokens.rounding.full
-                            color: dot.current ? Colours.palette.m3primary : Colours.palette.m3outlineVariant
+                            color: dot.current ? Colours.palette.primary : Colours.palette.outlineVariant
 
                             Behavior on implicitWidth {
                                 Anim {
@@ -921,8 +922,8 @@ Item {
                 isRound: true
                 icon: modelData < 0 ? "chevron_left" : "chevron_right"
                 font: Tokens.font.icon.large
-                inactiveColour: arrow.turning ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHigh
-                inactiveOnColour: arrow.turning ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                inactiveColour: arrow.turning ? Colours.palette.primary : Colours.tPalette.surfaceContainerHigh
+                inactiveOnColour: arrow.turning ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                 disabled: !arrow.available
                 // NOTE(fork): gone rather than greyed out at the first or last page, where there is
                 // nowhere for it to go
@@ -961,7 +962,7 @@ Item {
         implicitHeight: root.ghostSize
         radius: Tokens.rounding.full
         border.width: 2
-        border.color: Colours.palette.m3primary
+        border.color: Colours.palette.primary
         visible: opacity > 0
         opacity: 0
         scale: 0.35
@@ -1011,7 +1012,7 @@ Item {
         height: root.ghostSize
         radius: Tokens.rounding.full
         // Over somewhere it can go, it fills with the primary colour rather than gaining an outline
-        color: root.dropWsId > 0 || root.swapClient !== null ? Colours.palette.m3primaryContainer : Colours.palette.m3secondaryContainer
+        color: root.dropWsId > 0 || root.swapClient !== null ? Colours.palette.primaryContainer : Colours.palette.secondaryContainer
         visible: opacity > 0
         opacity: ghost.shown ? 0.95 : 0
         scale: ghost.shown ? (root.dropWsId > 0 || root.swapClient !== null ? 1.1 : 1) : 0.5
@@ -1040,7 +1041,7 @@ Item {
             anchors.centerIn: parent
             visible: root.ghostIsWorkspace
             text: root.ghostLabel
-            color: Colours.palette.m3onSecondaryContainer
+            color: Colours.palette.onSecondaryContainer
             font: Tokens.font.title.large
         }
 
@@ -1056,7 +1057,7 @@ Item {
             anchors.centerIn: parent
             visible: !root.ghostIsWorkspace && root.ghostIcon === ""
             text: Icons.getAppCategoryIcon(root.ghostClass, "window")
-            color: Colours.palette.m3onSecondaryContainer
+            color: Colours.palette.onSecondaryContainer
             fontStyle: Tokens.font.icon.size(root.ghostSize * 0.5).build()
         }
     }

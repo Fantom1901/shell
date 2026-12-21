@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -65,7 +66,7 @@ Item {
             width: root.hasThumbnail ? Math.round(height * 1.45) : 0
             height: parent.height
             radius: Tokens.rounding.medium
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
             clip: true
 
             Image {
@@ -87,7 +88,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: root.isImage ? "image" : "content_paste"
             fill: root.pinned ? 1 : 0
-            color: root.pinned ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+            color: root.pinned ? Colours.palette.primary : Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.builders.large.scale(1.3).build()
         }
 
@@ -113,7 +114,7 @@ Item {
 
                 text: root.metaText()
                 font: Tokens.font.body.small
-                color: root.pinned ? Colours.palette.m3primary : Colours.palette.m3outline
+                color: root.pinned ? Colours.palette.primary : Colours.palette.outline
                 elide: Text.ElideRight
                 width: parent.width
                 anchors.top: previewText.bottom

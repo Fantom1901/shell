@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.widgets
@@ -34,9 +35,9 @@ WidgetCard {
 
             visible: Shelf.count === 0 || root.dropHovered
             radius: Tokens.rounding.large
-            color: root.dropHovered ? Qt.alpha(Colours.palette.m3primary, 0.18) : "transparent"
+            color: root.dropHovered ? Qt.alpha(Colours.palette.primary, 0.18) : "transparent"
             border.width: 2
-            border.color: root.dropHovered ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3outline, 0.6)
+            border.color: root.dropHovered ? Colours.palette.primary : Qt.alpha(Colours.palette.outline, 0.6)
 
             RowLayout {
                 anchors.centerIn: parent
@@ -44,13 +45,13 @@ WidgetCard {
 
                 MaterialIcon {
                     text: root.dropHovered ? "move_to_inbox" : "file_open"
-                    color: root.dropHovered ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                    color: root.dropHovered ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.medium
                 }
 
                 StyledText {
                     text: root.dropHovered ? Tr.tr("Let go to shelve") : Tr.tr("Drop files here")
-                    color: root.dropHovered ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                    color: root.dropHovered ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.large
                 }
             }
@@ -89,7 +90,7 @@ WidgetCard {
         StyledText {
             Layout.fillWidth: true
             text: Tr.tr("Drag a file out to use it")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
             elide: Text.ElideRight
         }

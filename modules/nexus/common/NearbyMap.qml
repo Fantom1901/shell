@@ -8,6 +8,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -552,7 +553,7 @@ Item {
         StyledRect {
             anchors.fill: parent
             radius: root.skyRadius
-            color: Colours.tPalette.m3surfaceContainerLow
+            color: Colours.tPalette.surfaceContainerLow
         }
 
         // A click on the open sky puts an open detail card away. Under the worlds, so clicking
@@ -572,7 +573,7 @@ Item {
             gradient: Gradient {
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3primary, Colours.light ? 0.08 : 0.06)
+                    color: Qt.alpha(Colours.palette.primary, (Colours.mode === Colours.Light) ? 0.08 : 0.06)
                 }
                 GradientStop {
                     position: 0.6
@@ -599,11 +600,11 @@ Item {
 
                     GradientStop {
                         position: 0
-                        color: Qt.alpha(Colours.palette.m3tertiary, 0.1)
+                        color: Qt.alpha(Colours.palette.tertiary, 0.1)
                     }
                     GradientStop {
                         position: 1
-                        color: Qt.alpha(Colours.palette.m3tertiary, 0)
+                        color: Qt.alpha(Colours.palette.tertiary, 0)
                     }
                 }
 
@@ -630,7 +631,7 @@ Item {
                 implicitWidth: s
                 implicitHeight: s
                 radius: s / 2
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 opacity: 0.1 + root.scatter(index, 4) * 0.3
             }
         }
@@ -649,7 +650,7 @@ Item {
                 implicitWidth: 1.6
                 implicitHeight: 1.6
                 radius: 0.8
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 opacity: 0.3
 
                 SequentialAnimation on opacity {
@@ -691,7 +692,7 @@ Item {
                 ShapePath {
                     fillColor: "transparent"
                     strokeWidth: ring.hovered ? 1.6 : 1
-                    strokeColor: ring.hovered ? Qt.alpha(Colours.palette.m3primary, 0.85) : ring.lit ? Qt.alpha(Colours.palette.m3primary, 0.55) : Qt.alpha(Colours.palette.m3outline, ring.here.length > 0 ? 0.55 : 0.3)
+                    strokeColor: ring.hovered ? Qt.alpha(Colours.palette.primary, 0.85) : ring.lit ? Qt.alpha(Colours.palette.primary, 0.55) : Qt.alpha(Colours.palette.outline, ring.here.length > 0 ? 0.55 : 0.3)
                     strokeStyle: ring.here.length > 0 ? ShapePath.SolidLine : ShapePath.DashLine
                     dashPattern: [3, 5]
 
@@ -725,15 +726,15 @@ Item {
 
                     GradientStop {
                         position: 0
-                        color: Qt.alpha(Colours.palette.m3primary, 0.38)
+                        color: Qt.alpha(Colours.palette.primary, 0.38)
                     }
                     GradientStop {
                         position: 0.45
-                        color: Qt.alpha(Colours.palette.m3primary, 0.1)
+                        color: Qt.alpha(Colours.palette.primary, 0.1)
                     }
                     GradientStop {
                         position: 1
-                        color: Qt.alpha(Colours.palette.m3primary, 0)
+                        color: Qt.alpha(Colours.palette.primary, 0)
                     }
                 }
 
@@ -760,7 +761,7 @@ Item {
             implicitWidth: 52
             implicitHeight: 52
             radius: width / 2
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             scale: 0.94 + 0.06 * pulse
 
             SequentialAnimation on pulse {
@@ -782,7 +783,7 @@ Item {
             MaterialIcon {
                 anchors.centerIn: parent
                 text: root.wifi ? "router" : "computer"
-                color: Colours.palette.m3onPrimary
+                color: Colours.palette.onPrimary
                 fill: 1
                 fontStyle: Tokens.font.icon.medium
             }
@@ -893,7 +894,7 @@ Item {
                     radius: width / 2
                     color: "transparent"
                     border.width: world.hovered || world.pinned ? 1.5 : 1
-                    border.color: Qt.alpha(Colours.palette.m3primary, world.hovered || world.pinned ? 0.75 : 0.45)
+                    border.color: Qt.alpha(Colours.palette.primary, world.hovered || world.pinned ? 0.75 : 0.45)
                     opacity: world.hovered || world.pinned || world.info.active ? 1 : 0
 
                     Behavior on opacity {
@@ -908,15 +909,15 @@ Item {
                 StyledRect {
                     anchors.fill: parent
                     radius: width / 2
-                    color: world.info.active ? Colours.palette.m3primary : Colours.palette.m3surfaceContainerHighest
+                    color: world.info.active ? Colours.palette.primary : Colours.palette.surfaceContainerHighest
                     border.width: world.info.active ? 0 : 1.5
-                    border.color: Qt.alpha(world.info.saved ? Colours.palette.m3outline : Colours.palette.m3tertiary, 0.7)
+                    border.color: Qt.alpha(world.info.saved ? Colours.palette.outline : Colours.palette.tertiary, 0.7)
 
                     MaterialIcon {
                         anchors.centerIn: parent
                         visible: !world.busy
                         text: world.info.icon ?? "circle"
-                        color: world.info.active ? Colours.palette.m3onPrimary : world.info.saved ? Colours.palette.m3onSurface : Colours.palette.m3tertiary
+                        color: world.info.active ? Colours.palette.onPrimary : world.info.saved ? Colours.palette.onSurface : Colours.palette.tertiary
                         fill: 1
                         fontStyle: Tokens.font.icon.small
                     }
@@ -938,12 +939,12 @@ Item {
                     implicitWidth: 14
                     implicitHeight: 14
                     radius: width / 2
-                    color: Colours.palette.m3surfaceContainerHigh
+                    color: Colours.palette.surfaceContainerHigh
 
                     MaterialIcon {
                         anchors.centerIn: parent
                         text: "lock"
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         fill: 1
                         fontStyle: Tokens.font.icon.builders.small.size(8).build()
                     }
@@ -1013,7 +1014,7 @@ Item {
             implicitWidth: Math.min(260, tipLayout.implicitWidth + Tokens.padding.medium * 2)
             implicitHeight: tipLayout.implicitHeight + Tokens.padding.small * 2
             radius: Tokens.rounding.medium
-            color: Colours.palette.m3surfaceContainerHighest
+            color: Colours.palette.surfaceContainerHighest
             opacity: world ? 1 : 0
             visible: opacity > 0
 
@@ -1028,7 +1029,7 @@ Item {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: tip.world?.info.name ?? ""
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.builders.large.weight(Font.Medium).build()
                 }
 
@@ -1041,7 +1042,7 @@ Item {
                             return "";
                         return root.wifi && n.active ? `${n.detail} · ${Tr.tr("Connected")}` : n.detail;
                     }
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -1072,7 +1073,7 @@ Item {
             implicitWidth: 280
             implicitHeight: detailLayout.implicitHeight + Tokens.padding.large * 2
             radius: Tokens.rounding.large
-            color: Colours.palette.m3surfaceContainerHighest
+            color: Colours.palette.surfaceContainerHighest
             opacity: world ? 1 : 0
             scale: world ? 1 : 0.92
             visible: opacity > 0
@@ -1103,12 +1104,12 @@ Item {
                         implicitWidth: 40
                         implicitHeight: 40
                         radius: width / 2
-                        color: detail.node?.active ? Colours.palette.m3primary : Colours.palette.m3surfaceContainer
+                        color: detail.node?.active ? Colours.palette.primary : Colours.palette.surfaceContainer
 
                         MaterialIcon {
                             anchors.centerIn: parent
                             text: detail.node?.icon ?? "circle"
-                            color: detail.node?.active ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                            color: detail.node?.active ? Colours.palette.onPrimary : Colours.palette.onSurface
                             fill: 1
                             fontStyle: Tokens.font.icon.medium
                         }
@@ -1122,7 +1123,7 @@ Item {
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             text: detail.node?.name ?? ""
-                            color: Colours.palette.m3onSurface
+                            color: Colours.palette.onSurface
                             font: Tokens.font.title.small
                         }
 
@@ -1141,7 +1142,7 @@ Item {
                                     return n.saved ? Tr.tr("Saved") : Tr.tr("Not saved");
                                 return n.saved ? Tr.tr("Paired") : Tr.tr("Not paired");
                             }
-                            color: detail.node?.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                            color: detail.node?.active ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.medium
                         }
                     }
@@ -1174,7 +1175,7 @@ Item {
                             horizontalAlignment: isValue ? Text.AlignRight : Text.AlignLeft
                             elide: Text.ElideRight
                             text: detail.rows[Math.floor(index / 2)]?.[isValue ? 1 : 0] ?? ""
-                            color: isValue ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                            color: isValue ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.medium
                         }
                     }
@@ -1269,7 +1270,7 @@ Item {
                 return n === 0 ? (root.scanning ? Tr.tr("Looking for networks…") : Tr.tr("No networks in reach")) : n === 1 ? Tr.tr("1 network nearby") : Tr.tr("%1 networks nearby").arg(n);
             return n === 0 ? (root.scanning ? Tr.tr("Looking for devices…") : Tr.tr("No devices in reach")) : n === 1 ? Tr.tr("1 device nearby") : Tr.tr("%1 devices nearby").arg(n);
         }
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.large
     }
 }

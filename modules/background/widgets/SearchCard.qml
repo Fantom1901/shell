@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -132,9 +133,9 @@ WidgetCard {
         Layout.preferredHeight: 40
         Layout.minimumHeight: 36
         radius: Tokens.rounding.full
-        color: Colours.tPalette.m3surfaceContainerHigh
+        color: Colours.tPalette.surfaceContainerHigh
         border.width: input.activeFocus ? 1 : 0
-        border.color: Qt.alpha(Colours.palette.m3primary, 0.6)
+        border.color: Qt.alpha(Colours.palette.primary, 0.6)
 
         // Behind the row, so a click anywhere on the pill that isn't the go button lands in the field
         MouseArea {
@@ -153,7 +154,7 @@ WidgetCard {
             MaterialIcon {
                 // A globe once what is typed reads as an address, since that is where Enter goes then
                 text: !search.scoped && LauncherServices.Browser.isAddress(input.text) ? "language" : "search"
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -163,7 +164,7 @@ WidgetCard {
                 implicitWidth: scopeRow.implicitWidth + Tokens.padding.medium * 2
                 implicitHeight: scopeRow.implicitHeight + Tokens.padding.extraSmall * 2
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3secondaryContainer
+                color: Colours.palette.secondaryContainer
 
                 RowLayout {
                     id: scopeRow
@@ -173,13 +174,13 @@ WidgetCard {
 
                     MaterialIcon {
                         text: search.scoped?.icon ?? ""
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         fontStyle: Tokens.font.icon.small
                     }
 
                     StyledText {
                         text: search.scoped?.name ?? ""
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         font: Tokens.font.label.medium
                     }
                 }
@@ -198,9 +199,9 @@ WidgetCard {
                     enabled: !search.preview
                     clip: true
                     selectByMouse: true
-                    color: Colours.palette.m3onSurface
-                    selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
-                    selectedTextColor: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
+                    selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
+                    selectedTextColor: Colours.palette.onSurface
                     font: Tokens.font.body.medium
                     renderType: Text.NativeRendering
 
@@ -222,7 +223,7 @@ WidgetCard {
                     visible: input.text === ""
                     elide: Text.ElideRight
                     text: search.scoped ? Tr.tr("Search %1").arg(search.scoped.name) : Tr.tr("Search the web")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
             }
@@ -234,19 +235,19 @@ WidgetCard {
                 implicitWidth: 32
                 implicitHeight: 32
                 radius: Tokens.rounding.full
-                color: ready ? Colours.palette.m3primary : "transparent"
+                color: ready ? Colours.palette.primary : "transparent"
                 opacity: ready ? 1 : 0
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: "arrow_forward"
-                    color: Colours.palette.m3onPrimary
+                    color: Colours.palette.onPrimary
                     fontStyle: Tokens.font.icon.small
                 }
 
                 StateLayer {
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3onPrimary
+                    color: Colours.palette.onPrimary
                     disabled: search.preview || !parent.ready
                     onClicked: search.submit()
                 }
@@ -282,9 +283,9 @@ WidgetCard {
                 Layout.preferredWidth: chipLabel.implicitWidth + Tokens.padding.large * 2
                 implicitHeight: 32
                 radius: Tokens.rounding.full
-                color: chip.active ? Colours.palette.m3secondaryContainer : "transparent"
+                color: chip.active ? Colours.palette.secondaryContainer : "transparent"
                 border.width: chip.active ? 0 : 1
-                border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.8)
+                border.color: Qt.alpha(Colours.palette.outlineVariant, 0.8)
 
                 StyledText {
                     id: chipLabel
@@ -293,13 +294,13 @@ WidgetCard {
                     width: Math.min(implicitWidth, parent.width - Tokens.padding.small * 2)
                     elide: Text.ElideRight
                     text: chip.modelData.name
-                    color: chip.active ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                    color: chip.active ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
 
                 StateLayer {
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     disabled: search.preview
                     onClicked: search.pickSite(chip.index)
                 }

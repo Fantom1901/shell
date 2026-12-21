@@ -10,7 +10,6 @@
 #include <qtimer.h>
 #include <qurl.h>
 #include <qvariantanimation.h>
-#include <qvideoframe.h>
 
 #include <atomic>
 
@@ -107,16 +106,18 @@ private:
     void setSourceSize(const QSize& sourceSize);
     void updateImageRect();
     void setImagePath(const QUrl& imagePath);
+    void load();
+    void setLocalPath(const QString& path);
     void refresh();
     void loadBucket(const QSize& bucket);
     void watchWindow(QQuickWindow* window);
-    void onVideoFrame(const QVideoFrame& frame);
+    void onPreviewStored();
+    void onVideoFrame();
     void onMediaStatusChanged(QMediaPlayer::MediaStatus status);
     void syncPlayer();
     void easeTo(qreal rate);
     void onEaseFinished();
     void unload();
-    [[nodiscard]] QString localPath() const;
     [[nodiscard]] QUrl rawUrl() const;
     [[nodiscard]] Qt::AspectRatioMode aspectMode() const;
 
@@ -127,6 +128,7 @@ private:
     bool m_scalable = false;
     QUrl m_imagePath;
     QString m_source;
+    QString m_localPath;
     bool m_playing = false;
     qreal m_playbackRate = 1.0;
     // The ease factor the rate animation is currently at, multiplied by m_playbackRate when applied

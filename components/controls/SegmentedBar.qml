@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -36,7 +37,7 @@ StyledRect {
     implicitHeight: segmentHeight + inset * 2
     implicitWidth: compact ? root.model.length * segmentHeight * 1.4 + inset * 2 : Math.max(240, root.model.length * (maxContentWidth + Tokens.padding.large * 2) + inset * 2)
     radius: Tokens.rounding.full
-    color: Colours.tPalette.m3surfaceContainerHigh
+    color: Colours.tPalette.surfaceContainerHigh
 
     Behavior on position {
         Anim {
@@ -52,7 +53,7 @@ StyledRect {
         width: root.segmentWidth
         height: root.segmentHeight
         radius: Tokens.rounding.full
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
     }
 
     Repeater {
@@ -73,7 +74,7 @@ StyledRect {
             readonly property real contentWidth: contentRow.implicitWidth
             // How far the highlight is from covering this segment, 1 when it is right under it
             readonly property real cover: Math.max(0, 1 - Math.abs(root.position - index))
-            readonly property color contentColour: Qt.tint(Colours.palette.m3onSurfaceVariant, Qt.alpha(Colours.palette.m3onPrimary, cover))
+            readonly property color contentColour: Qt.tint(Colours.palette.onSurfaceVariant, Qt.alpha(Colours.palette.onPrimary, cover))
 
             Component.onCompleted: root.updateMaxContentWidth()
             onContentWidthChanged: root.updateMaxContentWidth()
@@ -86,7 +87,7 @@ StyledRect {
             color: "transparent"
 
             StateLayer {
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 radius: parent.radius
                 // Only asks: whatever owns the bar moves currentIndex, so a binding on it survives
                 onClicked: root.activated(segment.index)
@@ -122,14 +123,14 @@ StyledRect {
                     implicitWidth: Math.max(badgeText.implicitWidth + Tokens.padding.small * 2, implicitHeight)
                     implicitHeight: badgeText.implicitHeight + 2
                     radius: Tokens.rounding.full
-                    color: segment.cover > 0.5 ? Colours.palette.m3onPrimary : Colours.palette.m3primary
+                    color: segment.cover > 0.5 ? Colours.palette.onPrimary : Colours.palette.primary
 
                     StyledText {
                         id: badgeText
 
                         anchors.centerIn: parent
                         text: segment.modelData.badge ?? ""
-                        color: segment.cover > 0.5 ? Colours.palette.m3primary : Colours.palette.m3onPrimary
+                        color: segment.cover > 0.5 ? Colours.palette.primary : Colours.palette.onPrimary
                         font: Tokens.font.label.small
                     }
                 }

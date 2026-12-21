@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -58,7 +59,7 @@ Item {
                 implicitWidth: active ? 12 : 5
                 implicitHeight: 5
                 radius: 2.5
-                color: active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                color: active ? Colours.palette.primary : Colours.palette.onSurfaceVariant
 
                 Behavior on implicitWidth {
                     Anim {}

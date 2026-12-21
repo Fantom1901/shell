@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.containers
@@ -36,7 +37,7 @@ Item {
 
             MaterialIcon {
                 text: "lyrics"
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.small
             }
 
@@ -45,7 +46,7 @@ Item {
                 Layout.minimumWidth: 0
                 elide: Text.ElideRight
                 text: root.source.available ? (root.source.artist !== "" ? `${root.source.title} · ${root.source.artist}` : root.source.title) : Tr.tr("Lyrics")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }
@@ -68,7 +69,7 @@ Item {
                         return Tr.tr("Nothing playing");
                     return Lyrics.loading ? Tr.tr("Loading lyrics...") : Tr.tr("No lyrics found");
                 }
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.title.small
             }
 
@@ -88,7 +89,7 @@ Item {
                 width: 3
                 height: sungProbe.implicitHeight - Tokens.spacing.extraSmall
                 radius: width / 2
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 opacity: root.showLines && root.currentLine >= 0 ? 1 : 0.35
 
             }
@@ -209,8 +210,8 @@ Item {
                         current: slot.isCurrent
                         fontBuilder: Tokens.font.title.builders.medium.weight(Font.DemiBold)
                         // The line just gone is quieter than the one coming, so the eye is pulled forward
-                        dim: slot.isCurrent ? Colours.palette.m3outline : slot.sung ? Qt.alpha(Colours.palette.m3outline, 0.7) : Colours.palette.m3onSurfaceVariant
-                        lit: Colours.palette.m3onSurface
+                        dim: slot.isCurrent ? Colours.palette.outline : slot.sung ? Qt.alpha(Colours.palette.outline, 0.7) : Colours.palette.onSurfaceVariant
+                        lit: Colours.palette.onSurface
                     }
                 }
             }

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -154,7 +155,7 @@ WidgetCard {
                 visible: photo.files.length > 1
                 icon: "chevron_left"
                 type: IconButton.Text
-                inactiveOnColour: Colours.palette.m3onSurface
+                inactiveOnColour: Colours.palette.onSurface
                 onClicked: photo.step(-1)
             }
 
@@ -165,7 +166,7 @@ WidgetCard {
                 visible: photo.files.length > 1
                 icon: "chevron_right"
                 type: IconButton.Text
-                inactiveOnColour: Colours.palette.m3onSurface
+                inactiveOnColour: Colours.palette.onSurface
                 onClicked: photo.step(1)
             }
         }
@@ -176,7 +177,7 @@ WidgetCard {
             visible: photo.files.length === 0
             horizontalAlignment: Text.AlignHCenter
             text: Tr.tr("No photos in the folder")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
             wrapMode: Text.Wrap
         }
@@ -273,7 +274,7 @@ WidgetCard {
             visible: opacity > 0
             opacity: options.open ? 1 : 0
             radius: Tokens.rounding.large
-            color: Qt.alpha(Colours.palette.m3surfaceContainer, 0.94)
+            color: Qt.alpha(Colours.palette.surfaceContainer, 0.94)
 
             Behavior on opacity {
                 Anim {
@@ -297,7 +298,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     Layout.bottomMargin: Tokens.spacing.extraSmall
                     text: photo.chosen.length === 0 ? Tr.tr("Showing the whole folder") : photo.chosen.length === 1 ? Tr.tr("Showing one photo") : Tr.tr("Showing %1 chosen photos").arg(photo.chosen.length)
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                     elide: Text.ElideRight
                 }

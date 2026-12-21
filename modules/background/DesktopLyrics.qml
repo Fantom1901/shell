@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -49,7 +50,7 @@ Item {
     // whichever is dark goes on a bright wallpaper and whichever is light on a dark one. On the
     // pill it is the pill the text sits on, so plain primary, the scheme's own contrast, is right
     readonly property bool wallBright: Colours.wallLuminance > 0.5
-    readonly property color themeInk: root.backdropMode === "pill" || root.wallBright === Colours.light ? Colours.palette.m3primary : Colours.palette.m3onPrimary
+    readonly property color themeInk: root.backdropMode === "pill" || root.wallBright === (Colours.mode === Colours.Light) ? Colours.palette.primary : Colours.palette.onPrimary
     readonly property color litColor: colourMode === "light" ? "#ffffff" : colourMode === "dark" ? "#111116" : root.themeInk
     readonly property color dimColor: Qt.alpha(root.litColor, 0.6)
     // A soft shadow round the text in whatever sets it off: dark under light text, light under dark
@@ -154,7 +155,7 @@ Item {
         radius: Tokens.rounding.full
         visible: root.backdropMode === "pill" && opacity > 0
         opacity: (root.currentLine >= 0 ? 1 : 0) * root.lyricsOpacity
-        color: Qt.alpha(Colours.tPalette.m3surfaceContainer, root.backdropOpacity)
+        color: Qt.alpha(Colours.tPalette.surfaceContainer, root.backdropOpacity)
 
         Behavior on width {
             Anim {

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -26,8 +27,8 @@ WidgetCard {
 
     function tone(value: var): color {
         if (value === undefined || value === null || !Number.isFinite(Number(value)) || Math.abs(value) < 0.005)
-            return Colours.palette.m3onSurfaceVariant;
-        return value > 0 ? Colours.palette.m3tertiary : Colours.palette.m3error;
+            return Colours.palette.onSurfaceVariant;
+        return value > 0 ? Colours.palette.tertiary : Colours.palette.error;
     }
 
     function changeText(): string {
@@ -55,7 +56,7 @@ WidgetCard {
         visible: portfolio.message !== ""
         wrapMode: Text.Wrap
         text: portfolio.message
-        color: Stocks.error !== "" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+        color: Stocks.error !== "" ? Colours.palette.error : Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
@@ -70,7 +71,7 @@ WidgetCard {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: Stocks.formatPrice(Stocks.portfolioValue)
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.headline.builders.medium.weight(Font.DemiBold).build()
         }
 
@@ -94,7 +95,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 text: Stocks.timeFrameLabel
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -110,7 +111,7 @@ WidgetCard {
             Layout.topMargin: Tokens.spacing.extraSmall
             Layout.bottomMargin: Tokens.spacing.extraSmall
             implicitHeight: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
             opacity: 0.5
         }
 
@@ -130,13 +131,13 @@ WidgetCard {
                     Layout.minimumWidth: 0
                     elide: Text.ElideRight
                     text: `${holdingRow.modelData.symbol} · ${Stocks.formatShares(holdingRow.modelData.shares)}`
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 
                 StyledText {
                     text: portfolio.allocation(holdingRow.modelData.value)
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 
@@ -145,7 +146,7 @@ WidgetCard {
                     horizontalAlignment: Text.AlignRight
                     elide: Text.ElideRight
                     text: Stocks.formatPrice(holdingRow.modelData.value)
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.small
                 }
             }
@@ -155,7 +156,7 @@ WidgetCard {
             Layout.fillWidth: true
             visible: Stocks.holdings.length > portfolio.shown.length
             text: Tr.tr("+%1 more").arg(Stocks.holdings.length - portfolio.shown.length)
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }

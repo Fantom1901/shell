@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -17,14 +18,12 @@ Item {
 
     required property Props props
     required property ScreenState screenState
-    // Scales the alpha of the notification cards; 1 leaves them as they are
-    property real cardOpacity: 1
-    readonly property int notifCount: Notifs.list.reduce((acc, n) => n.closed ? acc : acc + 1, 0)
+    readonly property int notifCount: Notifs.list.length
 
     anchors.fill: parent
     anchors.margins: Tokens.padding.medium
 
-    Component.onCompleted: Notifs.list.forEach(n => n.popup = false)
+    Component.onCompleted: Notifs.store.closePopups()
 
     Item {
         id: title
@@ -45,7 +44,7 @@ Item {
             opacity: root.notifCount > 0 ? 1 : 0
 
             text: root.notifCount
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.large
 
             Behavior on anchors.leftMargin {
@@ -69,7 +68,7 @@ Item {
 
             // TRANSLATORS: the count itself is rendered separately, immediately to the left
             text: root.notifCount > 0 ? Tr.trCtxN("notification", "notifications", root.notifCount, "notification count label, number shown separately") : Tr.tr("Notifications")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.large
             elide: Text.ElideRight
         }
@@ -104,7 +103,7 @@ Item {
 
                     layer.enabled: true
                     layer.effect: Colouriser {
-                        colorizationColor: Colours.palette.m3outlineVariant
+                        colorizationColor: Colours.palette.outlineVariant
                         brightness: 1
                     }
                 }
@@ -112,7 +111,7 @@ Item {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: Tr.tr("All up to date!")
-                    color: Colours.palette.m3outlineVariant
+                    color: Colours.palette.outlineVariant
                     font: Tokens.font.headline.builders.small.width(90).build()
                 }
             }
@@ -124,16 +123,11 @@ Item {
             }
         }
 
-        // NOTE(fork): faded at both ends, the same as the settings pages, so notifications run
-        // out at the edges of the dock rather than being cut off mid-card. The band is narrower
-        // than the 0.2 the settings use: a notification carries buttons, and fading a fifth of
-        // the dock would wash out the ones at the ends.
-        VerticalFadeFlickable {
+        StyledFlickable {
             id: view
 
             anchors.fill: parent
 
-            fadeAmount: 0.08
             flickableDirection: Flickable.VerticalFlick
             contentWidth: width
             contentHeight: notifList.implicitHeight
@@ -147,8 +141,32 @@ Item {
 
                 props: root.props
                 screenState: root.screenState
-                cardOpacity: root.cardOpacity
                 container: view
+            }
+        }
+    }
+
+    Timer {
+        id: clearTimer
+
+        repeat: true
+        triggeredOnStart: true
+        interval: Math.max(15, Math.min(80, 69.8 - 12.3 * Math.log(Notifs.list.length)))
+        onTriggered: {
+            const group = Notifs.groups[0];
+            if (!group) {
+                stop();
+                return;
+            }
+
+            let cleared = 0;
+            for (const n of [...group.notifs]) {
+                n.dismiss();
+                cleared++;
+                if (cleared > 30) {
+                    interval = 5;
+                    return;
+                }
             }
         }
     }
@@ -168,7 +186,7 @@ Item {
 
             icon: "clear_all"
             font: Tokens.font.icon.large
-            onClicked: Notifs.clear()
+            onClicked: clearTimer.start()
 
             Elevation {
                 anchors.fill: parent

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.services
 
 // NOTE(fork): switches to a random wallpaper when the shell starts and, while cycling is on, on a

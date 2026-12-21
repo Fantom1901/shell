@@ -5,6 +5,7 @@ import M3Shapes
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Multimedia
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -136,7 +137,7 @@ DialogRowButton {
                     anchors.fill: parent
                     anchors.margins: Tokens.spacing.extraSmall
                     radius: cell.selected ? Tokens.rounding.largeIncreased : Tokens.rounding.medium
-                    color: Qt.alpha(Colours.palette.m3tertiaryContainer, cell.selected ? 1 : 0)
+                    color: Qt.alpha(Colours.palette.tertiaryContainer, cell.selected ? 1 : 0)
 
                     Behavior on radius {
                         Anim {
@@ -157,7 +158,7 @@ DialogRowButton {
                         anchors.top: parent.top
                         anchors.margins: Tokens.spacing.small
                         text: "check"
-                        color: Colours.palette.m3onTertiaryContainer
+                        color: Colours.palette.onTertiaryContainer
                         opacity: cell.selected ? 1 : 0
 
                         Behavior on opacity {
@@ -184,13 +185,13 @@ DialogRowButton {
                             anchors.centerIn: parent
                             implicitSize: root.previewSize
                             shape: root.enumFor(cell.modelData)
-                            color: Colours.palette.m3secondaryContainer
+                            color: Colours.palette.secondaryContainer
                         }
 
                         MaterialIcon {
                             anchors.centerIn: parent
                             text: "person"
-                            color: Colours.palette.m3onSecondaryContainer
+                            color: Colours.palette.onSecondaryContainer
                             fontStyle: Tokens.font.icon.size(root.previewSize / 3).build()
                             visible: !pfpImage.ready
                         }
@@ -212,7 +213,7 @@ DialogRowButton {
                         width: root.previewSize
                         horizontalAlignment: Text.AlignHCenter
                         text: cell.modelData
-                        color: cell.selected ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurfaceVariant
+                        color: cell.selected ? Colours.palette.onTertiaryContainer : Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }

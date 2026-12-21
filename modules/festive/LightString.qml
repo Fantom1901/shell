@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.services
 
 // NOTE(fork): a string of Christmas lights along this item's width: a wire sagging between hooks,
@@ -34,7 +35,7 @@ Item {
         case "candy":
             return ["#ff3b3b", "#fff6f0"];
         case "theme":
-            return [Colours.palette.m3primary, Colours.palette.m3secondary, Colours.palette.m3tertiary];
+            return [Colours.palette.primary, Colours.palette.secondary, Colours.palette.tertiary];
         case "custom":
             {
                 const own = (cfg.customColours ?? []).filter(c => /^#[0-9a-fA-F]{6}$/.test(c));

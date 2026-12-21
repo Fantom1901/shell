@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -46,7 +47,7 @@ Item {
     readonly property string rich: {
         const caps = t => root.opts.uppercase ? t.toUpperCase() : t;
         const esc = t => caps(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        const who = root.opts.accentName ? `<font color="${Colours.palette.m3primary}">${esc(root.name)}</font>` : esc(root.name);
+        const who = root.opts.accentName ? `<font color="${Colours.palette.primary}">${esc(root.name)}</font>` : esc(root.name);
         return esc(root.wording).replace(/\{GREETING\}|\{greeting\}/g, esc(pillGreeting.periodGreeting)).replace(/\{(name|user|NAME|USER)\}/g, who);
     }
     // The size the text is drawn at, for the icon beside it
@@ -74,7 +75,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: !!root.opts.icon
             text: pillGreeting.periodIcon
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.size(Math.max(1, root.textPoints)).build()
         }
 

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -24,7 +25,7 @@ StyledRect {
     implicitWidth: root.size
     implicitHeight: root.size
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.full
 
     CircularProgress {
@@ -36,8 +37,8 @@ StyledRect {
         strokeWidth: 3
         // A quarter arc to turn while there is nothing to fill in proportion
         value: root.known ? root.progress : 0.25
-        fgColour: Colours.palette.m3primary
-        bgColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+        fgColour: Colours.palette.primary
+        bgColour: Qt.alpha(Colours.palette.outlineVariant, 0.6)
 
         RotationAnimator on rotation {
             // Only spin while something is downloading: a running animator redraws the window every frame
@@ -64,7 +65,7 @@ StyledRect {
         width: ring.width - ring.strokeWidth * 2
         horizontalAlignment: Text.AlignHCenter
         text: Math.round(root.progress * 100)
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         // The bar's ring is only as wide as the bar's inner width, so this takes the small label size
         // and keeps a little more of the ring's inside: at the large size a two-digit percentage sat
         // right against the stroke
@@ -78,7 +79,7 @@ StyledRect {
 
         visible: !root.known
         text: root.steam ? "sports_esports" : "download"
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         fontStyle: Tokens.font.icon.small
     }
 }

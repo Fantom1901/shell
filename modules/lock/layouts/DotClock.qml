@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -15,7 +16,7 @@ Row {
     property bool accent: true
     readonly property real dot: 20 * faceScale
     readonly property real dotGap: 6 * faceScale
-    readonly property color minuteColour: accent ? Colours.palette.m3primary : Colours.palette.m3onSurface
+    readonly property color minuteColour: accent ? Colours.palette.primary : Colours.palette.onSurface
 
     // 5x7 glyphs, one string of five 0/1 per row, top to bottom
     readonly property var glyphs: ({
@@ -70,7 +71,7 @@ Row {
         id: glyph
 
         required property string modelData
-        property color lit: Colours.palette.m3onSurface
+        property color lit: Colours.palette.onSurface
         readonly property var rows: root.glyphs[modelData] ?? []
 
         columns: 5
@@ -87,7 +88,7 @@ Row {
                 width: root.dot
                 height: root.dot
                 radius: width / 2
-                color: on ? glyph.lit : Qt.alpha(Colours.palette.m3onSurface, 0.07)
+                color: on ? glyph.lit : Qt.alpha(Colours.palette.onSurface, 0.07)
 
                 Behavior on color {
                     CAnim {}

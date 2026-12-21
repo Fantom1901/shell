@@ -1,8 +1,9 @@
 import QtQuick
 import Caelestia.Config
 import Caelestia.Models
+import Caelestia.Scheme
 import qs.components
-import qs.components.images
+import qs.components.widgets
 import qs.services
 
 // One piece of cover art for a track or a folder, filling whatever it is put in. The picture
@@ -76,7 +77,7 @@ Item {
         anchors.centerIn: parent
         visible: !root.ready
         text: root.icon
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         fontStyle: root.iconStyle
     }
 }

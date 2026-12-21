@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import "../../../utils/toggleRows.js" as ToggleRows
@@ -358,7 +359,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         text: Tr.tr("Drag a card to move it. Drag a toggle to move it, or its right edge to make it wider. Drag the bottom edge of a card to change its size, or hover it to hide it.")
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.label.small
         wrapMode: Text.WordWrap
     }
@@ -373,7 +374,7 @@ Item {
         height: root.layoutInfo.total
 
         radius: Tokens.rounding.extraLarge
-        color: Colours.tPalette.m3surface
+        color: Colours.tPalette.surface
 
         Behavior on height {
             Anim {}
@@ -389,7 +390,7 @@ Item {
             anchors.centerIn: parent
             visible: Object.keys(root.layoutInfo.cards).length === 0
             text: Tr.tr("Every card is hidden")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
         }
 
         Repeater {
@@ -416,7 +417,7 @@ Item {
         StyledText {
             height: 32
             text: Tr.tr("Hidden")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.medium
             verticalAlignment: Text.AlignVCenter
         }
@@ -432,7 +433,7 @@ Item {
                 implicitWidth: chipRow.implicitWidth + Tokens.padding.large * 2
                 implicitHeight: 32
                 radius: Tokens.rounding.full
-                color: Colours.tPalette.m3surfaceContainer
+                color: Colours.tPalette.surfaceContainer
 
                 Row {
                     id: chipRow
@@ -443,7 +444,7 @@ Item {
                     MaterialIcon {
                         anchors.verticalCenter: parent.verticalCenter
                         text: chip.modelData.kind === "card" ? root.cardIcons[chip.modelData.id] ?? "widgets" : root.toggleIcons[chip.modelData.id] ?? "toggle_on"
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.small
                     }
 
@@ -456,7 +457,7 @@ Item {
                     MaterialIcon {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "add"
-                        color: Colours.palette.m3primary
+                        color: Colours.palette.primary
                         fontStyle: Tokens.font.icon.small
                     }
                 }
@@ -497,7 +498,7 @@ Item {
         height: info.h
         scale: dragging ? 1.02 : 1
         radius: Tokens.rounding.large
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
         clip: true
 
         Behavior on y {
@@ -599,12 +600,12 @@ Item {
                 implicitWidth: 28
                 implicitHeight: 28
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3secondaryContainer
+                color: Colours.palette.secondaryContainer
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: "visibility_off"
-                    color: Colours.palette.m3onSecondaryContainer
+                    color: Colours.palette.onSecondaryContainer
                     fontStyle: Tokens.font.icon.small
                 }
 
@@ -633,7 +634,7 @@ Item {
                 implicitWidth: active ? 48 : 32
                 implicitHeight: 4
                 radius: Tokens.rounding.full
-                color: active ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3onSurface, 0.4)
+                color: active ? Colours.palette.primary : Qt.alpha(Colours.palette.onSurface, 0.4)
                 opacity: hover.hovered || root.resizingCard === card.cid ? 1 : 0
 
                 Behavior on opacity {
@@ -688,12 +689,12 @@ Item {
                     implicitWidth: 40
                     implicitHeight: 40
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     MaterialIcon {
                         anchors.centerIn: parent
                         text: "coffee"
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         fontStyle: Tokens.font.icon.large
                     }
                 }
@@ -716,7 +717,7 @@ Item {
                         width: parent.width
                         visible: !card.compact
                         text: Tr.trCtx("Normal power management", "idle inhibitor")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                         elide: Text.ElideRight
                     }
@@ -731,7 +732,7 @@ Item {
                     implicitWidth: modes.implicitWidth + 6
                     implicitHeight: 34
                     radius: Tokens.rounding.full
-                    color: Colours.tPalette.m3surfaceContainerHighest
+                    color: Colours.tPalette.surfaceContainerHighest
 
                     Row {
                         id: modes
@@ -748,12 +749,12 @@ Item {
                                 implicitWidth: 34
                                 implicitHeight: 28
                                 radius: Tokens.rounding.full
-                                color: index === 0 ? Colours.palette.m3primary : "transparent"
+                                color: index === 0 ? Colours.palette.primary : "transparent"
 
                                 MaterialIcon {
                                     anchors.centerIn: parent
                                     text: parent.modelData
-                                    color: parent.index === 0 ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                                    color: parent.index === 0 ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                                     fontStyle: Tokens.font.icon.medium
                                 }
                             }
@@ -775,12 +776,12 @@ Item {
                     implicitWidth: 40
                     implicitHeight: 40
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     MaterialIcon {
                         anchors.centerIn: parent
                         text: "screen_record"
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         fontStyle: Tokens.font.icon.large
                     }
                 }
@@ -797,7 +798,7 @@ Item {
 
                     StyledText {
                         text: Tr.trCtx("Ready", "recorder state")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                     }
                 }
@@ -809,12 +810,12 @@ Item {
                     implicitWidth: 96
                     implicitHeight: 34
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     StyledText {
                         anchors.centerIn: parent
                         text: Tr.trCtx("Region", "recording mode")
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         font: Tokens.font.label.medium
                     }
                 }
@@ -833,7 +834,7 @@ Item {
                     MaterialIcon {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "list"
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         fontStyle: Tokens.font.icon.small
                     }
 
@@ -846,7 +847,7 @@ Item {
                     MaterialIcon {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "unfold_more"
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.small
                     }
                 }
@@ -871,13 +872,13 @@ Item {
                             width: parent.width
                             implicitHeight: 28
                             radius: Tokens.rounding.small
-                            color: Colours.tPalette.m3surfaceContainerHigh
+                            color: Colours.tPalette.surfaceContainerHigh
 
                             StyledText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 x: Tokens.padding.medium
                                 text: "recording_" + (index + 1) + ".mp4"
-                                color: Colours.palette.m3onSurfaceVariant
+                                color: Colours.palette.onSurfaceVariant
                                 font: Tokens.font.label.small
                             }
                         }
@@ -898,12 +899,12 @@ Item {
                     implicitWidth: 40
                     implicitHeight: 40
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     MaterialIcon {
                         anchors.centerIn: parent
                         text: "smartphone"
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         fontStyle: Tokens.font.icon.large
                     }
                 }
@@ -920,7 +921,7 @@ Item {
 
                     StyledText {
                         text: Tr.tr("Send files to your phone")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                     }
                 }
@@ -946,7 +947,7 @@ Item {
                     anchors.margins: root.innerPad
                     visible: card.compact
                     text: "unfold_more"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.medium
                 }
 
@@ -975,14 +976,14 @@ Item {
                                 anchors.bottomMargin: 8
                                 width: 4
                                 radius: Tokens.rounding.full
-                                color: Colours.palette.m3surfaceContainerHighest
+                                color: Colours.palette.surfaceContainerHighest
 
                                 StyledRect {
                                     anchors.bottom: parent.bottom
                                     width: parent.width
                                     height: parent.height * [0.35, 0.7, 0.5, 0.85][index]
                                     radius: parent.radius
-                                    color: Colours.palette.m3primary
+                                    color: Colours.palette.primary
                                 }
                             }
                         }
@@ -1011,20 +1012,20 @@ Item {
                                 width: parent.width * 0.4
                                 implicitHeight: 10
                                 radius: Tokens.rounding.full
-                                color: Colours.palette.m3surfaceContainerHighest
+                                color: Colours.palette.surfaceContainerHighest
                             }
 
                             StyledRect {
                                 width: parent.width
                                 implicitHeight: 4
                                 radius: Tokens.rounding.full
-                                color: Colours.palette.m3surfaceContainerHighest
+                                color: Colours.palette.surfaceContainerHighest
 
                                 StyledRect {
                                     width: parent.width * (index === 0 ? 0.55 : 0.8)
                                     implicitHeight: parent.implicitHeight
                                     radius: parent.radius
-                                    color: Colours.palette.m3primary
+                                    color: Colours.palette.primary
                                 }
                             }
                         }
@@ -1083,7 +1084,7 @@ Item {
         width: rect.w
         height: root.rowHeight
         radius: Tokens.rounding.full
-        color: on ? Colours.palette.m3secondaryContainer : Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
+        color: on ? Colours.palette.secondaryContainer : Colours.layer(Colours.palette.surfaceContainerHighest, 2)
         scale: dragging ? 1.05 : 1
 
         Behavior on x {
@@ -1125,7 +1126,7 @@ Item {
             MaterialIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.toggleIcons[view.tid] ?? "toggle_on"
-                color: view.on ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                color: view.on ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -1134,7 +1135,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: view.width > 120
                 text: root.toggleNames[view.tid] ?? view.tid
-                color: view.on ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                color: view.on ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }
@@ -1182,7 +1183,7 @@ Item {
             radius: view.radius
             color: "transparent"
             border.width: 2
-            border.color: Colours.palette.m3primary
+            border.color: Colours.palette.primary
         }
 
         // Drag this to change how many columns the toggle takes
@@ -1196,7 +1197,7 @@ Item {
             implicitWidth: 8
             implicitHeight: parent.height - 16
             radius: Tokens.rounding.full
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
 
             MouseArea {
                 anchors.fill: parent
@@ -1226,12 +1227,12 @@ Item {
             implicitWidth: 22
             implicitHeight: 22
             radius: Tokens.rounding.full
-            color: Colours.palette.m3errorContainer
+            color: Colours.palette.errorContainer
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "close"
-                color: Colours.palette.m3onErrorContainer
+                color: Colours.palette.onErrorContainer
                 fontStyle: Tokens.font.icon.small
             }
 

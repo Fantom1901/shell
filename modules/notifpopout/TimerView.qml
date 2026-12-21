@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -15,7 +16,7 @@ import qs.services
 Item {
     id: root
 
-    readonly property color accent: CountdownTimer.finished ? Colours.palette.m3tertiary : CountdownTimer.running ? Colours.palette.m3primary : Colours.palette.m3secondary
+    readonly property color accent: CountdownTimer.finished ? Colours.palette.tertiary : CountdownTimer.running ? Colours.palette.primary : Colours.palette.secondary
 
     readonly property string statusText: {
         if (CountdownTimer.finished)
@@ -90,7 +91,7 @@ Item {
 
                     opacity: entry.activeFocus ? 0 : 1
                     text: CountdownTimer.displayHms
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.clock.size(Tokens.font.title.medium.pointSize).weight(Font.Bold).build()
 
                     Behavior on opacity {
@@ -108,7 +109,7 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     text: root.statusText
                     animate: true
-                    color: CountdownTimer.finished ? Colours.palette.m3tertiary : Colours.palette.m3outline
+                    color: CountdownTimer.finished ? Colours.palette.tertiary : Colours.palette.outline
                     font: Tokens.font.label.small
                     wrapMode: Text.WordWrap
                 }

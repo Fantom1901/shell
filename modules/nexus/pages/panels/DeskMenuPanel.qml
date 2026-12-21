@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.utils
 import qs.modules.nexus.common
@@ -42,7 +43,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("What the menu shows when you right-click the desktop, top to bottom. Drag to reorder, switch one off to hide it, or add more below - screenshots, OCR, Google Lens, lock, the session menu and more. Dividers at either end or next to another are left out.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -16,7 +17,7 @@ StyledRect {
     implicitWidth: root.size
     implicitHeight: root.size
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.full
 
     // Flashes once it has rung, so the count finishing is noticed even with the sound off. Held steady when
@@ -54,14 +55,14 @@ StyledRect {
         strokeWidth: 3
         value: CountdownTimer.progress
         // A paused count stays visible but steps back to the outline colour, and one that has rung turns tertiary
-        fgColour: CountdownTimer.finished ? Colours.palette.m3tertiary : CountdownTimer.running ? Colours.palette.m3primary : Colours.palette.m3outline
-        bgColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+        fgColour: CountdownTimer.finished ? Colours.palette.tertiary : CountdownTimer.running ? Colours.palette.primary : Colours.palette.outline
+        bgColour: Qt.alpha(Colours.palette.outlineVariant, 0.6)
     }
 
     MaterialIcon {
         anchors.centerIn: parent
         text: CountdownTimer.finished ? "alarm" : "timer"
-        color: CountdownTimer.finished ? Colours.palette.m3tertiary : CountdownTimer.running ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+        color: CountdownTimer.finished ? Colours.palette.tertiary : CountdownTimer.running ? Colours.palette.primary : Colours.palette.onSurfaceVariant
         fontStyle: Tokens.font.icon.small
     }
 }

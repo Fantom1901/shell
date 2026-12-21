@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Io
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -23,7 +24,7 @@ WidgetCard {
     readonly property int charge: phone.device?.batteryCharge ?? -1
     readonly property bool charging: phone.device?.batteryCharging ?? false
     readonly property bool low: phone.charge >= 0 && phone.charge < 20 && !phone.charging
-    readonly property color accent: phone.low ? Colours.palette.m3error : phone.charging ? Colours.palette.m3tertiary : Colours.palette.m3primary
+    readonly property color accent: phone.low ? Colours.palette.error : phone.charging ? Colours.palette.tertiary : Colours.palette.primary
 
     // A phone that is paired but out of reach is not in KdeConnect's list at all, so its name is asked of
     // kdeconnect-cli instead - the card can then say where the phone is rather than claim there is none
@@ -123,7 +124,7 @@ WidgetCard {
                 strokeWidth: 5
                 value: phone.charge >= 0 ? phone.charge / 100 : 0
                 fgColour: phone.accent
-                bgColour: Colours.palette.m3surfaceContainerHighest
+                bgColour: Colours.palette.surfaceContainerHighest
 
                 Behavior on clampedVal {
                     Anim {
@@ -147,7 +148,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: phone.device?.name ?? ""
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
                 }
 
@@ -155,7 +156,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: phone.charging ? Tr.tr("Connected · charging") : Tr.tr("Connected")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -163,7 +164,7 @@ WidgetCard {
             StyledText {
                 visible: phone.charge >= 0
                 text: `${phone.charge}%`
-                color: phone.low ? Colours.palette.m3error : Colours.palette.m3onSurface
+                color: phone.low ? Colours.palette.error : Colours.palette.onSurface
                 font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
             }
         }
@@ -211,14 +212,14 @@ WidgetCard {
             implicitWidth: implicitHeight
             implicitHeight: emptyIcon.implicitHeight + Tokens.padding.medium * 2
             radius: Tokens.rounding.full
-            color: Colours.palette.m3surfaceContainerHighest
+            color: Colours.palette.surfaceContainerHighest
 
             MaterialIcon {
                 id: emptyIcon
 
                 anchors.centerIn: parent
                 text: phone.awayName !== "" ? "mobile_off" : "add_to_home_screen"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
         }
@@ -235,7 +236,7 @@ WidgetCard {
                         return Tr.tr("KDE Connect is off");
                     return phone.awayName !== "" ? phone.awayName : Tr.tr("No phone paired");
                 }
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.large
             }
 
@@ -249,7 +250,7 @@ WidgetCard {
                         return Tr.tr("Turn on Send to phone in the utilities panel");
                     return phone.awayName !== "" ? Tr.tr("Out of reach") : Tr.tr("Pair one with the KDE Connect app");
                 }
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -266,14 +267,14 @@ WidgetCard {
             implicitWidth: implicitHeight
             implicitHeight: compactIcon.implicitHeight + Tokens.padding.small * 2
             radius: Tokens.rounding.full
-            color: phone.device ? Qt.alpha(phone.accent, 0.16) : Colours.palette.m3surfaceContainerHighest
+            color: phone.device ? Qt.alpha(phone.accent, 0.16) : Colours.palette.surfaceContainerHighest
 
             MaterialIcon {
                 id: compactIcon
 
                 anchors.centerIn: parent
                 text: !phone.device ? "mobile_off" : phone.charging ? "mobile_charge" : "smartphone"
-                color: phone.device ? phone.accent : Colours.palette.m3onSurfaceVariant
+                color: phone.device ? phone.accent : Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
         }
@@ -286,7 +287,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: phone.device?.name ?? (phone.awayName || Tr.tr("No phone"))
-                color: phone.device ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                color: phone.device ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -294,7 +295,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: phone.device ? (phone.charging ? Tr.tr("Charging") : Tr.tr("Connected")) : !KdeConnect.available ? Tr.tr("KDE Connect is off") : phone.awayName !== "" ? Tr.tr("Out of reach") : Tr.tr("Not paired")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -302,7 +303,7 @@ WidgetCard {
         StyledText {
             visible: phone.charge >= 0
             text: `${phone.charge}%`
-            color: phone.low ? Colours.palette.m3error : Colours.palette.m3onSurface
+            color: phone.low ? Colours.palette.error : Colours.palette.onSurface
             font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
         }
     }

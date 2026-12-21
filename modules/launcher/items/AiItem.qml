@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.launcher.services
@@ -56,10 +57,10 @@ Item {
         StyledText {
             color: {
                 if (Ai.errorText)
-                    return Colours.palette.m3error;
+                    return Colours.palette.error;
                 if (!root.query)
-                    return Colours.palette.m3onSurfaceVariant;
-                return Colours.palette.m3onSurface;
+                    return Colours.palette.onSurfaceVariant;
+                return Colours.palette.onSurface;
             }
 
             text: Ai.errorText ? Ai.errorText : !root.query ? Tr.trCtx("Type a question to ask the AI", "launcher AI search hint") : Ai.busy ? Tr.tr("Thinking...") : Ai.answer ? Ai.answer : ""
@@ -72,7 +73,7 @@ Item {
 
         StyledRect {
             visible: !Ai.errorText && !!Ai.answer
-            color: Colours.palette.m3tertiary
+            color: Colours.palette.tertiary
             radius: Tokens.rounding.large
 
             implicitWidth: label.implicitWidth + Tokens.padding.medium * 2
@@ -83,7 +84,7 @@ Item {
             StateLayer {
                 onClicked: root.onClicked()
 
-                color: Colours.palette.m3onTertiary
+                color: Colours.palette.onTertiary
             }
 
             StyledText {
@@ -92,7 +93,7 @@ Item {
                 anchors.centerIn: parent
 
                 text: Tr.tr("Copy answer")
-                color: Colours.palette.m3onTertiary
+                color: Colours.palette.onTertiary
                 font: Tokens.font.label.medium
             }
         }

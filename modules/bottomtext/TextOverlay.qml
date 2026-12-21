@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.services
@@ -285,7 +286,7 @@ Variants {
                 text: win.shownText + cursorChar
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
-                color: Qt.alpha(Colours.palette.m3onSurfaceVariant, 0.8)
+                color: Qt.alpha(Colours.palette.onSurfaceVariant, 0.8)
                 font: Tokens.font.body.small
             }
         }

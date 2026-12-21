@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -176,7 +177,7 @@ PageBase {
             Layout.bottomMargin: Tokens.spacing.small
             wrapMode: Text.Wrap
             text: Tr.tr("The progress widget shows end of day and end of week automatically. Add a specific date, a yearly date, a daily or weekly time, or an interval below; each card can show up to %1. Give a repeating milestone a start and an end to mark the hours it counts - the rest of the cycle shows as completed until it begins again.").arg(Milestones.maxItems)
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 
@@ -255,7 +256,7 @@ PageBase {
             visible: root.milestoneError !== ""
             wrapMode: Text.Wrap
             text: root.milestoneError
-            color: Colours.palette.m3error
+            color: Colours.palette.error
             font: Tokens.font.label.small
         }
 

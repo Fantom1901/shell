@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -62,12 +63,12 @@ StyledRect {
     implicitWidth: root.tileWidth * 3 + Tokens.spacing.large * 2 + Tokens.padding.extraLarge * 2
     implicitHeight: Math.min(column.implicitHeight + Tokens.padding.extraLarge * 2, root.screenSize.height * 0.85)
     radius: Tokens.rounding.extraLarge
-    color: Colours.palette.m3surfaceContainer
+    color: Colours.palette.surfaceContainer
 
     // An outline rather than a drop shadow: a shadow would have the whole sheet, live previews and
     // all, redrawn through a layer every time any of them changed
     border.width: 1
-    border.color: Colours.palette.m3outlineVariant
+    border.color: Colours.palette.outlineVariant
 
     MouseArea {
         anchors.fill: parent
@@ -105,7 +106,7 @@ StyledRect {
                     StyledText {
                         Layout.fillWidth: true
                         text: Tr.tr("Start from a preset")
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.headline.small
                         elide: Text.ElideRight
                     }
@@ -113,7 +114,7 @@ StyledRect {
                     StyledText {
                         Layout.fillWidth: true
                         text: Tr.tr("Replaces the current layout. Undo brings it back.")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                         elide: Text.ElideRight
                     }
@@ -145,7 +146,7 @@ StyledRect {
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("Keeps a copy of what's being edited now, to come back to later.")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                     wrapMode: Text.WordWrap
                 }
@@ -190,7 +191,7 @@ StyledRect {
                 Layout.topMargin: Tokens.spacing.small
                 visible: LockPresets.userPresets.length > 0
                 text: Tr.tr("Your presets")
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.label.large
             }
 
@@ -219,7 +220,7 @@ StyledRect {
                 Layout.topMargin: Tokens.spacing.small
                 visible: LockPresets.userPresets.length > 0
                 text: Tr.tr("Built-in presets")
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.label.large
             }
 
@@ -277,7 +278,7 @@ StyledRect {
 
                 Rectangle {
                     anchors.fill: parent
-                    color: Colours.palette.m3scrim
+                    color: "black"
                     opacity: 0.4
                 }
 
@@ -302,7 +303,7 @@ StyledRect {
                 Layout.fillWidth: true
                 Layout.topMargin: Tokens.spacing.extraSmall
                 text: tile.modelData.name
-                color: tileState.containsMouse ? Colours.palette.m3primary : Colours.palette.m3onSurface
+                color: tileState.containsMouse ? Colours.palette.primary : Colours.palette.onSurface
                 font: Tokens.font.title.small
                 elide: Text.ElideRight
             }
@@ -310,7 +311,7 @@ StyledRect {
             StyledText {
                 Layout.fillWidth: true
                 text: tile.modelData.note
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.WordWrap
                 maximumLineCount: 2
@@ -325,7 +326,7 @@ StyledRect {
             radius: Tokens.rounding.large
             color: "transparent"
             border.width: 3
-            border.color: Colours.palette.m3primary
+            border.color: Colours.palette.primary
             opacity: tileState.containsMouse ? 1 : 0
 
             Behavior on opacity {
@@ -355,12 +356,12 @@ StyledRect {
             implicitWidth: 30
             implicitHeight: 30
             radius: Tokens.rounding.full
-            color: Qt.alpha(Colours.palette.m3surfaceContainer, 0.85)
+            color: Qt.alpha(Colours.palette.surfaceContainer, 0.85)
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "delete"
-                color: delState.containsMouse ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: delState.containsMouse ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.small
             }
 
@@ -378,7 +379,7 @@ StyledRect {
             width: root.tileWidth
             height: root.thumbHeight
             radius: Tokens.rounding.large
-            color: Qt.alpha(Colours.palette.m3scrim, 0.85)
+            color: Qt.alpha("black", 0.85)
 
             MouseArea {
                 anchors.fill: parent
@@ -392,7 +393,7 @@ StyledRect {
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("Remove this preset?")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.large
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
@@ -428,14 +429,14 @@ StyledRect {
         implicitWidth: labelText.implicitWidth + Tokens.padding.medium * 2
         implicitHeight: 30
         radius: Tokens.rounding.full
-        color: mini.tone === "error" ? Colours.palette.m3error : Colours.palette.m3secondaryContainer
+        color: mini.tone === "error" ? Colours.palette.error : Colours.palette.secondaryContainer
 
         StyledText {
             id: labelText
 
             anchors.centerIn: parent
             text: mini.label
-            color: mini.tone === "error" ? Colours.palette.m3onError : Colours.palette.m3onSecondaryContainer
+            color: mini.tone === "error" ? Colours.palette.onError : Colours.palette.onSecondaryContainer
             font: Tokens.font.label.medium
         }
 

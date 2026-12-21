@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -270,14 +271,14 @@ Item {
 
                         StyledText {
                             text: `${Time.hourStr}:${Time.minuteStr}`
-                            color: Colours.palette.m3primary
+                            color: Colours.palette.primary
                             font: root.tight ? Tokens.font.label.builders.large.weight(Font.DemiBold).build() : Tokens.font.title.builders.small.weight(Font.DemiBold).build()
                         }
 
                         StyledText {
                             visible: Units.twelveHourClock
                             text: Time.amPmStr.toLowerCase()
-                            color: Colours.palette.m3primary
+                            color: Colours.palette.primary
                             font: Tokens.font.label.small
                         }
                     }
@@ -286,7 +287,7 @@ Item {
                         visible: !root.tight
                         Layout.alignment: Qt.AlignHCenter
                         text: Time.format("ddd d MMM")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
@@ -332,7 +333,7 @@ Item {
                 Layout.preferredWidth: root.mediaDivider
                 Layout.preferredHeight: root.coverSize
                 opacity: root.mediaDivider
-                color: Colours.palette.m3outlineVariant
+                color: Colours.palette.outlineVariant
             }
 
             PillCover {
@@ -367,7 +368,7 @@ Item {
                         // Without showArtist this is just the title - artistFirst only matters once
                         // there are two fields to order
                         text: Config.notch.showArtist && Config.notch.artistFirst ? root.trackArtist : root.trackTitle
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: root.tight ? Tokens.font.label.large : Tokens.font.title.small
                         elide: Text.ElideRight
                     }
@@ -376,7 +377,7 @@ Item {
                         visible: Config.notch.showArtist && root.trackArtist !== "" && root.trackTitle !== ""
                         Layout.alignment: Qt.AlignVCenter
                         text: Tr.trCtx("-", "separates track title and artist")
-                        color: Colours.palette.m3outlineVariant
+                        color: Colours.palette.outlineVariant
                         font: primaryText.font
                     }
 
@@ -385,7 +386,7 @@ Item {
                         Layout.alignment: Qt.AlignVCenter
                         Layout.maximumWidth: root.tight ? Math.min(Config.notch.maxTitleWidth, 200) : Config.notch.maxTitleWidth
                         text: Config.notch.artistFirst ? root.trackTitle : root.trackArtist
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: primaryText.font
                         elide: Text.ElideRight
                     }
@@ -461,8 +462,8 @@ Item {
                     mirrored: true
                     singleRow: true
                     values: root.spectrum
-                    primaryColor: Colours.palette.m3primary
-                    secondaryColor: Colours.palette.m3inversePrimary
+                    primaryColor: Colours.palette.primary
+                    secondaryColor: Colours.palette.inversePrimary
                     rounding: Tokens.rounding.small
                     // A quarter of the smallest spacing token: the bars here are only a few pixels
                     // wide, so a full-sized gap between them would swallow them whole
@@ -589,6 +590,6 @@ Item {
         checked: false
         padding: Tokens.padding.extraSmall / 2
         font: root.tight ? Tokens.font.icon.small : Tokens.font.icon.medium
-        inactiveOnColour: Colours.palette.m3primary
+        inactiveOnColour: Colours.palette.primary
     }
 }

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -49,7 +50,7 @@ Item {
 
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: root.dialSize / 2 - root.faceRadius
-                color: Qt.alpha(Colours.palette.m3onSurface, tick.major ? 1 : 0.3)
+                color: Qt.alpha(Colours.palette.onSurface, tick.major ? 1 : 0.3)
             }
         }
     }
@@ -68,7 +69,7 @@ Item {
             // Growing upward from the dial's centre line, so the wrapper's rotation pivots it
             // around the dial centre with the hand always pointing out along its angle
             anchors.bottom: parent.verticalCenter
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
         }
     }
 
@@ -84,7 +85,7 @@ Item {
 
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.verticalCenter
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
         }
     }
 
@@ -93,6 +94,6 @@ Item {
         width: 8 * root.centerScale
         height: width
         radius: width / 2
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
     }
 }

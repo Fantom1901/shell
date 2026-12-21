@@ -7,6 +7,7 @@ import Caelestia
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.State
 import qs.components
 import qs.components.controls
@@ -358,7 +359,7 @@ StyledRect {
     implicitHeight: header.implicitHeight + Tokens.spacing.medium + field.height + tray.height + Tokens.padding.large * 2
 
     radius: Tokens.rounding.large
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
 
     Connections {
         target: root.screenState
@@ -551,7 +552,7 @@ StyledRect {
                     radius: width / 2
                     opacity: root.arranging && !cell.pickedUp ? 1 : 0
                     visible: opacity > 0
-                    color: active || gripMouse.containsMouse ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3onSurface, 0.5)
+                    color: active || gripMouse.containsMouse ? Colours.palette.primary : Qt.alpha(Colours.palette.onSurface, 0.5)
 
                     Behavior on opacity {
                         Anim {
@@ -622,9 +623,9 @@ StyledRect {
             anchors.bottom: parent.bottom
             implicitHeight: trayColumn.implicitHeight + Tokens.padding.medium * 2
             radius: Tokens.rounding.medium
-            color: root.overTray ? Qt.alpha(Colours.palette.m3error, 0.15) : Qt.alpha(Colours.palette.m3onSurface, 0.04)
+            color: root.overTray ? Qt.alpha(Colours.palette.error, 0.15) : Qt.alpha(Colours.palette.onSurface, 0.04)
             border.width: 1
-            border.color: root.overTray ? Colours.palette.m3error : Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+            border.color: root.overTray ? Colours.palette.error : Qt.alpha(Colours.palette.outlineVariant, 0.6)
 
             Behavior on color {
                 CAnim {}
@@ -645,7 +646,7 @@ StyledRect {
 
                 StyledText {
                     text: root.overTray ? Tr.tr("Let go to hide it") : root.hiddenIds.length > 0 ? Tr.tr("Tap or drag out to add, or drag a toggle here to hide it") : Tr.tr("Drag a toggle here to hide it")
-                    color: root.overTray ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    color: root.overTray ? Colours.palette.error : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
 
@@ -792,7 +793,7 @@ StyledRect {
             // (see optimistic in ButtonBase) - that left it lit with no timer behind it, and dark with one
             checked: CountdownTimer.active || Stopwatch.active || (root.screenState.sidebar && root.screenState.timerPane)
             optimistic: false
-            inactiveOnColour: Colours.palette.m3onSurfaceVariant
+            inactiveOnColour: Colours.palette.onSurfaceVariant
             onClicked: {
                 root.screenState.timerPane = true;
                 root.screenState.sidebar = true;
@@ -805,7 +806,7 @@ StyledRect {
 
         Toggle {
             icon: "settings"
-            inactiveOnColour: Colours.palette.m3onSurfaceVariant
+            inactiveOnColour: Colours.palette.onSurfaceVariant
             isToggle: false
             onClicked: {
                 root.screenState.utilities = false;
@@ -819,7 +820,7 @@ StyledRect {
 
         Toggle {
             icon: "lock"
-            inactiveOnColour: Colours.palette.m3onSurfaceVariant
+            inactiveOnColour: Colours.palette.onSurfaceVariant
             isToggle: false
             onClicked: {
                 root.screenState.utilities = false;
@@ -893,7 +894,7 @@ StyledRect {
         Toggle {
             icon: "bedtime"
             checked: HyprSunset.active
-            inactiveOnColour: Colours.palette.m3onSurfaceVariant
+            inactiveOnColour: Colours.palette.onSurfaceVariant
             onClicked: {
                 // Nothing on the system can set a colour temperature, so say what is missing rather
                 // than letting the button flip and fall back with no explanation
@@ -912,9 +913,9 @@ StyledRect {
         id: darkModeComp
 
         Toggle {
-            icon: Colours.currentLight ? "light_mode" : "dark_mode"
-            checked: !Colours.currentLight
-            onClicked: Colours.setMode(Colours.currentLight ? "dark" : "light")
+            icon: (Colours.mode === Colours.Light) ? "light_mode" : "dark_mode"
+            checked: !(Colours.mode === Colours.Light)
+            onClicked: Colours.setMode(Colours.mode === Colours.Light ? Colours.Dark : Colours.Light)
         }
     }
 
@@ -924,7 +925,7 @@ StyledRect {
         Toggle {
             icon: "videocam"
             checked: Webcam.open
-            inactiveOnColour: Colours.palette.m3onSurfaceVariant
+            inactiveOnColour: Colours.palette.onSurfaceVariant
             onClicked: Webcam.toggle()
         }
     }
@@ -937,7 +938,7 @@ StyledRect {
             checked: VPN.connected && VPN.status.state !== "needs-auth" && VPN.status.state !== "error"
             enabled: !VPN.connecting && !VPN.disconnecting
             isToggle: VPN.status.state !== "needs-auth" && VPN.status.state !== "error"
-            inactiveOnColour: Colours.palette.m3onSurfaceVariant
+            inactiveOnColour: Colours.palette.onSurfaceVariant
             onClicked: VPN.toggle()
         }
     }
@@ -945,7 +946,7 @@ StyledRect {
     component Toggle: IconButton {
         property string toggleId
 
-        inactiveColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
+        inactiveColour: Colours.layer(Colours.palette.surfaceContainerHighest, 2)
         isToggle: true
         isRound: true
         shapeMorph: true
@@ -966,7 +967,7 @@ StyledRect {
         property string toggleId
         readonly property bool active: IdleInhibitor.caffeineActive
 
-        inactiveColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
+        inactiveColour: Colours.layer(Colours.palette.surfaceContainerHighest, 2)
         isToggle: true
         isRound: true
         shapeMorph: true

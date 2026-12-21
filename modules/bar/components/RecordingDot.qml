@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
+import Caelestia.Services
 import qs.components
 import qs.services
 
@@ -15,12 +17,12 @@ StyledRect {
     required property ScreenState screenState
 
     readonly property int size: Tokens.sizes.bar.innerWidth
-    readonly property color accent: Recorder.paused ? Colours.palette.m3outline : Colours.palette.m3error
+    readonly property color accent: Recorder.paused ? Colours.palette.outline : Colours.palette.error
 
     implicitWidth: root.size
     implicitHeight: root.size
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.full
 
     StyledRect {

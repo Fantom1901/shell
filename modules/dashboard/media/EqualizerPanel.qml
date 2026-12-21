@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -28,7 +29,7 @@ ClipRect {
     }
 
     clip: true
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.large
 
     Item {
@@ -48,14 +49,14 @@ ClipRect {
 
             MaterialIcon {
                 text: "graphic_eq"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
 
             StyledText {
                 Layout.fillWidth: true
                 text: Tr.tr("Equalizer")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.medium
                 elide: Text.ElideRight
             }
@@ -80,7 +81,7 @@ ClipRect {
             anchors.topMargin: Tokens.spacing.small
             visible: !root.available
             text: Tr.tr("The PipeWire equalizer isn't loaded — install assets/pipewire/caelestia-eq.conf and restart PipeWire")
-            color: Colours.palette.m3error
+            color: Colours.palette.error
             font: Tokens.font.body.small
             wrapMode: Text.WordWrap
         }
@@ -111,7 +112,7 @@ ClipRect {
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: root.gainLabel(Equalizer.gains[band.index])
-                        color: Equalizer.gains[band.index] === 0 ? Colours.palette.m3outline : Colours.palette.m3primary
+                        color: Equalizer.gains[band.index] === 0 ? Colours.palette.outline : Colours.palette.primary
                         font: Tokens.font.label.small
                         animate: true
                     }
@@ -129,7 +130,7 @@ ClipRect {
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: root.freqLabel(band.modelData)
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }

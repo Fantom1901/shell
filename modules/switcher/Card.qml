@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -35,9 +36,9 @@ ClippingRectangle {
     implicitWidth: root.cardWidth
     implicitHeight: root.cardHeight
     radius: Tokens.rounding.medium
-    color: Colours.tPalette.m3surfaceContainerHighest
+    color: Colours.tPalette.surfaceContainerHighest
     border.width: root.selected ? 3 : 2
-    border.color: root.selected ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3outlineVariant, 0.8)
+    border.color: root.selected ? Colours.palette.primary : Qt.alpha(Colours.palette.outlineVariant, 0.8)
     scale: root.selected ? 1.04 : 1
 
     Behavior on scale {
@@ -65,7 +66,7 @@ ClippingRectangle {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         height: title.implicitHeight + Tokens.padding.small * 2
-        color: Qt.alpha(Colours.palette.m3surfaceContainerHighest, 0.9)
+        color: Qt.alpha(Colours.palette.surfaceContainerHighest, 0.9)
 
         StyledText {
             id: title

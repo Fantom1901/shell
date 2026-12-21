@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.services
@@ -38,7 +39,7 @@ Item {
                 id: touch
 
                 radius: Tokens.rounding.medium
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 onClicked: GameLibrary.launch(row.modelData.appid)
             }
 
@@ -65,7 +66,7 @@ Item {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: row.modelData.name
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
                     }
 
@@ -73,14 +74,14 @@ Item {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: GameLibrary.lastPlayedText(row.modelData.lastPlayed)
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                     }
                 }
 
                 MaterialIcon {
                     text: "play_arrow"
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     fill: 1
                     fontStyle: Tokens.font.icon.medium
                     opacity: touch.containsMouse ? 1 : 0

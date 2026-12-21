@@ -8,6 +8,7 @@ import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -106,7 +107,7 @@ WidgetCard {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: Qt.formatTime(clock.now, "HH:mm")
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.title.large
     }
 
@@ -122,7 +123,7 @@ WidgetCard {
             verticalAlignment: Text.AlignVCenter
             horizontalAlignment: Text.AlignHCenter
             text: Qt.formatTime(clock.now, "HH:mm")
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.title.large
         }
 
@@ -130,7 +131,7 @@ WidgetCard {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             text: Qt.formatDate(clock.now, "dddd d MMMM")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
     }
@@ -165,14 +166,14 @@ WidgetCard {
             if (r <= 0)
                 return;
 
-            ctx.strokeStyle = Qt.alpha(Colours.palette.m3outlineVariant, 0.6);
+            ctx.strokeStyle = Qt.alpha(Colours.palette.outlineVariant, 0.6);
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
             ctx.stroke();
 
             // Twelve ticks, the quarters longer, so the face reads as a clock at a glance
-            ctx.strokeStyle = Colours.palette.m3outline;
+            ctx.strokeStyle = Colours.palette.outline;
             for (let i = 0; i < 12; i++) {
                 const a = (i / 12) * Math.PI * 2;
                 const inner = r * (i % 3 === 0 ? 0.78 : 0.87);
@@ -187,11 +188,11 @@ WidgetCard {
             const minutes = clock.now.getMinutes() + seconds / 60;
             const hours = (clock.now.getHours() % 12) + minutes / 60;
 
-            face.hand(ctx, cx, cy, (hours / 12) * Math.PI * 2, r * 0.5, 3, Colours.palette.m3onSurface);
-            face.hand(ctx, cx, cy, (minutes / 60) * Math.PI * 2, r * 0.72, 2, Colours.palette.m3onSurface);
-            face.hand(ctx, cx, cy, (seconds / 60) * Math.PI * 2, r * 0.8, 1, Colours.palette.m3primary);
+            face.hand(ctx, cx, cy, (hours / 12) * Math.PI * 2, r * 0.5, 3, Colours.palette.onSurface);
+            face.hand(ctx, cx, cy, (minutes / 60) * Math.PI * 2, r * 0.72, 2, Colours.palette.onSurface);
+            face.hand(ctx, cx, cy, (seconds / 60) * Math.PI * 2, r * 0.8, 1, Colours.palette.primary);
 
-            ctx.fillStyle = Colours.palette.m3primary;
+            ctx.fillStyle = Colours.palette.primary;
             ctx.beginPath();
             ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
             ctx.fill();
@@ -225,16 +226,16 @@ WidgetCard {
 
             FigureBlock {
                 text: clock.hourText
-                colour: Colours.palette.m3primaryContainer
-                onColour: Colours.palette.m3onPrimaryContainer
+                colour: Colours.palette.primaryContainer
+                onColour: Colours.palette.onPrimaryContainer
                 weight: Font.Bold
                 badge: clock.amPm
             }
 
             FigureBlock {
                 text: clock.minuteText
-                colour: Colours.palette.m3secondaryContainer
-                onColour: Colours.palette.m3onSecondaryContainer
+                colour: Colours.palette.secondaryContainer
+                onColour: Colours.palette.onSecondaryContainer
                 weight: Font.Medium
             }
 
@@ -244,7 +245,7 @@ WidgetCard {
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
                 text: Qt.formatDate(clock.now, "ddd d MMM")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
             }
         }
@@ -275,7 +276,7 @@ WidgetCard {
                 fontSizeMode: Text.Fit
                 minimumPointSize: Tokens.font.label.small.pointSize
                 text: clock.hourText
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.clock.size(400).weight(Font.Black).letterSpacing(-4).build()
             }
 
@@ -290,7 +291,7 @@ WidgetCard {
                 fontSizeMode: Text.Fit
                 minimumPointSize: Tokens.font.label.small.pointSize
                 text: clock.minuteText
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.clock.size(400).weight(Font.Light).letterSpacing(-4).build()
             }
 
@@ -300,7 +301,7 @@ WidgetCard {
                 anchors.top: parent.top
                 visible: clock.amPm !== ""
                 text: clock.amPm
-                color: Colours.palette.m3tertiary
+                color: Colours.palette.tertiary
                 font: Tokens.font.label.builders.medium.weight(Font.Bold).letterSpacing(1).build()
             }
         }
@@ -320,7 +321,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 implicitHeight: localRow.implicitHeight + Tokens.padding.small * 2
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3primaryContainer
+                color: Colours.palette.primaryContainer
 
                 RowLayout {
                     id: localRow
@@ -333,7 +334,7 @@ WidgetCard {
                     MaterialIcon {
                         text: "near_me"
                         fill: 1
-                        color: Colours.palette.m3onPrimaryContainer
+                        color: Colours.palette.onPrimaryContainer
                         fontStyle: Tokens.font.icon.small
                     }
 
@@ -341,13 +342,13 @@ WidgetCard {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: Weather.city || Tr.tr("Here")
-                        color: Colours.palette.m3onPrimaryContainer
+                        color: Colours.palette.onPrimaryContainer
                         font: Tokens.font.label.builders.large.weight(Font.DemiBold).build()
                     }
 
                     StyledText {
                         text: Qt.formatTime(clock.now, clock.twelveHour ? "h:mm AP" : "HH:mm")
-                        color: Colours.palette.m3onPrimaryContainer
+                        color: Colours.palette.onPrimaryContainer
                         font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
                     }
                 }
@@ -375,7 +376,7 @@ WidgetCard {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: Tokens.rounding.large
-                        color: Colours.palette.m3surfaceContainerHigh
+                        color: Colours.palette.surfaceContainerHigh
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -394,14 +395,14 @@ WidgetCard {
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
                                     text: city.modelData.name
-                                    color: Colours.palette.m3onSurfaceVariant
+                                    color: Colours.palette.onSurfaceVariant
                                     font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
                                 }
 
                                 StyledText {
                                     visible: text !== ""
                                     text: clock.dayShift(city.index) !== 0 ? (clock.dayShift(city.index) > 0 ? "+1" : "\u22121") : clock.twelveHour ? Qt.formatTime(city.time, "AP") : ""
-                                    color: clock.dayShift(city.index) !== 0 ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                                    color: clock.dayShift(city.index) !== 0 ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                                     font: Tokens.font.label.builders.small.weight(Font.Bold).build()
                                 }
                             }
@@ -413,7 +414,7 @@ WidgetCard {
                             StyledText {
                                 Layout.fillWidth: true
                                 text: Qt.formatTime(city.time, clock.twelveHour ? "h:mm" : "HH:mm")
-                                color: Colours.palette.m3onSurface
+                                color: Colours.palette.onSurface
                                 font: Tokens.font.title.builders.large.weight(Font.DemiBold).build()
                                 fontSizeMode: Text.HorizontalFit
                                 minimumPixelSize: 10
@@ -426,7 +427,7 @@ WidgetCard {
                                 MaterialIcon {
                                     text: city.day ? "light_mode" : "dark_mode"
                                     fill: 1
-                                    color: city.day ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                                    color: city.day ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                                     fontStyle: Tokens.font.icon.builders.small.scale(0.8).build()
                                 }
 
@@ -434,7 +435,7 @@ WidgetCard {
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
                                     text: clock.offsetText(city.index)
-                                    color: Colours.palette.m3onSurfaceVariant
+                                    color: Colours.palette.onSurfaceVariant
                                     font: Tokens.font.label.small
                                 }
                             }
@@ -481,7 +482,7 @@ WidgetCard {
                 // Twelve soft lobes, one per hour, so the outline itself does the work of hour marks
                 const lobes = 12;
                 const depth = 0.06;
-                ctx.fillStyle = Colours.palette.m3primaryContainer;
+                ctx.fillStyle = Colours.palette.primaryContainer;
                 ctx.beginPath();
                 for (let i = 0; i <= 360; i++) {
                     const a = (i / 360) * Math.PI * 2;
@@ -497,7 +498,7 @@ WidgetCard {
                 ctx.fill();
 
                 // A dot in each lobe, the quarters bigger
-                ctx.fillStyle = Colours.palette.m3onPrimaryContainer;
+                ctx.fillStyle = Colours.palette.onPrimaryContainer;
                 for (let i = 0; i < 12; i++) {
                     const a = (i / 12) * Math.PI * 2;
                     const quarter = i % 3 === 0;
@@ -512,22 +513,22 @@ WidgetCard {
                 const minutes = clock.now.getMinutes() + (cookie.seconds ? secs / 60 : 0);
                 const hours = (clock.now.getHours() % 12) + minutes / 60;
 
-                cookie.hand(ctx, cx, cy, (hours / 12) * Math.PI * 2, r * 0.45, r * 0.11, Colours.palette.m3primary);
-                cookie.hand(ctx, cx, cy, (minutes / 60) * Math.PI * 2, r * 0.64, r * 0.06, Colours.palette.m3onPrimaryContainer);
+                cookie.hand(ctx, cx, cy, (hours / 12) * Math.PI * 2, r * 0.45, r * 0.11, Colours.palette.primary);
+                cookie.hand(ctx, cx, cy, (minutes / 60) * Math.PI * 2, r * 0.64, r * 0.06, Colours.palette.onPrimaryContainer);
 
                 if (cookie.seconds) {
                     const a = (secs / 60) * Math.PI * 2;
-                    ctx.fillStyle = Colours.palette.m3tertiary;
+                    ctx.fillStyle = Colours.palette.tertiary;
                     ctx.beginPath();
                     ctx.arc(cx + Math.sin(a) * r * 0.7, cy - Math.cos(a) * r * 0.7, r * 0.045, 0, Math.PI * 2);
                     ctx.fill();
                 }
 
-                ctx.fillStyle = Colours.palette.m3tertiary;
+                ctx.fillStyle = Colours.palette.tertiary;
                 ctx.beginPath();
                 ctx.arc(cx, cy, r * 0.07, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.fillStyle = Colours.palette.m3primaryContainer;
+                ctx.fillStyle = Colours.palette.primaryContainer;
                 ctx.beginPath();
                 ctx.arc(cx, cy, r * 0.03, 0, Math.PI * 2);
                 ctx.fill();

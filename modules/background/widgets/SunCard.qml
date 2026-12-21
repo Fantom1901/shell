@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -92,7 +93,7 @@ WidgetCard {
                     const point = t => [cx - Math.cos(t * Math.PI) * rx, horizon - Math.sin(t * Math.PI) * ry];
 
                     // The horizon
-                    ctx.strokeStyle = Colours.palette.m3outlineVariant;
+                    ctx.strokeStyle = Colours.palette.outlineVariant;
                     ctx.lineWidth = 1;
                     ctx.beginPath();
                     ctx.moveTo(0, horizon);
@@ -101,7 +102,7 @@ WidgetCard {
 
                     // The whole path, dashed, so the way still to go reads as a promise
                     ctx.setLineDash([3, 5]);
-                    ctx.strokeStyle = Colours.palette.m3outline;
+                    ctx.strokeStyle = Colours.palette.outline;
                     ctx.lineWidth = 2;
                     ctx.beginPath();
                     for (let i = 0; i <= 64; i++) {
@@ -120,8 +121,8 @@ WidgetCard {
                     // The part already travelled: a wash under it and a solid line along it
                     const steps = Math.max(1, Math.round(64 * root.progress));
                     const grad = ctx.createLinearGradient(0, horizon - ry, 0, horizon);
-                    grad.addColorStop(0, Qt.alpha(Colours.palette.m3tertiary, 0.3));
-                    grad.addColorStop(1, Qt.alpha(Colours.palette.m3tertiary, 0.02));
+                    grad.addColorStop(0, Qt.alpha(Colours.palette.tertiary, 0.3));
+                    grad.addColorStop(1, Qt.alpha(Colours.palette.tertiary, 0.02));
                     ctx.fillStyle = grad;
                     ctx.beginPath();
                     ctx.moveTo(point(0)[0], horizon);
@@ -133,7 +134,7 @@ WidgetCard {
                     ctx.closePath();
                     ctx.fill();
 
-                    ctx.strokeStyle = Colours.palette.m3tertiary;
+                    ctx.strokeStyle = Colours.palette.tertiary;
                     ctx.lineWidth = 3;
                     ctx.lineCap = "round";
                     ctx.beginPath();
@@ -149,11 +150,11 @@ WidgetCard {
                     // The sun, with a halo, while it is up
                     if (root.daytime) {
                         const [sx, sy] = point(root.progress);
-                        ctx.fillStyle = Qt.alpha(Colours.palette.m3tertiary, 0.25);
+                        ctx.fillStyle = Qt.alpha(Colours.palette.tertiary, 0.25);
                         ctx.beginPath();
                         ctx.arc(sx, sy, sunR * 1.8, 0, Math.PI * 2);
                         ctx.fill();
-                        ctx.fillStyle = Colours.palette.m3tertiary;
+                        ctx.fillStyle = Colours.palette.tertiary;
                         ctx.beginPath();
                         ctx.arc(sx, sy, sunR, 0, Math.PI * 2);
                         ctx.fill();
@@ -195,7 +196,7 @@ WidgetCard {
                     visible: root.known && !root.daytime
                     text: "bedtime"
                     fill: 1
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.large
                 }
             }
@@ -214,7 +215,7 @@ WidgetCard {
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
                     text: root.status
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 
@@ -264,13 +265,13 @@ WidgetCard {
 
                 MaterialIcon {
                     text: "hourglass_top"
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     fontStyle: Tokens.font.icon.small
                 }
 
                 StyledText {
                     text: root.known ? Tr.tr("%1 of daylight").arg(root.duration(root.set - root.rise)) : root.status
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }
@@ -306,7 +307,7 @@ WidgetCard {
                     anchors.verticalCenter: parent.verticalCenter
                     implicitHeight: Tokens.padding.small
                     radius: Tokens.rounding.full
-                    color: Qt.alpha(Colours.palette.m3outline, 0.35)
+                    color: Qt.alpha(Colours.palette.outline, 0.35)
 
                     StyledRect {
                         anchors.left: parent.left
@@ -314,7 +315,7 @@ WidgetCard {
                         anchors.bottom: parent.bottom
                         width: parent.width * root.progress
                         radius: Tokens.rounding.full
-                        color: Colours.palette.m3tertiary
+                        color: Colours.palette.tertiary
                         opacity: root.afterSet ? 0.5 : 1
                     }
                 }
@@ -326,9 +327,9 @@ WidgetCard {
                     implicitWidth: Tokens.padding.large
                     implicitHeight: Tokens.padding.large
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3tertiary
+                    color: Colours.palette.tertiary
                     border.width: 3
-                    border.color: Colours.palette.m3surfaceContainer
+                    border.color: Colours.palette.surfaceContainer
                 }
             }
 
@@ -353,13 +354,13 @@ component SunTime: RowLayout {
 
     MaterialIcon {
         text: sunTime.icon
-        color: Colours.palette.m3tertiary
+        color: Colours.palette.tertiary
         fontStyle: Tokens.font.icon.small
     }
 
     StyledText {
         text: sunTime.time
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
     }
 }
@@ -376,7 +377,7 @@ component TimeTile: StyledRect {
     Layout.fillWidth: true
     Layout.fillHeight: true
     radius: Tokens.rounding.large
-    color: tile.lit ? Colours.palette.m3tertiaryContainer : Colours.palette.m3surfaceContainerHigh
+    color: tile.lit ? Colours.palette.tertiaryContainer : Colours.palette.surfaceContainerHigh
 
     ColumnLayout {
         anchors.left: parent.left
@@ -391,13 +392,13 @@ component TimeTile: StyledRect {
             MaterialIcon {
                 text: tile.icon
                 fill: 1
-                color: tile.lit ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3tertiary
+                color: tile.lit ? Colours.palette.onTertiaryContainer : Colours.palette.tertiary
                 fontStyle: Tokens.font.icon.small
             }
 
             StyledText {
                 text: tile.label
-                color: tile.lit ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurfaceVariant
+                color: tile.lit ? Colours.palette.onTertiaryContainer : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }
@@ -406,7 +407,7 @@ component TimeTile: StyledRect {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: tile.time
-            color: tile.lit ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurface
+            color: tile.lit ? Colours.palette.onTertiaryContainer : Colours.palette.onSurface
             font: Tokens.font.title.builders.large.weight(Font.DemiBold).build()
         }
     }

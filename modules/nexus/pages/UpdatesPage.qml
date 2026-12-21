@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -86,7 +87,7 @@ PageBase {
 
                     MaterialIcon {
                         text: ShellUpdater.state === "error" ? "error" : ShellUpdater.state === "done" ? "check_circle" : ShellUpdater.busy ? "sync" : root.upToDate ? "check_circle" : ShellUpdater.behind > 0 ? "system_update" : "update"
-                        color: ShellUpdater.state === "error" ? Colours.palette.m3error : root.upToDate || ShellUpdater.state === "done" ? Colours.palette.m3tertiary : Colours.palette.m3primary
+                        color: ShellUpdater.state === "error" ? Colours.palette.error : root.upToDate || ShellUpdater.state === "done" ? Colours.palette.tertiary : Colours.palette.primary
                         fontStyle: Tokens.font.icon.extraLarge
                     }
 
@@ -118,7 +119,7 @@ PageBase {
                         StyledText {
                             Layout.fillWidth: true
                             text: ShellUpdater.state === "error" ? ShellUpdater.errorText : ShellUpdater.state === "installing" ? ShellUpdater.currentStep : ShellUpdater.head ? Tr.tr("On %1 at %2, tracking %3").arg(ShellUpdater.localBranch).arg(ShellUpdater.head).arg(ShellUpdater.branch) : ShellUpdater.repoPath
-                            color: ShellUpdater.state === "error" ? Colours.palette.m3error : Colours.palette.m3outline
+                            color: ShellUpdater.state === "error" ? Colours.palette.error : Colours.palette.outline
                             font: Tokens.font.label.small
                             wrapMode: Text.Wrap
                         }
@@ -175,7 +176,7 @@ PageBase {
                                 Layout.fillWidth: true
                                 implicitHeight: 6
                                 radius: Tokens.rounding.full
-                                color: segment.failed ? Colours.palette.m3error : segment.finished || segment.active ? Colours.palette.m3primary : Colours.palette.m3secondaryContainer
+                                color: segment.failed ? Colours.palette.error : segment.finished || segment.active ? Colours.palette.primary : Colours.palette.secondaryContainer
 
                                 // the running step breathes, so the bar shows something is still happening
                                 SequentialAnimation on opacity {
@@ -205,7 +206,7 @@ PageBase {
                                     verticalAlignment: Text.AlignVCenter
                                     visible: segment.finished || segment.failed
                                     text: segment.failed ? "close" : "check"
-                                    color: segment.failed ? Colours.palette.m3error : Colours.palette.m3primary
+                                    color: segment.failed ? Colours.palette.error : Colours.palette.primary
                                     fontStyle: Tokens.font.icon.small
                                 }
 
@@ -213,7 +214,7 @@ PageBase {
                                     id: stepLabel
 
                                     text: segment.modelData
-                                    color: segment.failed ? Colours.palette.m3error : segment.finished || segment.active ? Colours.palette.m3onSurface : Colours.palette.m3outline
+                                    color: segment.failed ? Colours.palette.error : segment.finished || segment.active ? Colours.palette.onSurface : Colours.palette.outline
                                     font: Tokens.font.label.small
                                 }
                             }
@@ -261,7 +262,7 @@ PageBase {
 
                 MaterialIcon {
                     text: SystemUpdater.state === "error" ? "error" : SystemUpdater.busy ? "sync" : "system_update_alt"
-                    color: SystemUpdater.state === "error" ? Colours.palette.m3error : Colours.palette.m3primary
+                    color: SystemUpdater.state === "error" ? Colours.palette.error : Colours.palette.primary
                     fontStyle: Tokens.font.icon.large
                 }
 
@@ -289,7 +290,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: SystemUpdater.errorText || SystemUpdater.warningText || (SystemUpdater.fedora ? Tr.tr("Fedora packages, Hyprland ecosystem & Caelestia CLI") : Tr.tr("CachyOS packages, Hyprland ecosystem & Caelestia CLI"))
-                        color: SystemUpdater.state === "error" || SystemUpdater.errorText ? Colours.palette.m3error : Colours.palette.m3outline
+                        color: SystemUpdater.state === "error" || SystemUpdater.errorText ? Colours.palette.error : Colours.palette.outline
                         font: Tokens.font.label.small
                         wrapMode: Text.Wrap
                     }
@@ -350,7 +351,7 @@ PageBase {
             visible: SystemUpdater.log.length > 0 && SystemUpdater.state !== "idle"
             text: SystemUpdater.log.join(String.fromCharCode(10))
             wrapMode: Text.Wrap
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.mono.small
         }
 
@@ -386,7 +387,7 @@ PageBase {
             last: true
             visible: root.pendingRollback !== null && !SystemUpdater.busy
             implicitHeight: visible ? rollbackConfirmColumn.implicitHeight + Tokens.padding.large * 2 : 0
-            color: Colours.palette.m3errorContainer
+            color: Colours.palette.errorContainer
 
             ColumnLayout {
                 id: rollbackConfirmColumn
@@ -398,7 +399,7 @@ PageBase {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.pendingRollback ? Tr.tr("Roll back to %1 (%2)?").arg(root.pendingRollback.note).arg(root.pendingRollback.timestamp) : ""
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.title.small
                 }
 
@@ -406,7 +407,7 @@ PageBase {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     text: root.pendingRollback?.snapper_id ? Tr.tr("This will restore Btrfs snapshot #%1 and any saved Caelestia configuration backup. A reboot will be required afterwards.").arg(root.pendingRollback.snapper_id) : Tr.tr("This will restore the saved ~/.config/caelestia backup from this restore point.")
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.label.medium
                 }
 
@@ -440,7 +441,7 @@ PageBase {
             last: true
             visible: root.askingAboutChanges && ShellUpdater.dirty && !ShellUpdater.busy
             implicitHeight: visible ? changesColumn.implicitHeight + Tokens.padding.large * 2 : 0
-            color: Colours.palette.m3errorContainer
+            color: Colours.palette.errorContainer
 
             ColumnLayout {
                 id: changesColumn
@@ -452,7 +453,7 @@ PageBase {
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("The checkout has uncommitted changes")
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.title.small
                 }
 
@@ -463,7 +464,7 @@ PageBase {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     text: ShellUpdater.stashSafe ? Tr.tr("They can be stashed while the update is pulled and built, then put back afterwards. Nothing in them clashes with this update, so they will come back cleanly.") : Tr.tr("They can be stashed while the update is pulled and built, but putting them back will conflict: the update changes the same files. You can update anyway and leave them in the stash to sort out by hand.")
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.label.medium
                 }
 
@@ -473,7 +474,7 @@ PageBase {
                     wrapMode: Text.Wrap
                     // TRANSLATORS: %1 = a comma separated list of file paths
                     text: Tr.tr("Changed here: %1").arg(root.fileList(ShellUpdater.dirtyFiles))
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.label.small
                 }
 
@@ -483,7 +484,7 @@ PageBase {
                     wrapMode: Text.Wrap
                     // TRANSLATORS: %1 = a comma separated list of file paths
                     text: Tr.tr("Would conflict: %1").arg(root.fileList(ShellUpdater.riskFiles))
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.label.small
                 }
 
@@ -529,7 +530,7 @@ PageBase {
                 Layout.topMargin: Tokens.spacing.small
                 wrapMode: Text.Wrap
                 text: modelData
-                color: Colours.palette.m3error
+                color: Colours.palette.error
                 font: Tokens.font.label.medium
             }
         }
@@ -579,7 +580,7 @@ PageBase {
             visible: ShellUpdater.log.length > 0 && ShellUpdater.state !== "idle"
             text: ShellUpdater.log.join("\n")
             wrapMode: Text.Wrap
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.mono.small
         }
 
@@ -616,7 +617,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: Paths.shortenHome(ShellUpdater.repoPath)
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                         elide: Text.ElideMiddle
                     }
@@ -692,7 +693,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: Tr.tr("Stop unloads the shell; restart starts it again and opens Nexus back here")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                         wrapMode: Text.Wrap
                     }

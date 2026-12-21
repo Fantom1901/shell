@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -120,7 +121,7 @@ WidgetCard {
 
             StyledText {
                 text: Qt.formatDate(root.now, "ddd d MMM")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
             }
 
@@ -131,13 +132,13 @@ WidgetCard {
 
                 MaterialIcon {
                     text: Weather.icon
-                    color: Colours.palette.m3secondary
+                    color: Colours.palette.secondary
                     fontStyle: Tokens.font.icon.medium
                 }
 
                 StyledText {
                     text: Weather.temp
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.small
                 }
             }
@@ -169,7 +170,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: SysInfo.user ? `${root.greeting}, ${SysInfo.user}` : root.greeting
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
                 }
 
@@ -177,7 +178,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: Qt.formatDate(root.now, "dddd d MMMM")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
 
@@ -190,7 +191,7 @@ WidgetCard {
                     implicitWidth: nextChip.implicitWidth + Tokens.padding.medium * 2
                     implicitHeight: nextChip.implicitHeight + Tokens.padding.extraSmall * 2
                     radius: Tokens.rounding.full
-                    color: root.next.urgent ? Colours.palette.m3errorContainer : Colours.palette.m3secondaryContainer
+                    color: root.next.urgent ? Colours.palette.errorContainer : Colours.palette.secondaryContainer
 
                     NextUp {
                         id: nextChip
@@ -209,14 +210,14 @@ WidgetCard {
                 MaterialIcon {
                     Layout.alignment: Qt.AlignHCenter
                     text: Weather.icon
-                    color: Colours.palette.m3secondary
+                    color: Colours.palette.secondary
                     fontStyle: Tokens.font.icon.extraLarge
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: Weather.temp
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
                 }
             }
@@ -227,7 +228,7 @@ component Divider: StyledRect {
     implicitWidth: Tokens.padding.extraSmall
     implicitHeight: Tokens.padding.extraSmall
     radius: Tokens.rounding.full
-    color: Colours.palette.m3outline
+    color: Colours.palette.outline
 }
 
 component NextUp: RowLayout {
@@ -236,7 +237,7 @@ component NextUp: RowLayout {
     // Drawn on the card's chip rather than on the card itself, which changes the colours it needs
     property bool onContainer
 
-    readonly property color tint: root.next.urgent ? (nextUp.onContainer ? Colours.palette.m3onErrorContainer : Colours.palette.m3error) : nextUp.onContainer ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3primary
+    readonly property color tint: root.next.urgent ? (nextUp.onContainer ? Colours.palette.onErrorContainer : Colours.palette.error) : nextUp.onContainer ? Colours.palette.onSecondaryContainer : Colours.palette.primary
 
     spacing: Tokens.spacing.extraSmall
 
@@ -251,7 +252,7 @@ component NextUp: RowLayout {
         Layout.minimumWidth: 0
         elide: Text.ElideRight
         text: root.next.text
-        color: nextUp.onContainer ? nextUp.tint : Colours.palette.m3onSurfaceVariant
+        color: nextUp.onContainer ? nextUp.tint : Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 }

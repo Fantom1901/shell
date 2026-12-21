@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -128,7 +129,7 @@ ConnectedRect {
             StyledText {
                 Layout.fillWidth: true
                 text: root.editable ? Tr.tr("Click the key again to close it") : Tr.tr("Click the key to change it")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
             }
@@ -138,7 +139,7 @@ ConnectedRect {
             Layout.fillWidth: true
             visible: root.binds.length === 0
             text: Tr.tr("Nothing is bound to this key.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             wrapMode: Text.WordWrap
         }
 
@@ -157,14 +158,14 @@ ConnectedRect {
                     Layout.preferredWidth: Math.max(comboLabel.implicitWidth + Tokens.padding.medium * 2, 150)
                     implicitHeight: comboLabel.implicitHeight + Tokens.padding.extraSmall * 2
                     radius: Tokens.rounding.small
-                    color: Colours.tPalette.m3surfaceContainerHighest
+                    color: Colours.tPalette.surfaceContainerHighest
 
                     StyledText {
                         id: comboLabel
 
                         anchors.centerIn: parent
                         text: Keybinds.pretty(bindRow.modelData.combo) + (bindRow.modelData.kind === "prefix" ? " + 1-0" : "")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
                 }
@@ -177,7 +178,7 @@ ConnectedRect {
 
                 StyledText {
                     text: root.tagFor(bindRow.modelData)
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
 
@@ -186,7 +187,7 @@ ConnectedRect {
                     type: IconButton.Text
                     isRound: true
                     icon: "close"
-                    inactiveOnColour: Colours.palette.m3error
+                    inactiveOnColour: Colours.palette.error
                     font: Tokens.font.icon.small
                     label.fill: 0
                     onClicked: Keybinds.removeBind(bindRow.modelData)
@@ -204,7 +205,7 @@ ConnectedRect {
             StyledText {
                 Layout.fillWidth: true
                 text: Tr.tr("Add a shortcut")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 
@@ -225,7 +226,7 @@ ConnectedRect {
                         implicitWidth: modLabel.implicitWidth + Tokens.padding.large * 2
                         implicitHeight: modLabel.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.small
-                        color: modChip.on ? Colours.palette.m3secondaryContainer : Colours.tPalette.m3surfaceContainerHighest
+                        color: modChip.on ? Colours.palette.secondaryContainer : Colours.tPalette.surfaceContainerHighest
 
                         StateLayer {
                             radius: parent.radius
@@ -238,7 +239,7 @@ ConnectedRect {
 
                             anchors.centerIn: parent
                             text: modChip.modelData.charAt(0) + modChip.modelData.slice(1).toLowerCase()
-                            color: modChip.on ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: modChip.on ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.medium
                         }
                     }
@@ -246,7 +247,7 @@ ConnectedRect {
 
                 StyledText {
                     text: `+ ${root.keyLabel}`
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.medium
                 }
 
@@ -302,7 +303,7 @@ ConnectedRect {
                         implicitWidth: actionLabel.implicitWidth + Tokens.padding.large * 2
                         implicitHeight: actionLabel.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.small
-                        color: actionChip.on ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHighest
+                        color: actionChip.on ? Colours.palette.primary : Colours.tPalette.surfaceContainerHighest
 
                         StateLayer {
                             radius: parent.radius
@@ -315,7 +316,7 @@ ConnectedRect {
 
                             anchors.centerIn: parent
                             text: actionChip.modelData.label
-                            color: actionChip.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                            color: actionChip.on ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.small
                         }
                     }
@@ -327,7 +328,7 @@ ConnectedRect {
                 Layout.topMargin: Tokens.spacing.extraSmall
                 visible: root.mode === "action" && root.shellActions.length > 0
                 text: Tr.tr("Shell shortcuts")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
 
@@ -349,7 +350,7 @@ ConnectedRect {
                         implicitWidth: shellActionLabel.implicitWidth + Tokens.padding.large * 2
                         implicitHeight: shellActionLabel.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.small
-                        color: shellActionChip.on ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHighest
+                        color: shellActionChip.on ? Colours.palette.primary : Colours.tPalette.surfaceContainerHighest
 
                         StateLayer {
                             radius: parent.radius
@@ -362,7 +363,7 @@ ConnectedRect {
 
                             anchors.centerIn: parent
                             text: shellActionChip.modelData.label
-                            color: shellActionChip.on ? Colours.palette.m3OnPrimary : Colours.palette.m3onSurfaceVariant
+                            color: shellActionChip.on ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.small
                         }
                     }
@@ -406,7 +407,7 @@ ConnectedRect {
                         implicitWidth: appRow.implicitWidth + Tokens.padding.large * 2
                         implicitHeight: appRow.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.small
-                        color: appChip.on ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHighest
+                        color: appChip.on ? Colours.palette.primary : Colours.tPalette.surfaceContainerHighest
 
                         StateLayer {
                             radius: parent.radius
@@ -432,7 +433,7 @@ ConnectedRect {
                             StyledText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: appChip.modelData.name
-                                color: appChip.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                                color: appChip.on ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                                 font: Tokens.font.label.small
                             }
                         }
@@ -457,7 +458,7 @@ ConnectedRect {
                     Layout.fillWidth: true
                     visible: root.clashing.length > 0
                     text: Tr.tr("Already used by %1").arg(root.clashing.map(b => root.describe(b)).join(", "))
-                    color: Colours.palette.m3error
+                    color: Colours.palette.error
                     font: Tokens.font.label.small
                     wrapMode: Text.WordWrap
                 }

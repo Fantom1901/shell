@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -20,7 +21,7 @@ StyledRect {
 
     implicitHeight: row.implicitHeight + Tokens.padding.large * 2
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     clip: true
 
     RowLayout {
@@ -32,7 +33,7 @@ StyledRect {
 
         MaterialIcon {
             text: root.icon
-            color: Audio.muted ? Colours.palette.m3error : Colours.palette.m3primary
+            color: Audio.muted ? Colours.palette.error : Colours.palette.primary
             fontStyle: Tokens.font.icon.large
         }
 
@@ -43,7 +44,7 @@ StyledRect {
             StyledText {
                 Layout.fillWidth: true
                 text: Audio.muted ? Tr.tr("Muted") : Tr.tr("%1% volume").arg(root.percent)
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
                 elide: Text.ElideRight
             }
@@ -53,13 +54,13 @@ StyledRect {
                 Layout.fillWidth: true
                 implicitHeight: 6
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3surfaceContainerHighest
+                color: Colours.palette.surfaceContainerHighest
 
                 StyledRect {
                     width: parent.width * Math.max(0, Math.min(1, Audio.volume))
                     height: parent.height
                     radius: Tokens.rounding.full
-                    color: Audio.muted ? Colours.palette.m3error : Colours.palette.m3primary
+                    color: Audio.muted ? Colours.palette.error : Colours.palette.primary
                 }
             }
         }
@@ -67,7 +68,7 @@ StyledRect {
         StyledText {
             visible: Pipewire.ready
             text: Tr.tr("Output")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
     }

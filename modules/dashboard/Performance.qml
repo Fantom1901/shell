@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -52,8 +53,8 @@ Item {
         checked: root.processesExpanded
         // The battery card is drawn in the secondary colours, the same ones a tonal button uses, so on it the
         // idle button takes the primary ones instead. Opened, it is filled with primary either way
-        inactiveColour: root.buttonInBatteryCorner ? Colours.palette.m3primaryContainer : Colours.palette.m3secondaryContainer
-        inactiveOnColour: root.buttonInBatteryCorner ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSecondaryContainer
+        inactiveColour: root.buttonInBatteryCorner ? Colours.palette.primaryContainer : Colours.palette.secondaryContainer
+        inactiveOnColour: root.buttonInBatteryCorner ? Colours.palette.onPrimaryContainer : Colours.palette.onSecondaryContainer
         onClicked: root.processesExpanded = !root.processesExpanded
     }
 
@@ -71,7 +72,7 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 text: "tune"
                 fontStyle: Tokens.font.icon.builders.extraLarge.scale(2).build()
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
             }
 
             StyledText {
@@ -79,14 +80,14 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 text: Tr.tr("No widgets enabled")
                 font: Tokens.font.title.large
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: Tr.tr("Enable widgets in the dashboard settings")
                 font: Tokens.font.body.small
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
             }
         }
     }
@@ -163,7 +164,7 @@ Item {
                             subLabel: Cpu.name
                             usage: Cpu.percentage
                             temperature: Cpu.temperature
-                            accent: Colours.palette.m3primary
+                            accent: Colours.palette.primary
 
                             ServiceRef {
                                 service: Cpu
@@ -182,7 +183,7 @@ Item {
                             subLabel: Gpu.name || (Gpu.detecting ? Tr.tr("Detecting GPU...") : Tr.trCtx("None", "GPU name"))
                             usage: Gpu.percentage
                             temperature: Gpu.temperature
-                            accent: Colours.palette.m3secondary
+                            accent: Colours.palette.secondary
 
                             ServiceRef {
                                 service: Gpu

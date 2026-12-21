@@ -5,6 +5,7 @@ import M3Shapes
 import Caelestia
 import Caelestia.Config
 import Caelestia.Multimedia
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -19,7 +20,7 @@ Item {
     property var pam: null
     readonly property bool scanning: pam?.face.active ?? false
     readonly property bool faceFailed: !scanning && (pam?.face.state === Pam.Failed || pam?.face.state === Pam.Error)
-    readonly property color bgColour: Colours.tPalette.m3surfaceContainerHighest
+    readonly property color bgColour: Colours.tPalette.surfaceContainerHighest
 
     // The configured shape name (Config.lock.profileShape) mapped to MaterialShape's enum - keep
     // this mapping in sync with the picker's list in modules/nexus/pages/panels/ProfileShapePicker.qml,
@@ -70,7 +71,7 @@ Item {
         implicitSize: root.implicitWidth
 
         shape: root.shapeEnum
-        color: root.faceFailed ? Colours.palette.m3error : Colours.palette.m3primary
+        color: root.faceFailed ? Colours.palette.error : Colours.palette.primary
         // Ring thickness in px: proportional on big avatars, but never thinner than a few px on small ones
         readonly property real failedGrow: 2 * Math.max(root.implicitWidth * 0.06, 5) / root.implicitWidth
         readonly property real pulseGrow: 2 * Math.max(root.implicitWidth * 0.12, 12) / root.implicitWidth
@@ -105,7 +106,7 @@ Item {
         anchors.centerIn: parent
 
         text: "person"
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         fontStyle: Tokens.font.icon.size(root.centerWidth / 4).build()
         visible: !pfp.ready
     }

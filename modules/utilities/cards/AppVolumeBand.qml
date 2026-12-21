@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -40,7 +41,7 @@ ColumnLayout {
     StyledText {
         Layout.alignment: Qt.AlignHCenter
         text: Strings.percentOne(root.volume)
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         font: Tokens.font.label.small
         animate: true
     }
@@ -59,14 +60,14 @@ ColumnLayout {
             anchors.bottom: parent.bottom
             width: Tokens.padding.extraSmall
             radius: width / 2
-            color: Colours.tPalette.m3surfaceContainerHighest
+            color: Colours.tPalette.surfaceContainerHighest
         }
 
         StyledRect {
             anchors.horizontalCenter: track.horizontalCenter
             width: track.width
             radius: track.radius
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             y: root.knobMiddle
             height: Math.max(0, trackArea.height - root.knobMiddle)
         }
@@ -79,7 +80,7 @@ ColumnLayout {
             width: 20
             height: root.knobHeight
             radius: height / 2
-            color: root.enabled ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHighest
+            color: root.enabled ? Colours.palette.primary : Colours.tPalette.surfaceContainerHighest
             scale: area.pressed || area.containsMouse ? 1.15 : 1
 
             Behavior on scale {
@@ -118,7 +119,7 @@ ColumnLayout {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: Audio.getStreamName(root.modelData)
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.small
         elide: Text.ElideRight
     }

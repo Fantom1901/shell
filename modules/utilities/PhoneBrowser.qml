@@ -6,6 +6,7 @@ import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -409,7 +410,7 @@ Item {
             implicitHeight: header.implicitHeight + Tokens.padding.small * 2
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
 
             RowLayout {
                 id: header
@@ -430,14 +431,14 @@ Item {
                     implicitHeight: phoneIcon.implicitHeight + Tokens.padding.small * 2
 
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     MaterialIcon {
                         id: phoneIcon
 
                         anchors.centerIn: parent
                         text: "smartphone"
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         fontStyle: Tokens.font.icon.medium
                     }
                 }
@@ -498,7 +499,7 @@ Item {
                                     StyledText {
                                         visible: crumb.index > 0
                                         text: "›"
-                                        color: Colours.palette.m3onSurfaceVariant
+                                        color: Colours.palette.onSurfaceVariant
                                         font: Tokens.font.body.small
                                     }
 
@@ -517,7 +518,7 @@ Item {
 
                                             anchors.centerIn: parent
                                             text: crumb.modelData.name
-                                            color: crumb.current ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                                            color: crumb.current ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                                             font: Tokens.font.body.small
                                         }
                                     }
@@ -534,7 +535,7 @@ Item {
             Layout.fillHeight: true
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
             clip: true
 
             Loader {
@@ -564,13 +565,13 @@ Item {
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: "folder_open"
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         fontStyle: Tokens.font.icon.large
                     }
 
                     StyledText {
                         text: Tr.tr("This folder is empty")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.body.small
                     }
                 }
@@ -634,10 +635,10 @@ Item {
                     implicitHeight: entryLayout.implicitHeight + Tokens.padding.small * 2
 
                     radius: Tokens.rounding.medium
-                    color: selected ? Colours.palette.m3secondaryContainer : "transparent"
+                    color: selected ? Colours.palette.secondaryContainer : "transparent"
 
                     StateLayer {
-                        color: entry.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                        color: entry.selected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                         disabled: root.navigating || !entry.valid
 
                         onClicked: {
@@ -669,14 +670,14 @@ Item {
 
                         MaterialIcon {
                             text: entry.icon
-                            color: entry.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: entry.selected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.small
                         }
 
                         StyledText {
                             Layout.fillWidth: true
                             text: entry.entryName
-                            color: entry.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                            color: entry.selected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                             font: Tokens.font.body.small
                             elide: Text.ElideMiddle
                         }
@@ -685,14 +686,14 @@ Item {
                         StyledText {
                             visible: text !== ""
                             text: entry.details
-                            color: entry.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: entry.selected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                             font: Tokens.font.body.small
                         }
 
                         MaterialIcon {
                             visible: entry.entryIsDir
                             text: "chevron_right"
-                            color: entry.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: entry.selected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.small
                         }
                     }
@@ -707,7 +708,7 @@ Item {
             implicitHeight: fileLayout.implicitHeight + Tokens.padding.medium * 2
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
 
             StyledRect {
                 anchors.top: parent.top
@@ -715,7 +716,7 @@ Item {
                 anchors.left: parent.left
                 width: parent.width * (root.downloadingHere ? KdeConnect.downloadProgress : 0)
 
-                color: Colours.palette.m3primaryContainer
+                color: Colours.palette.primaryContainer
                 opacity: root.downloadingHere ? 0.65 : 0
             }
 
@@ -731,7 +732,7 @@ Item {
                     implicitHeight: fileIcon.implicitHeight + Tokens.padding.small * 2
 
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     MaterialIcon {
                         id: fileIcon
@@ -744,7 +745,7 @@ Item {
                                 return root.downloadStatusIcon;
                             return root.selectedIcon || "draft";
                         }
-                        color: Colours.palette.m3onSecondaryContainer
+                        color: Colours.palette.onSecondaryContainer
                         fontStyle: Tokens.font.icon.small
                     }
                 }
@@ -765,7 +766,7 @@ Item {
                         visible: text !== ""
                         // TRANSLATORS: %1 = download progress percentage
                         text: root.downloadingHere ? Tr.tr("Downloading… %1%").arg(Math.round(KdeConnect.downloadProgress * 100)) : root.downloadStatus
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.small
                         elide: Text.ElideMiddle
                     }

@@ -6,6 +6,7 @@ import Quickshell.Bluetooth
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.State
 import qs.components
 import qs.services
@@ -51,7 +52,7 @@ RowLayout {
                 shown: root.battery.isLaptopBattery,
                 icon: Icons.getBatteryIcon(root.battery.percentage, root.charging),
                 text: Strings.percentOne(root.battery.percentage),
-                colour: root.battery.percentage < 0.2 && !root.charging ? Colours.palette.m3error : root.charging ? Colours.palette.m3tertiary : undefined
+                colour: root.battery.percentage < 0.2 && !root.charging ? Colours.palette.error : root.charging ? Colours.palette.tertiary : undefined
             };
         case "network":
             return {
@@ -81,7 +82,7 @@ RowLayout {
                 shown: !!Audio.source,
                 icon: Audio.sourceMuted ? "mic_off" : "mic",
                 text: Audio.sourceMuted ? Tr.tr("Mic muted") : Tr.tr("Mic on"),
-                colour: Audio.sourceMuted ? Colours.palette.m3error : undefined
+                colour: Audio.sourceMuted ? Colours.palette.error : undefined
             };
         case "vpn":
             return {
@@ -95,7 +96,7 @@ RowLayout {
                 icon: Hypr.capsLock ? "keyboard_capslock_badge" : "keyboard",
                 // TRANSLATORS: %1 = short keyboard layout name, e.g. "US"
                 text: Hypr.capsLock ? Tr.tr("%1 · Caps").arg(Hypr.kbLayout.toUpperCase()) : Hypr.kbLayout.toUpperCase(),
-                colour: Hypr.capsLock ? Colours.palette.m3tertiary : undefined
+                colour: Hypr.capsLock ? Colours.palette.tertiary : undefined
             };
         case "notifs":
             {
@@ -148,7 +149,7 @@ RowLayout {
             visible: info.shown
             icon: info.icon ?? ""
             text: info.text ?? ""
-            iconColour: info.colour ?? Colours.palette.m3primary
+            iconColour: info.colour ?? Colours.palette.primary
         }
     }
 
@@ -157,12 +158,12 @@ RowLayout {
 
         property string icon
         property string text
-        property color iconColour: Colours.palette.m3primary
+        property color iconColour: Colours.palette.primary
 
         implicitWidth: chipRow.implicitWidth + Tokens.padding.large * 2 * root.uiScale
         implicitHeight: chipRow.implicitHeight + Tokens.padding.small * 2 * root.uiScale
         radius: Tokens.rounding.full
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
 
         RowLayout {
             id: chipRow
@@ -181,7 +182,7 @@ RowLayout {
                 Layout.maximumWidth: 220 * root.uiScale
                 animate: true
                 text: chip.text
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.builders.large.scale(root.uiScale).weight(Font.DemiBold).build()
                 elide: Text.ElideRight
             }

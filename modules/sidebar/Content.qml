@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.notifpopout as NotifPopout
@@ -22,7 +23,7 @@ Item {
             Layout.fillHeight: true
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainerLow
+            color: Colours.tPalette.surfaceContainerLow
 
             // The tabs that are turned on (the notification dock always is), as tabs of one card
             // (see services/SidebarTabs.qml, modules/notifpopout/Content.qml, shared with the
@@ -43,7 +44,7 @@ Item {
             Layout.fillWidth: true
             implicitHeight: 1
 
-            color: Colours.tPalette.m3outlineVariant
+            color: Colours.tPalette.outlineVariant
         }
     }
 }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -172,9 +173,9 @@ WidgetCard {
 
     function levelColour(level: int): color {
         if (level <= 0)
-            return Qt.alpha(Colours.palette.m3outlineVariant, 0.35);
+            return Qt.alpha(Colours.palette.outlineVariant, 0.35);
 
-        return Qt.alpha(Colours.palette.m3primary, 0.3 + 0.175 * Math.min(4, level));
+        return Qt.alpha(Colours.palette.primary, 0.3 + 0.175 * Math.min(4, level));
     }
 
     // A count as it is usually written: 1234 reads as 1.2k, and an em dash until there is one to show
@@ -217,7 +218,7 @@ WidgetCard {
         visible: gh.message !== ""
         wrapMode: Text.Wrap
         text: gh.message
-        color: gh.error !== "" ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+        color: gh.error !== "" ? Colours.palette.error : Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
@@ -237,7 +238,7 @@ WidgetCard {
                 required property int index
 
                 border.width: gh.hovered === index ? 1 : 0
-                border.color: Colours.palette.m3primary
+                border.color: Colours.palette.primary
 
                 x: index * (parent.cell + gh.gap)
                 y: 0
@@ -278,7 +279,7 @@ WidgetCard {
                 Layout.preferredHeight: width
                 implicitHeight: 10
                 border.width: gh.hovered === index ? 1 : 0
-                border.color: Colours.palette.m3primary
+                border.color: Colours.palette.primary
                 radius: Math.min(Tokens.rounding.medium, 4)
                 color: gh.levelColour(modelData.level)
 
@@ -317,7 +318,7 @@ WidgetCard {
             ctx.lineWidth = 2;
             ctx.lineJoin = "round";
             ctx.lineCap = "round";
-            ctx.strokeStyle = Colours.palette.m3primary;
+            ctx.strokeStyle = Colours.palette.primary;
             gh.shown.forEach((day, i) => {
                 const x = i * step;
                 const y = bottom - (day.count / gh.peak) * (bottom - top);
@@ -330,7 +331,7 @@ WidgetCard {
 
             // A dot on today, so the end of the line is obvious
             const last = gh.shown[gh.shown.length - 1];
-            ctx.fillStyle = Colours.palette.m3primary;
+            ctx.fillStyle = Colours.palette.primary;
             ctx.beginPath();
             ctx.arc(width, bottom - (last.count / gh.peak) * (bottom - top), 3, 0, Math.PI * 2);
             ctx.fill();
@@ -383,7 +384,7 @@ WidgetCard {
                     // Today, outlined so the end of the week is obvious, and the square under the pointer the
                     // same way the other square views mark it
                     border.width: index === gh.shown.length - 1 || gh.hovered === index ? 1 : 0
-                    border.color: Colours.palette.m3primary
+                    border.color: Colours.palette.primary
 
                     // The "today" figure below reads this day while it is hovered
                     HoverHandler {
@@ -420,7 +421,7 @@ WidgetCard {
                 ctx.lineWidth = 2;
                 ctx.lineJoin = "round";
                 ctx.lineCap = "round";
-                ctx.strokeStyle = Colours.palette.m3primary;
+                ctx.strokeStyle = Colours.palette.primary;
                 days.forEach((day, i) => {
                     if (i === 0)
                         ctx.moveTo(pad, yFor(day.count));
@@ -429,7 +430,7 @@ WidgetCard {
                 });
                 ctx.stroke();
 
-                ctx.fillStyle = Colours.palette.m3primary;
+                ctx.fillStyle = Colours.palette.primary;
                 ctx.beginPath();
                 ctx.arc(width - pad, yFor(days[days.length - 1].count), pad, 0, Math.PI * 2);
                 ctx.fill();
@@ -464,7 +465,7 @@ WidgetCard {
 
         Figure {
             icon: "local_fire_department"
-            iconColour: gh.currentStreak > 0 ? Colours.palette.m3tertiary : Colours.palette.m3outline
+            iconColour: gh.currentStreak > 0 ? Colours.palette.tertiary : Colours.palette.outline
             value: String(gh.currentStreak)
             label: Tr.tr("streak")
         }
@@ -525,7 +526,7 @@ WidgetCard {
             horizontalAlignment: Text.AlignRight
             elide: Text.ElideRight
             text: gh.hoveredDay ? gh.hoveredDay.date + " · " + (gh.hoveredDay.count === 1 ? Tr.tr("1 commit") : Tr.tr("%1 commits").arg(gh.hoveredDay.count)) : gh.monthView ? Tr.tr("%1 in 30 days").arg(total) : Tr.tr("%1 this week").arg(total)
-            color: gh.hoveredDay ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+            color: gh.hoveredDay ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }
@@ -596,7 +597,7 @@ WidgetCard {
                 y: Math.max(0, yearGrid.gridTop - yearGrid.labelHeight)
                 visible: first !== null && (previous === null ? first.getDate() <= 7 : first.getMonth() !== previous.getMonth()) && index < yearGrid.cols - 2
                 text: first ? Qt.locale().monthName(first.getMonth(), Locale.ShortFormat) : ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -625,7 +626,7 @@ WidgetCard {
                     radius: Math.min(Tokens.rounding.small, yearGrid.cell / 3)
                     color: gh.levelColour(modelData.level)
                     border.width: today || gh.yearHovered === modelData ? 1 : 0
-                    border.color: Colours.palette.m3primary
+                    border.color: Colours.palette.primary
                 }
             }
         }
@@ -655,20 +656,20 @@ WidgetCard {
 
         MaterialIcon {
             text: "calendar_view_month"
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.small
         }
 
         StyledText {
             Layout.rightMargin: Tokens.spacing.medium
             text: gh.user
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.builders.small.weight(Font.DemiBold).build()
         }
 
         StyledText {
             text: Tr.tr("Less")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
 
@@ -687,7 +688,7 @@ WidgetCard {
 
         StyledText {
             text: Tr.tr("More")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
 
@@ -698,7 +699,7 @@ WidgetCard {
             horizontalAlignment: Text.AlignRight
             elide: Text.ElideRight
             text: gh.yearHovered ? Qt.formatDate(new Date(`${gh.yearHovered.date}T00:00:00`), "ddd d MMM yyyy") + " · " + (gh.yearHovered.count === 1 ? Tr.tr("1 contribution") : Tr.tr("%1 contributions").arg(gh.yearHovered.count)) : Tr.tr("%1 in the past year").arg(total.toLocaleString(Qt.locale(), "f", 0))
-            color: gh.yearHovered ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+            color: gh.yearHovered ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }
@@ -725,7 +726,7 @@ WidgetCard {
 
                     StyledText {
                         text: gh.streaks.current.toLocaleString(Qt.locale(), "f", 0)
-                        color: gh.streaks.current > 0 ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                        color: gh.streaks.current > 0 ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                         font: Tokens.font.headline.builders.medium.weight(Font.Bold).build()
                     }
 
@@ -734,7 +735,7 @@ WidgetCard {
                         Layout.alignment: Qt.AlignVCenter
                         text: "local_fire_department"
                         fill: gh.streaks.current > 0 ? 1 : 0
-                        color: gh.streaks.current > 0 ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                        color: gh.streaks.current > 0 ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.large
                     }
                 }
@@ -742,7 +743,7 @@ WidgetCard {
                 StyledText {
                     Layout.topMargin: -Tokens.spacing.extraSmall
                     text: Tr.tr("day streak")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }
@@ -784,7 +785,7 @@ WidgetCard {
                             radius: Tokens.rounding.full
                             color: gh.levelColour(modelData.level)
                             border.width: index === 6 ? 1 : 0
-                            border.color: Colours.palette.m3primary
+                            border.color: Colours.palette.primary
                         }
                     }
                 }
@@ -804,14 +805,14 @@ WidgetCard {
         StyledText {
             Layout.alignment: Qt.AlignBaseline
             text: streakStat.label
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
 
         StyledText {
             Layout.alignment: Qt.AlignBaseline
             text: streakStat.value
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.title.small
         }
     }
@@ -827,7 +828,7 @@ WidgetCard {
         id: figure
 
         property string icon
-        property color iconColour: Colours.palette.m3primary
+        property color iconColour: Colours.palette.primary
         property string value
         property string label
 
@@ -845,14 +846,14 @@ WidgetCard {
 
             StyledText {
                 text: figure.value
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
             }
         }
 
         StyledText {
             text: figure.label
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }
@@ -870,13 +871,13 @@ WidgetCard {
 
         MaterialIcon {
             text: stat.icon
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.small
         }
 
         StyledText {
             text: stat.value
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.medium
         }
     }

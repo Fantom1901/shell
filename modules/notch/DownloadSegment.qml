@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -83,8 +84,8 @@ Item {
             strokeWidth: Math.max(3, Math.round(width / 12))
             // A quarter arc to turn while there is nothing to fill in proportion
             value: root.known ? root.progress : 0.25
-            fgColour: Colours.palette.m3primary
-            bgColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+            fgColour: Colours.palette.primary
+            bgColour: Qt.alpha(Colours.palette.outlineVariant, 0.6)
 
             RotationAnimator on rotation {
                 // Only spin while something is downloading: a running animator redraws the window every frame
@@ -111,7 +112,7 @@ Item {
             width: ring.width - ring.strokeWidth * 3
             horizontalAlignment: Text.AlignHCenter
             text: Math.round(root.progress * 100)
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.large
             fontSizeMode: Text.Fit
             minimumPixelSize: 8
@@ -122,7 +123,7 @@ Item {
 
             visible: !root.known
             text: root.steam ? "sports_esports" : "download"
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.small
         }
 
@@ -134,7 +135,7 @@ Item {
             implicitWidth: Math.max(implicitHeight, othersText.implicitWidth + Tokens.padding.small)
             implicitHeight: othersText.implicitHeight + Tokens.padding.extraSmall / 2
             radius: Tokens.rounding.full
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
 
             StyledText {
                 id: othersText
@@ -142,7 +143,7 @@ Item {
                 anchors.centerIn: parent
 
                 text: "+" + root.others
-                color: Colours.palette.m3onPrimary
+                color: Colours.palette.onPrimary
                 font: Tokens.font.label.small
             }
         }
@@ -182,7 +183,7 @@ Item {
                 StyledText {
                     Layout.maximumWidth: root.nameWidth
                     text: root.name
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.large
                     elide: Text.ElideRight
                 }
@@ -191,7 +192,7 @@ Item {
                     Layout.maximumWidth: root.nameWidth
                     visible: text !== ""
                     text: root.status
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                     elide: Text.ElideRight
                 }

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Components
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -38,8 +39,8 @@ Item {
             anchors.fill: parent
             singleRow: true
             values: root.levels
-            primaryColor: Colours.palette.m3primary
-            secondaryColor: Colours.palette.m3tertiary
+            primaryColor: Colours.palette.primary
+            secondaryColor: Colours.palette.tertiary
             rounding: Tokens.rounding.small
             spacing: root.barCount > 1 ? Math.max(1, stage.width / root.barCount * 0.3) : 0
             animationDuration: Tokens.anim.durations.normal
@@ -58,7 +59,7 @@ Item {
         anchors.right: parent.right
         anchors.top: stage.bottom
         height: 1
-        color: Qt.alpha(Colours.palette.m3outlineVariant, 0.8)
+        color: Qt.alpha(Colours.palette.outlineVariant, 0.8)
     }
 
     // The reflection: the bars again, upside down, fading out as they go down into the floor

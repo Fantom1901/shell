@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.utils
 
 // The user's calendar events, for the dashboard's month grid and the event widgets on the
@@ -178,10 +179,10 @@ Singleton {
     // scheme's, so the three always read as three, in a lighter or deeper shade to suit the mode
     function kindColour(kind: string): color {
         if (kind === "regular")
-            return Colours.palette.m3outline;
+            return Colours.palette.outline;
         if (kind === "rare")
-            return Colours.light ? "#1e8e3e" : "#81c995";
-        return Colours.light ? "#1a73e8" : "#8ab4f8";
+            return (Colours.mode === Colours.Light) ? "#1e8e3e" : "#81c995";
+        return (Colours.mode === Colours.Light) ? "#1a73e8" : "#8ab4f8";
     }
 
     // Sets the kind every event in a calendar counts as, or "auto" to sort them one by one again

@@ -17,23 +17,32 @@ using Qt::StringLiterals::operator""_s;
 
 Q_LOGGING_CATEGORY(lcHypr, "caelestia.services.hypr", QtInfoMsg)
 
-// Unlike hyprctl's keyword command, Lua declarations need string values quoted
-QString luaValue(const QVariant& value) {
-    if (value.metaType().id() != QMetaType::QString) {
+QString toLua(const QVariant& value) {
+    switch (value.typeId()) {
+    case QMetaType::Bool:
+        return value.toBool() ? u"true"_s : u"false"_s;
+    case QMetaType::Int:
+    case QMetaType::LongLong:
+    case QMetaType::Double:
         return value.toString();
+    case QMetaType::QVariantMap: {
+        QStringList fields;
+        const auto map = value.toMap();
+        for (auto it = map.constBegin(); it != map.constEnd(); ++it)
+            fields << it.key() + u" = "_s + toLua(it.value());
+        return u"{ "_s + fields.join(u", "_s) + u" }"_s;
     }
-
-    auto str = value.toString();
-    str.replace(u'\\', u"\\\\"_s);
-    str.replace(u'"', u"\\\""_s);
-    return u"\""_s + str + u"\""_s;
+    default: {
+        auto str = value.toString();
+        str.replace(u'\\', u"\\\\"_s).replace(u'"', u"\\\""_s);
+        return u'"' + str + u'"';
+    }
+    }
 }
 
 } // namespace
 
 namespace caelestia::shell::services::hypr {
-
-using Qt::StringLiterals::operator""_s;
 
 HyprExtras::HyprExtras(QObject* parent)
     : QObject(parent)
@@ -71,7 +80,7 @@ HyprExtras::HyprExtras(QObject* parent)
     m_socket->connectToServer(m_eventSocket, QLocalSocket::ReadOnly);
 }
 
-QVariantHash HyprExtras::options() const {
+QVariantMap HyprExtras::options() const {
     return m_options;
 }
 
@@ -126,7 +135,7 @@ void HyprExtras::batchRequest(const QStringList& requests, const QJSValue& callb
     });
 }
 
-void HyprExtras::applyOptions(const QVariantHash& options) {
+void HyprExtras::applyOptions(const QVariantMap& options) {
     if (options.isEmpty())
         return;
 
@@ -135,7 +144,7 @@ void HyprExtras::applyOptions(const QVariantHash& options) {
     request += u"[[BATCH]]"_s;
     for (auto it = options.constBegin(); it != options.constEnd(); ++it) {
         const auto parts = it.key().split(u':');
-        request += u"eval hl.config({ "_s + parts.join(u" = { "_s) + u" = "_s + luaValue(it.value()) +
+        request += u"eval hl.config({ "_s + parts.join(u" = { "_s) + u" = "_s + toLua(it.value()) +
                    u" }"_s.repeated(parts.size() - 1) + u" });"_s;
     }
 
@@ -145,6 +154,25 @@ void HyprExtras::applyOptions(const QVariantHash& options) {
         else
             qCWarning(lcHypr) << "applyOptions: request error" << QString::fromUtf8(res);
     });
+}
+
+void HyprExtras::registerLayerRule(const QVariantMap& rule) {
+    if (rule.isEmpty())
+        return;
+
+    const auto lua = u"hl.layer_rule("_s + toLua(rule) + u')';
+    if (m_layerRules.contains(lua))
+        return;
+
+    m_layerRules << lua;
+    message(u"eval "_s + lua);
+}
+
+void HyprExtras::applyLayerRules() {
+    if (m_layerRules.isEmpty())
+        return;
+
+    message(u"eval "_s + m_layerRules.join(u'\n'));
 }
 
 void HyprExtras::refreshOptions() {
@@ -212,10 +240,12 @@ void HyprExtras::readEvent() {
 }
 
 void HyprExtras::handleEvent(const QString& event) {
-    if (event == u"configreloaded")
+    if (event == u"configreloaded") {
+        applyLayerRules();
         refreshOptions();
-    else if (event == u"activelayout")
+    } else if (event == u"activelayout") {
         refreshDevices();
+    }
 }
 
 void HyprExtras::makeSingleRequestJson(

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -20,7 +21,7 @@ GridLayout {
     property int alignment: Qt.AlignLeft
     // The minutes and colon in the accent colour; off, everything is one colour
     property bool accent: true
-    readonly property color minuteColour: accent ? Colours.palette.m3primary : Colours.palette.m3onSurface
+    readonly property color minuteColour: accent ? Colours.palette.primary : Colours.palette.onSurface
 
     readonly property font digitFont: Tokens.font.headline.builders.large.scale(root.fontScale).weight(Font.DemiBold).width(30).build()
 
@@ -33,7 +34,7 @@ GridLayout {
 
         Layout.alignment: root.stacked ? root.alignment : Qt.AlignVCenter
         text: Time.hourStr
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: root.digitFont
     }
 

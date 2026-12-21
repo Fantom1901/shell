@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.services
 import qs.utils
@@ -62,6 +63,9 @@ Searcher {
                 else if (command[0] === "qrscan" && GlobalConfig.plugins.qrScan.action === QrScanAction.Open)
                     extra = ["open"];
                 Quickshell.execDetached(["bash", `${Quickshell.shellDir}/assets/${command[0]}.sh`, ...extra]);
+            } else if (command[0] === "ipc" && command.length > 2) {
+                list.screenState.launcher = false;
+                InternalIpc.call(command[1], command[2], command.slice(3));
             } else {
                 list.screenState.launcher = false;
                 if (!SessionManager.exec(command))

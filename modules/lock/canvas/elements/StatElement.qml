@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -60,14 +61,14 @@ ColumnLayout {
 
     MaterialIcon {
         text: root.reading.icon
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         fontStyle: Tokens.font.icon.builders.large.scale(root.s).build()
     }
 
     StyledText {
         Layout.topMargin: Tokens.spacing.medium * root.s
         text: root.reading.value
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.headline.builders.medium.scale(root.s).weight(Font.DemiBold).build()
     }
 
@@ -76,7 +77,7 @@ ColumnLayout {
     StyledText {
         Layout.maximumWidth: 140 * root.s
         text: root.reading.label
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.builders.large.scale(root.s).build()
         elide: Text.ElideRight
     }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -54,8 +55,8 @@ WidgetCard {
                     strokeWidth: Tokens.padding.small
                     // Full while idle, so the ring reads as "this much" rather than as empty
                     value: CountdownTimer.active ? 1 - CountdownTimer.progress : 1
-                    fgColour: CountdownTimer.finished ? Colours.palette.m3error : CountdownTimer.running ? Colours.palette.m3primary : Colours.palette.m3secondary
-                    bgColour: Colours.palette.m3surfaceContainerHighest
+                    fgColour: CountdownTimer.finished ? Colours.palette.error : CountdownTimer.running ? Colours.palette.primary : Colours.palette.secondary
+                    bgColour: Colours.palette.surfaceContainerHighest
                     // A gentle wave while it counts down, which is the shell's way of saying "live"
                     wavy: CountdownTimer.running && PowerSaving.animations
                 }
@@ -67,7 +68,7 @@ WidgetCard {
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: CountdownTimer.finished ? "0:00" : CountdownTimer.active ? CountdownTimer.display : CountdownTimer.durationDisplay
-                        color: CountdownTimer.finished ? Colours.palette.m3error : Colours.palette.m3onSurface
+                        color: CountdownTimer.finished ? Colours.palette.error : Colours.palette.onSurface
                         font: Tokens.font.clock.size(Math.round(Tokens.font.headline.medium.pointSize * (CountdownTimer.remaining >= 3600 ? 0.75 : 1))).weight(Font.DemiBold).build()
                     }
 
@@ -82,7 +83,7 @@ WidgetCard {
                                 return Tr.tr("Paused");
                             return Tr.tr("Timer");
                         }
-                        color: CountdownTimer.finished ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                        color: CountdownTimer.finished ? Colours.palette.error : Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
                 }
@@ -159,13 +160,13 @@ WidgetCard {
                     MaterialIcon {
                         text: "timer"
                         fill: Stopwatch.running ? 1 : 0
-                        color: Stopwatch.running ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                        color: Stopwatch.running ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.small
                     }
 
                     StyledText {
                         text: Stopwatch.running ? Tr.tr("Running") : Stopwatch.active ? Tr.tr("Paused") : Tr.tr("Stopwatch")
-                        color: Stopwatch.running ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                        color: Stopwatch.running ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
                     }
                 }
@@ -178,7 +179,7 @@ WidgetCard {
                     fontSizeMode: Text.HorizontalFit
                     minimumPointSize: Tokens.font.label.small.pointSize
                     text: PowerSaving.animations ? Stopwatch.display : Stopwatch.shortDisplay
-                    color: Stopwatch.running ? Colours.palette.m3onSurface : Stopwatch.active ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3onSurfaceVariant
+                    color: Stopwatch.running ? Colours.palette.onSurface : Stopwatch.active ? Colours.palette.onSurfaceVariant : Colours.palette.onSurfaceVariant
                     font: Tokens.font.clock.size(Math.round(Tokens.font.headline.medium.pointSize * 1.3)).weight(Font.DemiBold).build()
                 }
 
@@ -212,7 +213,7 @@ WidgetCard {
                 Layout.preferredWidth: lapsCol.implicitWidth + Tokens.padding.small * 2
                 Layout.minimumWidth: parent.width * 0.38
                 radius: Tokens.rounding.medium
-                color: Colours.palette.m3surfaceContainerHigh
+                color: Colours.palette.surfaceContainerHigh
 
                 ColumnLayout {
                     id: lapsCol
@@ -233,14 +234,14 @@ WidgetCard {
 
                             required property var modelData
 
-                            readonly property color tint: lapRow.modelData.index === Stopwatch.fastestLap ? Colours.palette.m3primary : lapRow.modelData.index === Stopwatch.slowestLap ? Colours.palette.m3error : Colours.palette.m3onSurface
+                            readonly property color tint: lapRow.modelData.index === Stopwatch.fastestLap ? Colours.palette.primary : lapRow.modelData.index === Stopwatch.slowestLap ? Colours.palette.error : Colours.palette.onSurface
 
                             Layout.fillWidth: true
                             spacing: Tokens.spacing.small
 
                             StyledText {
                                 text: Tr.tr("Lap %1").arg(lapRow.modelData.index)
-                                color: Colours.palette.m3onSurfaceVariant
+                                color: Colours.palette.onSurfaceVariant
                                 font: Tokens.font.label.small
                             }
 
@@ -259,7 +260,7 @@ WidgetCard {
                     anchors.centerIn: parent
                     visible: Stopwatch.laps.length === 0
                     text: Tr.tr("No laps yet")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -281,13 +282,13 @@ WidgetCard {
                 Layout.fillHeight: true
                 Layout.preferredWidth: height
                 radius: Tokens.rounding.full
-                color: Alarms.ringing ? Colours.palette.m3errorContainer : root.alarm?.enabled ? Colours.palette.m3tertiaryContainer : Colours.palette.m3surfaceContainerHigh
+                color: Alarms.ringing ? Colours.palette.errorContainer : root.alarm?.enabled ? Colours.palette.tertiaryContainer : Colours.palette.surfaceContainerHigh
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: !root.alarm ? "alarm_add" : Alarms.ringing ? "alarm_on" : root.alarm.enabled ? "alarm" : "alarm_off"
                     fill: root.alarm?.enabled ? 1 : 0
-                    color: Alarms.ringing ? Colours.palette.m3onErrorContainer : root.alarm?.enabled ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurfaceVariant
+                    color: Alarms.ringing ? Colours.palette.onErrorContainer : root.alarm?.enabled ? Colours.palette.onTertiaryContainer : Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.large
                 }
             }
@@ -301,7 +302,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: root.alarm ? Alarms.timeText(root.alarm) : Tr.tr("No alarms")
-                    color: root.alarm?.enabled || !root.alarm ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                    color: root.alarm?.enabled || !root.alarm ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                     font: root.alarm ? Tokens.font.clock.size(Tokens.font.headline.medium.pointSize).weight(Font.DemiBold).build() : Tokens.font.title.medium
                 }
 
@@ -316,7 +317,7 @@ WidgetCard {
                         const when = root.alarm.enabled ? Alarms.untilText(root.alarm.nextAt, Time.minutes) : Tr.tr("Off");
                         return root.alarm.label ? `${when} · ${root.alarm.label}` : when;
                     }
-                    color: Alarms.ringing ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    color: Alarms.ringing ? Colours.palette.error : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }

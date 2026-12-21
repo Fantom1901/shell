@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.effects
@@ -36,8 +37,8 @@ Item {
     property bool current: false
     // Centred rather than left-aligned, for the places that centre their lines.
     property bool center: false
-    property color dim: Colours.palette.m3outline
-    property color lit: Colours.palette.m3primary
+    property color dim: Colours.palette.outline
+    property color lit: Colours.palette.primary
     // A soft halo around the line while it is being sung; 0 for the lines that are only context.
     property real glow: 0
     // An outline round the text, for lyrics drawn straight on the wallpaper (DesktopLyrics.qml)

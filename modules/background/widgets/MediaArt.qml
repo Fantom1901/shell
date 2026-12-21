@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -35,13 +36,13 @@ Item {
     ClipRect {
         anchors.fill: parent
         radius: root.radius
-        color: Colours.palette.m3surfaceContainerHigh
+        color: Colours.palette.surfaceContainerHigh
 
         MaterialIcon {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: root.source.available ? -Tokens.spacing.extraLarge : -Tokens.spacing.large
             text: "album"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.4).build()
         }
 
@@ -61,15 +62,15 @@ Item {
             gradient: Gradient {
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3surface, 0)
+                    color: Qt.alpha(Colours.palette.surface, 0)
                 }
                 GradientStop {
                     position: 0.45
-                    color: Qt.alpha(Colours.palette.m3surface, 0.72)
+                    color: Qt.alpha(Colours.palette.surface, 0.72)
                 }
                 GradientStop {
                     position: 1
-                    color: Qt.alpha(Colours.palette.m3surface, 0.94)
+                    color: Qt.alpha(Colours.palette.surface, 0.94)
                 }
             }
         }
@@ -81,7 +82,7 @@ Item {
             visible: root.source.available
             width: parent.width * artSeek.shown
             height: 3
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
         }
     }
 
@@ -97,7 +98,7 @@ Item {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: root.source.available ? (root.source.title || Tr.tr("Unknown title")) : Tr.tr("Nothing playing")
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
         }
 
@@ -105,7 +106,7 @@ Item {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: root.source.available ? (root.source.artist || Tr.tr("Unknown artist")) : Tr.tr("Play something in any app")
-            color: root.source.available ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3onSurfaceVariant
+            color: root.source.available ? Colours.palette.onSurfaceVariant : Colours.palette.onSurfaceVariant
             font: root.source.available ? Tokens.font.label.medium : Tokens.font.label.small
         }
 
@@ -122,14 +123,14 @@ Item {
                 readonly property real at: artSeek.preview >= 0 ? artSeek.preview * root.source.length : root.source.position
 
                 text: root.source.length > 0 && root.source.length < 2147483647 ? `${root.timeStr(at)} / ${root.timeStr(root.source.length)}` : root.timeStr(at)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 
             IconButton {
                 icon: "skip_previous"
                 type: IconButton.Text
-                inactiveOnColour: Colours.palette.m3onSurface
+                inactiveOnColour: Colours.palette.onSurface
                 disabled: !root.source.canGoPrevious
                 onClicked: root.source.previous()
             }
@@ -143,7 +144,7 @@ Item {
             IconButton {
                 icon: "skip_next"
                 type: IconButton.Text
-                inactiveOnColour: Colours.palette.m3onSurface
+                inactiveOnColour: Colours.palette.onSurface
                 disabled: !root.source.canGoNext
                 onClicked: root.source.next()
             }

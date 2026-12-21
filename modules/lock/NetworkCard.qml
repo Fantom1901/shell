@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -24,7 +25,7 @@ StyledRect {
 
     implicitHeight: row.implicitHeight + Tokens.padding.large * 2
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     clip: true
 
     RowLayout {
@@ -36,7 +37,7 @@ StyledRect {
 
         MaterialIcon {
             text: root.hasEthernet ? "cable" : root.hasWifi ? Icons.getNetworkIcon(root.strength) : "wifi_off"
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.large
         }
 
@@ -49,7 +50,7 @@ StyledRect {
                 Layout.alignment: Qt.AlignHCenter
                 horizontalAlignment: Text.AlignHCenter
                 text: root.title
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
                 elide: Text.ElideRight
             }
@@ -59,7 +60,7 @@ StyledRect {
                 Layout.alignment: Qt.AlignHCenter
                 horizontalAlignment: Text.AlignHCenter
                 text: root.hasWifi ? Tr.tr("%1% signal").arg(root.strength) : root.hasEthernet ? Tr.tr("Connected") : root.title
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
                 elide: Text.ElideRight
             }

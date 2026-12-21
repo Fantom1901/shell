@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -42,8 +43,8 @@ Item {
                 value: root.progress
                 strokeWidth: 3
                 spacing: Tokens.spacing.small
-                fgColour: Colours.palette.m3primary
-                bgColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+                fgColour: Colours.palette.primary
+                bgColour: Qt.alpha(Colours.palette.outlineVariant, 0.6)
             }
 
             Item {
@@ -78,7 +79,7 @@ Item {
                     ClipRect {
                         anchors.fill: parent
                         radius: width / 2
-                        color: Colours.palette.m3surfaceContainerHigh
+                        color: Colours.palette.surfaceContainerHigh
 
                         Image {
                             anchors.fill: parent
@@ -102,7 +103,7 @@ Item {
                             radius: width / 2
                             color: "transparent"
                             border.width: 1
-                            border.color: Qt.alpha(Colours.palette.m3surface, 0.28)
+                            border.color: Qt.alpha(Colours.palette.surface, 0.28)
                         }
                     }
 
@@ -115,7 +116,7 @@ Item {
 
                             GradientStop {
                                 position: 0
-                                color: Qt.alpha(Colours.palette.m3onSurface, 0.1)
+                                color: Qt.alpha(Colours.palette.onSurface, 0.1)
                             }
                             GradientStop {
                                 position: 0.5
@@ -123,7 +124,7 @@ Item {
                             }
                             GradientStop {
                                 position: 1
-                                color: Qt.alpha(Colours.palette.m3shadow, 0.18)
+                                color: Qt.alpha("black", 0.18)
                             }
                         }
                     }
@@ -134,7 +135,7 @@ Item {
                     radius: width / 2
                     color: "transparent"
                     border.width: 1
-                    border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+                    border.color: Qt.alpha(Colours.palette.outlineVariant, 0.6)
                 }
 
                 // The label: a ring of the card's own surface, as if the middle were punched through, with
@@ -144,9 +145,9 @@ Item {
                     width: Math.round(record.width * 0.38)
                     height: width
                     radius: width / 2
-                    color: Colours.palette.m3surface
+                    color: Colours.palette.surface
                     border.width: 1
-                    border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+                    border.color: Qt.alpha(Colours.palette.outlineVariant, 0.6)
 
                     StyledRect {
                         id: label
@@ -155,19 +156,19 @@ Item {
                         width: parent.width - Tokens.padding.small * 2
                         height: width
                         radius: width / 2
-                        color: root.source.available ? Colours.palette.m3primary : Colours.palette.m3surfaceContainerHigh
+                        color: root.source.available ? Colours.palette.primary : Colours.palette.surfaceContainerHigh
 
                         MaterialIcon {
                             anchors.centerIn: parent
                             text: !root.source.available ? "album" : root.source.isPlaying ? "pause" : "play_arrow"
-                            color: root.source.available ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                            color: root.source.available ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                             fill: 1
                             fontStyle: Tokens.font.icon.large
                         }
 
                         StateLayer {
                             radius: width / 2
-                            color: Colours.palette.m3onPrimary
+                            color: Colours.palette.onPrimary
                             disabled: !root.source.available || !root.source.canTogglePlaying
                             onClicked: root.source.togglePlaying()
                         }
@@ -206,7 +207,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
                 text: root.source.available ? (root.source.title || Tr.tr("Unknown title")) : Tr.tr("Nothing playing")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -215,7 +216,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
                 text: root.source.available ? (root.source.artist || Tr.tr("Unknown artist")) : Tr.tr("Play something in any app")
-                color: root.source.available ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3onSurfaceVariant
+                color: root.source.available ? Colours.palette.onSurfaceVariant : Colours.palette.onSurfaceVariant
                 font: root.source.available ? Tokens.font.label.medium : Tokens.font.label.small
             }
         }

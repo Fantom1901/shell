@@ -197,7 +197,9 @@ family) and Fedora 45 or newer, running Hyprland on Wayland, and the flake kept 
 
 ### Building the shell alone
 
-The dotfiles installer's `install-deps.sh` installs everything the build needs. With those in place:
+The dotfiles installer's `install-deps.sh` installs everything the build needs, including
+[caelestia-lib](https://github.com/cykler-caelestia/lib), the C++ library the shell and the CLI are
+built on. Build and install that first if you are setting things up by hand. With those in place:
 
 ```sh
 git clone https://github.com/cykler-caelestia/shell.git cykler-caelestia

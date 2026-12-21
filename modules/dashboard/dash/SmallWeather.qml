@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -23,7 +24,7 @@ Item {
         y: root.tall ? (root.height - icon.implicitHeight - info.implicitHeight - root.gap) / 2 : (root.height - height) / 2
         animate: true
         text: Weather.icon
-        color: Colours.palette.m3secondary
+        color: Colours.palette.secondary
         fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.6).build()
     }
 
@@ -38,7 +39,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             animate: true
             text: Weather.temp
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: Tokens.font.headline.builders.medium.width(110).weight(Font.DemiBold).build()
         }
 

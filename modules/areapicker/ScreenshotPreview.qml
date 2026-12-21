@@ -8,6 +8,7 @@ import Quickshell.Wayland
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -186,12 +187,12 @@ StyledWindow {
         opacity: 0
         scale: 0.92
 
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
         radius: Tokens.rounding.extraLarge
         // A hairline rather than an outline in the theme's primary colour: this is a
         // floating panel like a toast or a menu, not another window on the desktop.
         border.width: 1
-        border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+        border.color: Qt.alpha(Colours.palette.outlineVariant, 0.6)
 
         implicitWidth: Math.max(captureImage.implicitWidth, footer.implicitWidth) + padding * 2
         implicitHeight: captureImage.implicitHeight + footer.implicitHeight + padding * 2 + gap
@@ -221,7 +222,7 @@ StyledWindow {
             // Clipped to a smaller radius than the card so the two nest properly,
             // and so the capture doesn't keep the square corners it was taken with.
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
 
             Image {
                 id: img
@@ -247,7 +248,7 @@ StyledWindow {
                 anchors.bottom: parent.bottom
                 implicitWidth: parent.width * root.remaining
                 implicitHeight: 3
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
             }
 
             // Tapping the capture opens it in the editor, the same as the edit button.
@@ -273,7 +274,7 @@ StyledWindow {
                 MaterialIcon {
                     Layout.alignment: Qt.AlignVCenter
                     text: "screenshot_monitor"
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     fontStyle: Tokens.font.icon.small
                 }
 
@@ -291,7 +292,7 @@ StyledWindow {
                     StyledText {
                         Layout.fillWidth: true
                         text: Tr.tr("Click to edit")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }

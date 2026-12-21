@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.misc
@@ -89,7 +90,7 @@ WidgetCard {
         visible: card.note !== ""
         wrapMode: Text.Wrap
         text: card.note
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
@@ -143,7 +144,7 @@ WidgetCard {
                         topPadding: row.index > 0 ? Tokens.spacing.small : 0
                         leftPadding: Tokens.padding.small
                         text: CalendarEvents.dayLabel(row.modelData.day)
-                        color: Colours.palette.m3primary
+                        color: Colours.palette.primary
                         font: Tokens.font.label.builders.small.weight(Font.DemiBold).build()
                     }
                 }
@@ -190,7 +191,7 @@ WidgetCard {
                     elide: Text.ElideRight
                     maximumLineCount: 2
                     wrapMode: Text.Wrap
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
                 }
 
@@ -198,7 +199,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     text: card.next ? `${CalendarEvents.dayLabel(card.next.start < Time.date ? Time.date : card.next.start)} · ${CalendarEvents.timeLabel(card.next, card.next.start < Time.date ? Time.date : card.next.start)}` : ""
                     elide: Text.ElideRight
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
 
@@ -207,7 +208,7 @@ WidgetCard {
                     visible: text !== ""
                     text: card.next?.location ?? ""
                     elide: Text.ElideRight
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -229,7 +230,7 @@ WidgetCard {
 
                 anchors.centerIn: parent
                 text: card.next ? CalendarEvents.relativeLabel(card.next) : ""
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
             }
         }

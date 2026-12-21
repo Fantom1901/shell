@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -82,7 +83,7 @@ ColumnLayout {
         Layout.bottomMargin: Tokens.spacing.small
         visible: search.text === ""
         text: Tr.tr("Click a keybind to change it. Pick its modifiers, then click the key and press the one you want. Changes are saved to your hypr-vars.lua and Hyprland is reloaded.")
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.label.small
         wrapMode: Text.WordWrap
     }
@@ -237,7 +238,7 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("Touchpad swipes. Changes are saved to your hypr-vars.lua and Hyprland is reloaded.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

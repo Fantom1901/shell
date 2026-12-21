@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -63,13 +64,13 @@ Item {
                 Layout.minimumWidth: 0
                 elide: Text.ElideRight
                 text: root.shown?.name ?? ""
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
             }
 
             StyledText {
                 text: root.shown ? GameLibrary.lastPlayedText(root.shown.lastPlayed) : ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }

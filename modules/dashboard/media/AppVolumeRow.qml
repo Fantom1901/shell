@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -25,7 +26,7 @@ ColumnLayout {
 
         MaterialIcon {
             text: Icons.getVolumeIcon(root.modelData?.audio?.volume ?? 0, root.modelData?.audio?.muted ?? false)
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
 
@@ -38,7 +39,7 @@ ColumnLayout {
 
         StyledText {
             text: Strings.percentOne(root.modelData?.audio?.volume ?? 0)
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
     }

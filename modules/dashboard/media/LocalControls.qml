@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.widgets
@@ -75,7 +76,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 visible: Music.hasTrack && Music.artist !== ""
                 text: Music.artist
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 elide: Text.ElideRight
             }
@@ -100,7 +101,7 @@ ColumnLayout {
 
             Layout.preferredWidth: timeMetrics.width
             text: root.seekable ? root.timeStr(Music.position) : "--:--"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: timeMetrics.font
             horizontalAlignment: Text.AlignHCenter
         }
@@ -132,7 +133,7 @@ ColumnLayout {
         StyledText {
             Layout.preferredWidth: timeMetrics.width
             text: root.seekable ? root.timeStr(root.length) : "--:--"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: timeMetrics.font
             horizontalAlignment: Text.AlignHCenter
         }

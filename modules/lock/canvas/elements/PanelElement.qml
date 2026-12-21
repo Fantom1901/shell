@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -25,21 +26,21 @@ Item {
         anchors.fill: parent
         radius: root.radius
         color: ({
-                surface: Colours.tPalette.m3surface,
-                container: Colours.tPalette.m3surfaceContainer,
-                high: Colours.tPalette.m3surfaceContainerHigh,
-                primary: Colours.tPalette.m3primaryContainer,
+                surface: Colours.tPalette.surface,
+                container: Colours.tPalette.surfaceContainer,
+                high: Colours.tPalette.surfaceContainerHigh,
+                primary: Colours.tPalette.primaryContainer,
                 none: "transparent"
-            })[root.opts.colour] ?? Colours.tPalette.m3surface
+            })[root.opts.colour] ?? Colours.tPalette.surface
         border.width: (root.opts.border ?? false) ? Math.max(1, root.s) : 0
-        border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+        border.color: Qt.alpha(Colours.palette.outlineVariant, 0.6)
         gradient: root.opts.colour === "gradient" ? wash : null
 
         layer.enabled: (root.opts.shadow ?? true) && root.opts.colour !== "none"
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 20
-            shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.6)
+            shadowColor: Qt.alpha("black", 0.6)
         }
     }
 
@@ -50,12 +51,12 @@ Item {
 
         GradientStop {
             position: 0
-            color: Colours.palette.m3primaryContainer
+            color: Colours.palette.primaryContainer
         }
 
         GradientStop {
             position: 1
-            color: Colours.palette.m3tertiaryContainer
+            color: Colours.palette.tertiaryContainer
         }
     }
 
@@ -69,7 +70,7 @@ Item {
             width: root.width - root.radius * 2
             y: modelData === 0 ? 0 : root.height - height
             height: Math.max(1, 2 * root.s)
-            color: Qt.alpha(Colours.palette.m3primary, 0.5)
+            color: Qt.alpha(Colours.palette.primary, 0.5)
         }
     }
 
@@ -81,7 +82,7 @@ Item {
         height: root.barHeight
         topLeftRadius: root.radius
         topRightRadius: root.radius
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
 
         Row {
             anchors.left: parent.left
@@ -90,7 +91,7 @@ Item {
             spacing: Tokens.spacing.small * root.s
 
             Repeater {
-                model: [Colours.palette.m3error, Colours.palette.m3tertiary, Colours.palette.m3primary]
+                model: [Colours.palette.error, Colours.palette.tertiary, Colours.palette.primary]
 
                 Rectangle {
                     required property color modelData

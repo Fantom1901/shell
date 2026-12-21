@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.dashboard
@@ -51,7 +52,7 @@ ColumnLayout {
                 implicitWidth: tabRow.implicitWidth + Tokens.padding.medium * 2
                 implicitHeight: 34
                 radius: height / 2
-                color: tab.current ? Colours.palette.m3secondaryContainer : "transparent"
+                color: tab.current ? Colours.palette.secondaryContainer : "transparent"
 
                 Behavior on color {
                     CAnim {}
@@ -59,7 +60,7 @@ ColumnLayout {
 
                 StateLayer {
                     radius: tab.radius
-                    color: tab.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                    color: tab.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                     onClicked: root.group = tab.modelData.id
                 }
 
@@ -71,13 +72,13 @@ ColumnLayout {
 
                     MaterialIcon {
                         text: tab.modelData.icon
-                        color: tab.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                        color: tab.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.small
                     }
 
                     StyledText {
                         text: tab.modelData.name
-                        color: tab.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                        color: tab.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.large
                     }
                 }
@@ -89,7 +90,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: Tokens.spacing.small
         text: root.available.length > 0 ? Tr.tr("Drag one onto the dashboard, or tap it to drop it in the first free space") : Tr.tr("Everything here is on the dashboard already")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.body.small
         wrapMode: Text.Wrap
     }
@@ -154,7 +155,7 @@ ColumnLayout {
                             radius: Tokens.rounding.large
                             color: "transparent"
                             border.width: 2
-                            border.color: Colours.palette.m3primary
+                            border.color: Colours.palette.primary
                             opacity: area.containsMouse ? 1 : 0
 
                             Behavior on opacity {
@@ -220,7 +221,7 @@ ColumnLayout {
                         anchors.top: frame.bottom
                         anchors.topMargin: Tokens.spacing.small
                         text: entry.info.name
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
                 }

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.modules.nexus.common
 
@@ -46,7 +47,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("What's shown on the bar, left to right, and in what order. A spacer pushes everything after it (up to the next one) away from everything before it - put one on each side of an entry to centre it.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

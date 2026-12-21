@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.State
 import qs.utils
 
@@ -35,7 +36,7 @@ Singleton {
         case "nightLight":
             return HyprSunset.active;
         case "darkMode":
-            return !Colours.currentLight;
+            return !(Colours.mode === Colours.Light);
         case "vpn":
             return VPN.connected;
         }
@@ -94,7 +95,7 @@ Singleton {
             HyprSunset.toggle();
             break;
         case "darkMode":
-            Colours.setMode(Colours.currentLight ? "dark" : "light");
+            Colours.setMode(Colours.mode === Colours.Light ? Colours.Dark : Colours.Light);
             break;
         case "vpn":
             VPN.toggle();

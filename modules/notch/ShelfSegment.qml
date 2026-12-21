@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.widgets
@@ -45,7 +46,7 @@ Item {
             anchors.fill: parent
             anchors.margins: Tokens.padding.extraSmall / 2
             radius: Tokens.rounding.full
-            color: root.dropHovered ? Colours.palette.m3primary : root.dropping ? Colours.palette.m3primaryContainer : "transparent"
+            color: root.dropHovered ? Colours.palette.primary : root.dropping ? Colours.palette.primaryContainer : "transparent"
 
             Behavior on color {
                 CAnim {}
@@ -56,7 +57,7 @@ Item {
             anchors.centerIn: parent
 
             text: root.dropping ? "move_to_inbox" : "inventory_2"
-            color: root.dropHovered ? Colours.palette.m3onPrimary : root.dropping ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3primary
+            color: root.dropHovered ? Colours.palette.onPrimary : root.dropping ? Colours.palette.onPrimaryContainer : Colours.palette.primary
             fontStyle: Tokens.font.icon.small
         }
 
@@ -68,7 +69,7 @@ Item {
             implicitWidth: Math.max(implicitHeight, countText.implicitWidth + Tokens.padding.small)
             implicitHeight: countText.implicitHeight + Tokens.padding.extraSmall / 2
             radius: Tokens.rounding.full
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
 
             StyledText {
                 id: countText
@@ -76,7 +77,7 @@ Item {
                 anchors.centerIn: parent
 
                 text: Shelf.count
-                color: Colours.palette.m3onPrimary
+                color: Colours.palette.onPrimary
                 font: Tokens.font.label.small
             }
         }
@@ -112,7 +113,7 @@ Item {
                 Layout.rightMargin: Tokens.spacing.small
                 visible: root.dropping || Shelf.count === 0
                 text: root.dropping ? (root.dropHovered ? Tr.tr("Let go to shelve") : Tr.tr("Drop here to shelve")) : Tr.tr("Drag files here")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.large
             }
 
@@ -132,7 +133,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 visible: !root.dropping && Shelf.count > root.maxShown
                 text: "+" + (Shelf.count - root.maxShown)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 

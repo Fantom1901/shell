@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -177,7 +178,7 @@ Item {
         visible: root.browsing
 
         radius: Tokens.rounding.large
-        color: Colours.tPalette.m3surfaceContainerLow
+        color: Colours.tPalette.surfaceContainerLow
 
         Loader {
             anchors.fill: parent
@@ -200,7 +201,7 @@ Item {
         visible: root.timerShown
 
         radius: Tokens.rounding.large
-        color: Colours.tPalette.m3surfaceContainerLow
+        color: Colours.tPalette.surfaceContainerLow
 
         TimerPane {
             anchors.fill: parent
@@ -274,7 +275,7 @@ Item {
                 opacity: 1 - Math.min(1, Math.abs(offset))
                 visible: opacity > 0
                 radius: Tokens.rounding.large
-                color: Colours.tPalette.m3surfaceContainerLow
+                color: Colours.tPalette.surfaceContainerLow
 
                 Sidebar.NotifDock {
                     anchors.fill: parent
@@ -312,7 +313,7 @@ Item {
                 opacity: 1 - Math.min(1, Math.abs(offset))
                 visible: opacity > 0
                 radius: Tokens.rounding.large
-                color: Colours.tPalette.m3surfaceContainerLow
+                color: Colours.tPalette.surfaceContainerLow
 
                 Loader {
                     anchors.fill: parent
@@ -336,7 +337,7 @@ Item {
                 opacity: 1 - Math.min(1, Math.abs(offset))
                 visible: opacity > 0
                 radius: Tokens.rounding.large
-                color: Colours.tPalette.m3surfaceContainerLow
+                color: Colours.tPalette.surfaceContainerLow
 
                 TodoPopout.Content {
                     anchors.fill: parent
@@ -357,7 +358,7 @@ Item {
                 opacity: 1 - Math.min(1, Math.abs(offset))
                 visible: opacity > 0
                 radius: Tokens.rounding.large
-                color: Colours.tPalette.m3surfaceContainerLow
+                color: Colours.tPalette.surfaceContainerLow
 
                 NotepadPopout.Content {
                     anchors.fill: parent
@@ -378,7 +379,7 @@ Item {
                 opacity: 1 - Math.min(1, Math.abs(offset))
                 visible: opacity > 0
                 radius: Tokens.rounding.large
-                color: Colours.tPalette.m3surfaceContainerLow
+                color: Colours.tPalette.surfaceContainerLow
 
                 // Optional, so none of the chat is built while the tab is off
                 Loader {

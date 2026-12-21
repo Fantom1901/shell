@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -47,13 +48,13 @@ PageBase {
 
                 MaterialIcon {
                     text: "touch_app"
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                 }
 
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("Edit the home page right on the dashboard: hold any tile, or press the pencil on the shortcuts tile. Drag tiles to move them, drag a corner to resize, and drag new cards, quick toggles, sliders and widgets in from the tray underneath.")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                     wrapMode: Text.Wrap
                 }

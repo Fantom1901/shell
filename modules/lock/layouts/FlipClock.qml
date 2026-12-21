@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -26,7 +27,7 @@ Row {
 
     FlipCard {
         value: Time.minuteStr
-        digitColour: root.accent ? Colours.palette.m3primary : Colours.palette.m3onSurface
+        digitColour: root.accent ? Colours.palette.primary : Colours.palette.onSurface
     }
 
     component FlipCard: StyledRect {
@@ -34,20 +35,20 @@ Row {
 
         required property string value
         property string corner
-        property color digitColour: Colours.palette.m3onSurface
+        property color digitColour: Colours.palette.onSurface
         // What's on the card right now; trails value while the flap is turning
         property string shown: value
 
         implicitWidth: root.cardSize
         implicitHeight: root.cardSize
         radius: Tokens.rounding.extraLarge * root.faceScale
-        color: Colours.tPalette.m3surfaceContainerHigh
+        color: Colours.tPalette.surfaceContainerHigh
 
         layer.enabled: true
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 24
-            shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.6)
+            shadowColor: Qt.alpha("black", 0.6)
         }
 
         onValueChanged: flip.restart()
@@ -60,7 +61,7 @@ Row {
             height: parent.height / 2
             topLeftRadius: card.radius
             topRightRadius: card.radius
-            color: Qt.alpha(Colours.palette.m3onSurface, 0.04)
+            color: Qt.alpha(Colours.palette.onSurface, 0.04)
         }
 
         StyledText {
@@ -85,7 +86,7 @@ Row {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             height: Math.max(2, 4 * root.faceScale)
-            color: Colours.palette.m3surface
+            color: Colours.palette.surface
             opacity: 0.9
         }
 
@@ -95,7 +96,7 @@ Row {
             anchors.margins: Tokens.padding.large * root.faceScale
             visible: text !== ""
             text: card.corner
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: Tokens.font.label.builders.large.scale(root.faceScale).weight(Font.Bold).build()
         }
 

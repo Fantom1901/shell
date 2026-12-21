@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -63,7 +64,7 @@ PageBase {
         StyledText {
             Layout.fillWidth: true
             text: Tr.tr("Gifs played by the shell")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -104,7 +105,7 @@ PageBase {
         StyledText {
             Layout.fillWidth: true
             text: Tr.tr("Images shown where a list is empty")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

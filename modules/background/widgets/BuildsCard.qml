@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -37,12 +38,12 @@ WidgetCard {
 
     function colourFor(run: var): color {
         if (!run || run.status !== "completed")
-            return Colours.palette.m3primary;
+            return Colours.palette.primary;
         if (Builds.failed(run))
-            return Colours.palette.m3error;
+            return Colours.palette.error;
         if (run.conclusion === "success")
-            return Colours.light ? "#1e7a34" : "#7fd99a";
-        return Colours.palette.m3onSurfaceVariant;
+            return (Colours.mode === Colours.Light) ? "#1e7a34" : "#7fd99a";
+        return Colours.palette.onSurfaceVariant;
     }
 
     title: Builds.repo.split("/").pop()
@@ -55,7 +56,7 @@ WidgetCard {
         Layout.fillWidth: true
         visible: root.note !== ""
         text: root.note
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.body.small
         wrapMode: Text.WordWrap
     }
@@ -112,7 +113,7 @@ WidgetCard {
             StyledText {
                 Layout.fillWidth: true
                 text: root.latest?.title ?? ""
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.body.small
                 elide: Text.ElideRight
             }
@@ -128,7 +129,7 @@ WidgetCard {
                         parts.push(root.latest.branch);
                     return parts.filter(p => p).join(" · ");
                 }
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
             }
@@ -141,13 +142,13 @@ WidgetCard {
         visible: Builds.running && Builds.progress >= 0 && !root.history
         implicitHeight: 6
         radius: Tokens.rounding.full
-        color: Colours.palette.m3surfaceContainerHighest
+        color: Colours.palette.surfaceContainerHighest
 
         StyledRect {
             width: parent.width * Math.max(0, Builds.progress)
             height: parent.height
             radius: Tokens.rounding.full
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
 
             Behavior on width {
                 Anim {
@@ -169,7 +170,7 @@ WidgetCard {
             Layout.fillWidth: true
             implicitHeight: rowLayout.implicitHeight + Tokens.padding.small * 2
             radius: Tokens.rounding.medium
-            color: rowHover.hovered ? Qt.alpha(Colours.palette.m3onSurface, 0.06) : "transparent"
+            color: rowHover.hovered ? Qt.alpha(Colours.palette.onSurface, 0.06) : "transparent"
 
             HoverHandler {
                 id: rowHover
@@ -199,14 +200,14 @@ WidgetCard {
                 StyledText {
                     Layout.fillWidth: true
                     text: runRow.modelData.title
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.body.small
                     elide: Text.ElideRight
                 }
 
                 StyledText {
                     text: runRow.modelData.status === "completed" ? Builds.agoLabel(runRow.modelData) : Builds.durationLabel(runRow.modelData)
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }

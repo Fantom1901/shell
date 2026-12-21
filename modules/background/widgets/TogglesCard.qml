@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Bluetooth
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.State
 import qs.components
 import qs.components.controls
@@ -266,7 +267,7 @@ WidgetCard {
         implicitWidth: size
         implicitHeight: size
         // Same surface as the utilities panel's switches, so the two read as the same control
-        inactiveColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
+        inactiveColour: Colours.layer(Colours.palette.surfaceContainerHighest, 2)
         font: Tokens.font.icon.medium
         isToggle: true
         isRound: true
@@ -286,10 +287,10 @@ WidgetCard {
         implicitHeight: wideRow.implicitHeight + Tokens.padding.small * 2
         isToggle: true
         isRound: true
-        activeColour: Colours.palette.m3primary
-        inactiveColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
-        activeOnColour: Colours.palette.m3onPrimary
-        inactiveOnColour: Colours.palette.m3onSurfaceVariant
+        activeColour: Colours.palette.primary
+        inactiveColour: Colours.layer(Colours.palette.surfaceContainerHighest, 2)
+        activeOnColour: Colours.palette.onPrimary
+        inactiveOnColour: Colours.palette.onSurfaceVariant
         disabled: !tog.isAvailable(wide.toggleId)
         checked: tog.isOn(wide.toggleId)
         onClicked: tog.toggle(wide.toggleId)
@@ -337,10 +338,10 @@ WidgetCard {
         pressedRadius: Tokens.rounding.small
         checkedRadius: Tokens.rounding.large
         defaultRadius: Tokens.rounding.large
-        activeColour: Colours.palette.m3primary
-        inactiveColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
-        activeOnColour: Colours.palette.m3onPrimary
-        inactiveOnColour: Colours.palette.m3onSurface
+        activeColour: Colours.palette.primary
+        inactiveColour: Colours.layer(Colours.palette.surfaceContainerHighest, 2)
+        activeOnColour: Colours.palette.onPrimary
+        inactiveOnColour: Colours.palette.onSurface
         disabled: !tog.isAvailable(tile.toggleId)
         checked: tog.isOn(tile.toggleId)
         onClicked: tog.toggle(tile.toggleId)

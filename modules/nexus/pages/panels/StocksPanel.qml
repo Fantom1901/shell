@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -179,7 +180,7 @@ PageBase {
             Layout.bottomMargin: Tokens.spacing.small
             wrapMode: Text.Wrap
             text: Tr.tr("Add a company to the watchlist, then enter how many shares you own if you want the stocks card and portfolio to track their value.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 
@@ -191,7 +192,7 @@ PageBase {
             visible: Stocks.missingSymbols.length > 0
             wrapMode: Text.Wrap
             text: Tr.tr("Could not load market data for %1. Check the ticker or try again later.").arg(Stocks.missingSymbols.join(", "))
-            color: Colours.palette.m3error
+            color: Colours.palette.error
             font: Tokens.font.label.small
         }
 
@@ -231,7 +232,7 @@ PageBase {
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             text: stockRow.modelData
-                            color: Colours.palette.m3onSurface
+                            color: Colours.palette.onSurface
                             font: Tokens.font.body.small
                         }
 
@@ -239,7 +240,7 @@ PageBase {
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             text: stockRow.quote ? `${Stocks.formatPrice(stockRow.quote.price)} · ${Stocks.formatPercent(stockRow.quote.change)}` : (Stocks.loading ? Tr.tr("Checking...") : Tr.tr("No quote — check the ticker"))
-                            color: stockRow.missing ? Colours.palette.m3error : Colours.palette.m3outline
+                            color: stockRow.missing ? Colours.palette.error : Colours.palette.outline
                             font: Tokens.font.label.small
                         }
                     }
@@ -250,7 +251,7 @@ PageBase {
                         StyledText {
                             Layout.alignment: Qt.AlignRight
                             text: Tr.tr("Shares")
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                             font: Tokens.font.label.small
                         }
 
@@ -276,7 +277,7 @@ PageBase {
                         icon: "delete"
                         type: IconButton.Text
                         isRound: true
-                        inactiveOnColour: Colours.palette.m3error
+                        inactiveOnColour: Colours.palette.error
                         onClicked: root.removeStock(stockRow.modelData)
                     }
                 }
@@ -291,7 +292,7 @@ PageBase {
             visible: Stocks.symbols.length === 0
             wrapMode: Text.Wrap
             text: Tr.tr("No stocks yet. Search for a company below to add one.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 
@@ -381,7 +382,7 @@ PageBase {
                     return Tr.tr("Searching Yahoo Finance...");
                 return Stocks.searchError;
             }
-            color: root.addError !== "" || (!Stocks.searching && Stocks.searchResults.length === 0 && Stocks.searchError !== "") ? Colours.palette.m3error : Colours.palette.m3outline
+            color: root.addError !== "" || (!Stocks.searching && Stocks.searchResults.length === 0 && Stocks.searchError !== "") ? Colours.palette.error : Colours.palette.outline
             font: Tokens.font.label.small
         }
 
@@ -417,7 +418,7 @@ PageBase {
             Layout.bottomMargin: Tokens.spacing.small
             wrapMode: Text.Wrap
             text: Tr.tr("Holdings value uses the number of shares entered above. The portfolio widget always totals the shares, whichever option the stocks card uses.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
     }

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -247,11 +248,11 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3tertiary, root.outlineOnly ? 0 : 0.5)
+                    color: Qt.alpha(Colours.palette.tertiary, root.outlineOnly ? 0 : 0.5)
                 }
                 GradientStop {
                     position: 1
-                    color: Qt.alpha(Colours.palette.m3tertiary, root.outlineOnly ? 0 : 0.04)
+                    color: Qt.alpha(Colours.palette.tertiary, root.outlineOnly ? 0 : 0.04)
                 }
             }
 
@@ -264,7 +265,7 @@ Item {
             id: frontPath
 
             strokeWidth: root.outlineOnly ? 3 : 2
-            strokeColor: Colours.palette.m3primary
+            strokeColor: Colours.palette.primary
             joinStyle: ShapePath.RoundJoin
             capStyle: ShapePath.RoundCap
             fillGradient: root.colourAt ? root.spectrumFront : frontFill
@@ -277,11 +278,11 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3primary, root.outlineOnly ? 0 : 0.7)
+                    color: Qt.alpha(Colours.palette.primary, root.outlineOnly ? 0 : 0.7)
                 }
                 GradientStop {
                     position: 1
-                    color: Qt.alpha(Colours.palette.m3primary, root.outlineOnly ? 0 : 0.1)
+                    color: Qt.alpha(Colours.palette.primary, root.outlineOnly ? 0 : 0.1)
                 }
             }
 

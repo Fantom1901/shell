@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -38,7 +39,7 @@ ConnectedRect {
 
             MaterialIcon {
                 text: "bolt"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
                 fill: 1
             }
@@ -53,7 +54,7 @@ ConnectedRect {
             MaterialIcon {
                 visible: root.clashing.length > 0
                 text: "warning"
-                color: Colours.palette.m3error
+                color: Colours.palette.error
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -61,7 +62,7 @@ ConnectedRect {
                 type: IconButton.Text
                 isRound: true
                 icon: "close"
-                inactiveOnColour: Colours.palette.m3error
+                inactiveOnColour: Colours.palette.error
                 font: Tokens.font.icon.medium
                 onClicked: Keybinds.removeCustomBind(root.index)
             }
@@ -71,7 +72,7 @@ ConnectedRect {
             Layout.fillWidth: true
             visible: root.clashing.length > 0
             text: Tr.tr("Also used by %1").arg(root.clashing.join(", "))
-            color: Colours.palette.m3error
+            color: Colours.palette.error
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

@@ -6,6 +6,7 @@ import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -289,7 +290,7 @@ ClipRect {
     onOnQueueChanged: root.selecting = false
 
     clip: true
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.large
 
     Item {
@@ -372,7 +373,7 @@ ClipRect {
                 Layout.fillWidth: true
                 Layout.leftMargin: Tokens.spacing.extraSmall
                 text: root.title
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.medium
                 elide: Text.ElideMiddle
             }
@@ -523,14 +524,14 @@ ClipRect {
                 MaterialIcon {
                     Layout.alignment: Qt.AlignHCenter
                     text: root.emptyIcon
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     fontStyle: Tokens.font.icon.extraLarge
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: root.emptyText
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.body.medium
                 }
             }
@@ -550,7 +551,7 @@ ClipRect {
             StyledText {
                 Layout.fillWidth: true
                 text: Tr.tr("%1 selected").arg(root.selectedCount)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
                 elide: Text.ElideRight
             }

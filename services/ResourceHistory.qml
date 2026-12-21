@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.services
 
@@ -31,8 +32,8 @@ Singleton {
         if (/^#[0-9a-fA-F]{6}$/.test(name))
             return name;
         const p = Colours.palette;
-        const prop = name.startsWith("term") ? name : `m3${name}`;
-        return p[prop] ?? p.m3primary;
+        const prop = name;
+        return p[prop] ?? p.primary;
     }
 
     function push(arr: var, value: real): void {

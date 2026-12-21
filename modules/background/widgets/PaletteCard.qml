@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -115,8 +116,8 @@ WidgetCard {
 
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        colour: Colours.palette[`m3${accent.modelData.key}`]
-                        onColour: Colours.palette[`m3on${accent.cap}`]
+                        colour: Colours.palette[`${accent.modelData.key}`]
+                        onColour: Colours.palette[`on${accent.cap}`]
                         name: accent.modelData.name
                         label: accent.modelData.name
                         labelFont: accents.labelFont
@@ -133,8 +134,8 @@ WidgetCard {
 
                         Layout.fillWidth: true
                         Layout.preferredHeight: 30
-                        colour: Colours.palette[`m3${accent.modelData.key}Container`]
-                        onColour: Colours.palette[`m3on${accent.cap}Container`]
+                        colour: Colours.palette[`${accent.modelData.key}Container`]
+                        onColour: Colours.palette[`on${accent.cap}Container`]
                         name: Tr.tr("%1 container").arg(accent.modelData.name)
                         topLeftRadius: Tokens.rounding.extraSmall
                         topRightRadius: Tokens.rounding.extraSmall
@@ -204,7 +205,7 @@ WidgetCard {
 
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    colour: Colours.palette[`m3${modelData.key}`]
+                    colour: Colours.palette[`${modelData.key}`]
                     name: modelData.name
                     topLeftRadius: index === 0 ? Tokens.rounding.medium : Tokens.rounding.extraSmall
                     bottomLeftRadius: topLeftRadius
@@ -245,9 +246,9 @@ WidgetCard {
 
                 required property var modelData
 
-                readonly property color key: Colours.palette[`m3${ramp.modelData.key}_paletteKeyColor`]
+                readonly property color key: Colours.palette[`${ramp.modelData.key}PaletteKeyColour`]
                 // The tone of the scheme's own colour, to mark the nearest step to it
-                readonly property real used: Colours.palette[`m3${ramp.modelData.key}`].hslLightness * 100
+                readonly property real used: Colours.palette[`${ramp.modelData.key}`].hslLightness * 100
 
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -257,7 +258,7 @@ WidgetCard {
                     Layout.preferredWidth: 76
                     elide: Text.ElideRight
                     text: ramp.modelData.name
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 

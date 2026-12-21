@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -93,7 +94,7 @@ ConnectedRect {
                 StyledText {
                     Layout.fillWidth: true
                     text: PluginCatalog.categoryName(root.plugin.category)
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.medium
                 }
             }
@@ -104,7 +105,7 @@ ConnectedRect {
                 implicitWidth: badge.implicitWidth + Tokens.padding.medium * 2
                 implicitHeight: badge.implicitHeight + Tokens.padding.extraSmall * 2
                 radius: height / 2
-                color: root.progress ? Colours.palette.m3secondaryContainer : Colours.palette.m3tertiaryContainer
+                color: root.progress ? Colours.palette.secondaryContainer : Colours.palette.tertiaryContainer
 
                 RowLayout {
                     id: badge
@@ -114,7 +115,7 @@ ConnectedRect {
 
                     MaterialIcon {
                         text: root.progress ? "progress_activity" : "check"
-                        color: root.progress ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onTertiaryContainer
+                        color: root.progress ? Colours.palette.onSecondaryContainer : Colours.palette.onTertiaryContainer
                         fontStyle: Tokens.font.icon.small
 
                         RotationAnimation on rotation {
@@ -129,7 +130,7 @@ ConnectedRect {
 
                     StyledText {
                         text: root.progress || Tr.tr("Installed")
-                        color: root.progress ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onTertiaryContainer
+                        color: root.progress ? Colours.palette.onSecondaryContainer : Colours.palette.onTertiaryContainer
                         font: Tokens.font.label.medium
                     }
                 }
@@ -140,7 +141,7 @@ ConnectedRect {
             Layout.fillWidth: true
             Layout.fillHeight: true
             text: root.plugin.summary
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.body.small
             wrapMode: Text.Wrap
             maximumLineCount: 2
@@ -154,7 +155,7 @@ ConnectedRect {
             StyledText {
                 Layout.fillWidth: true
                 text: Tr.tr("Built in")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
 

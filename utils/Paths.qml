@@ -1,6 +1,7 @@
 pragma Singleton
 
 import QtQuick
+import QtCore
 import Quickshell
 import Caelestia
 import Caelestia.Config
@@ -26,8 +27,8 @@ Singleton {
     readonly property string imagecache: `${cache}/imagecache`
     readonly property string notifimagecache: `${imagecache}/notifs`
     readonly property string assetsdir: `${data}/assets`
-    readonly property string wallsdir: Quickshell.env("CAELESTIA_WALLPAPERS_DIR") || absolutePath(GlobalConfig.paths.wallpaperDir)
-    readonly property string recsdir: Quickshell.env("CAELESTIA_RECORDINGS_DIR") || `${videos}/Recordings`
+    readonly property string wallsdir: Quickshell.env("CAELESTIA_WALLPAPERS_DIR") || LibConfig.wallpapersDir
+    readonly property string recsdir: Quickshell.env("CAELESTIA_RECORDINGS_DIR") || LibConfig.recordingsDir
     readonly property string musicdir: absolutePath(GlobalConfig.paths.musicDir)
     readonly property string libdir: Quickshell.env("CAELESTIA_LIB_DIR") || "/usr/lib/caelestia"
 
@@ -56,5 +57,9 @@ Singleton {
             return path;
         // Keep the slash for a file at the root, or this returns an empty string
         return cut === 0 ? "/" : path.slice(0, cut);
+    }
+
+    function location(location: int): string {
+        return toLocalFile(StandardPaths.writableLocation(location));
     }
 }

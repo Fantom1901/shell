@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -38,7 +39,7 @@ ColumnLayout {
         StyledText {
             Layout.fillWidth: true
             text: Tr.tr("Hover a key to see what it does. Click one to change it.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -95,7 +96,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: Tokens.spacing.extraSmall
         text: Keybinds.conflictCount > 0 ? `${Tr.tr("Outlined: bound · red: two binds on one shortcut · faint: free")} · ${Tr.tr("keys with a clash: %1").arg(Keybinds.conflictCount)}` : Tr.tr("Outlined: bound · red: two binds on one shortcut · faint: free")
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.label.small
         wrapMode: Text.WordWrap
     }
@@ -139,7 +140,7 @@ ColumnLayout {
             Layout.fillWidth: true
             visible: root.confirmingReset
             text: Tr.tr("Click again to put every keybind back to its default. Custom binds are kept.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -66,7 +67,7 @@ ColumnLayout {
     PluginStatus {
         first: true
         icon: !LoginScreen.checked || root.working ? "sync" : !LoginScreen.installed ? "download" : root.good ? "check_circle" : "warning"
-        colour: !LoginScreen.checked || root.working || !LoginScreen.installed ? Colours.palette.m3onSurfaceVariant : root.good ? Colours.palette.m3tertiary : Colours.palette.m3primary
+        colour: !LoginScreen.checked || root.working || !LoginScreen.installed ? Colours.palette.onSurfaceVariant : root.good ? Colours.palette.tertiary : Colours.palette.primary
         headline: root.headline
         text: root.explanation
     }

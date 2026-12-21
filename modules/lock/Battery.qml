@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -17,12 +18,12 @@ StyledRect {
     readonly property var dev: UPower.displayDevice
     readonly property bool charging: [UPowerDeviceState.Charging, UPowerDeviceState.FullyCharged, UPowerDeviceState.PendingCharge].includes(dev.state)
     readonly property bool low: dev.percentage < 0.2 && !charging
-    readonly property color accent: low ? Colours.palette.m3error : charging ? Colours.palette.m3tertiary : Colours.palette.m3primary
+    readonly property color accent: low ? Colours.palette.error : charging ? Colours.palette.tertiary : Colours.palette.primary
 
     visible: dev.isLaptopBattery
     implicitHeight: row.implicitHeight + Tokens.padding.large * 2
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     clip: true
 
     RowLayout {
@@ -44,7 +45,7 @@ StyledRect {
 
             StyledText {
                 text: Strings.percentOne(root.dev.percentage)
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -52,7 +53,7 @@ StyledRect {
                 Layout.fillWidth: true
                 implicitHeight: 6
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3surfaceContainerHighest
+                color: Colours.palette.surfaceContainerHighest
 
                 StyledRect {
                     width: parent.width * Math.max(0, Math.min(1, root.dev.percentage))
@@ -65,7 +66,7 @@ StyledRect {
 
         StyledText {
             text: root.charging ? Tr.tr("Charging") : Tr.tr("On battery")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
     }

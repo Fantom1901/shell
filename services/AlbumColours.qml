@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Caelestia.Scheme
 import qs.services
 import qs.utils
 
@@ -56,7 +57,7 @@ Singleton {
         }
         releaseTimer.stop();
 
-        const key = `${root.art}\n${Colours.currentLight ? "light" : "dark"}`;
+        const key = `${root.art}\n${(Colours.mode === Colours.Light) ? "light" : "dark"}`;
         if (root.schemes[key]) {
             root.apply(root.art, root.schemes[key]);
             return;
@@ -187,7 +188,7 @@ Singleton {
                 playing: root.playing,
                 art: root.art,
                 applied: Colours.albumActive,
-                primary: Colours.palette.m3primary.toString()
+                primary: Colours.palette.primary.toString()
             });
         }
 

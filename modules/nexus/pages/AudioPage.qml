@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -65,7 +66,7 @@ PageBase {
             Layout.bottomMargin: Tokens.spacing.small
             wrapMode: Text.Wrap
             text: Tr.tr("Anything playing on the output above is also sent to these, in step with it. They keep their own volume.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 
@@ -102,7 +103,7 @@ PageBase {
             Layout.leftMargin: Tokens.padding.small
             visible: AudioMirror.waitingCount > 0
             text: Tr.trN("%n device is switched on but not connected — it picks up again when it comes back", "%n devices are switched on but not connected — they pick up again when they come back", AudioMirror.waitingCount)
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

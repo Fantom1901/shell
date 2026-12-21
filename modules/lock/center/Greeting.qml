@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -79,7 +80,7 @@ StyledRect {
     implicitWidth: row.implicitWidth + Tokens.padding.large * 2
     implicitHeight: row.implicitHeight + Tokens.padding.small * 2
     radius: Tokens.rounding.full
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
 
     RowLayout {
         id: row
@@ -107,7 +108,7 @@ StyledRect {
 
             visible: seg.modelData.icon !== undefined
             text: seg.modelData.icon ?? ""
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
 
@@ -116,7 +117,7 @@ StyledRect {
 
             visible: seg.modelData.icon === undefined
             text: seg.modelData.text ?? ""
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: seg.modelData.bold ? Tokens.font.body.builders.medium.weight(Font.DemiBold).build() : Tokens.font.body.medium
         }
     }

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Notifications
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -29,7 +30,7 @@ RowLayout {
     // Wrapped lines would grow the pill down the screen, so both lines elide instead
     readonly property int textWidth: Math.max(160, Config.notch.maxTitleWidth)
 
-    readonly property color onAvatar: root.critical ? Colours.palette.m3onError : Colours.palette.m3onSecondaryContainer
+    readonly property color onAvatar: root.critical ? Colours.palette.onError : Colours.palette.onSecondaryContainer
     readonly property string titleText: NotchIsland.notifSummary || NotchIsland.notifAppName
     // The message itself for a chat app; the app's name stands in when the notification is a bare
     // summary, and nothing at all when the summary was already the app's name
@@ -48,7 +49,7 @@ RowLayout {
         implicitWidth: root.avatarSize
         implicitHeight: root.avatarSize
         radius: Tokens.rounding.full
-        color: root.critical ? Colours.palette.m3error : Colours.palette.m3secondaryContainer
+        color: root.critical ? Colours.palette.error : Colours.palette.secondaryContainer
 
         // The picture the notification came with, e.g. the avatar on a Discord message
         Loader {
@@ -90,7 +91,7 @@ RowLayout {
 
             sourceComponent: StyledRect {
                 radius: Tokens.rounding.full
-                color: !root.hasImage ? "transparent" : root.critical ? Colours.palette.m3error : Colours.palette.m3secondaryContainer
+                color: !root.hasImage ? "transparent" : root.critical ? Colours.palette.error : Colours.palette.secondaryContainer
 
                 ColouredIcon {
                     anchors.centerIn: parent
@@ -124,7 +125,7 @@ RowLayout {
             Layout.maximumWidth: root.textWidth
 
             text: root.titleText
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.large
             elide: Text.ElideRight
         }
@@ -134,7 +135,7 @@ RowLayout {
 
             visible: text !== ""
             text: root.subText
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
             elide: Text.ElideRight
         }

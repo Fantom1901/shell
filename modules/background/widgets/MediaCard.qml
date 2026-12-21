@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -89,14 +90,14 @@ WidgetCard {
             implicitWidth: 64
             implicitHeight: 64
             radius: Tokens.rounding.large
-            color: Qt.alpha(Colours.palette.m3surfaceContainerHigh, 0.85)
+            color: Qt.alpha(Colours.palette.surfaceContainerHigh, 0.85)
             border.width: 1
-            border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.5)
+            border.color: Qt.alpha(Colours.palette.outlineVariant, 0.5)
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "album"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.builders.large.build()
             }
         }
@@ -105,7 +106,7 @@ WidgetCard {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             text: Tr.tr("Nothing playing")
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.title.small
         }
 
@@ -114,7 +115,7 @@ WidgetCard {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             text: Tr.tr("Play something in any app and it shows up here")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }
@@ -128,12 +129,12 @@ WidgetCard {
             implicitWidth: 76
             implicitHeight: 76
             radius: Tokens.rounding.large
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "album"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.large
             }
 
@@ -153,7 +154,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: media.source.title || Tr.tr("Unknown title")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -161,7 +162,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: media.source.artist || Tr.tr("Unknown artist")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 
@@ -220,7 +221,7 @@ WidgetCard {
             StyledText {
                 // Where a drag or scroll would land while one is in progress
                 text: media.lengthStr(classicSeek.preview >= 0 ? classicSeek.preview * media.source.length : media.source.position)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 
@@ -230,7 +231,7 @@ WidgetCard {
 
             StyledText {
                 text: media.unknownLength ? "--:--" : media.lengthStr(media.source.length)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -248,12 +249,12 @@ WidgetCard {
             Layout.fillHeight: true
             Layout.minimumHeight: 120
             radius: Tokens.rounding.large
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "album"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.builders.extraLarge.build()
             }
 
@@ -270,7 +271,7 @@ WidgetCard {
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
             text: media.source.title || Tr.tr("Unknown title")
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.title.small
         }
 
@@ -279,7 +280,7 @@ WidgetCard {
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
             text: media.source.artist || Tr.tr("Unknown artist")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
 

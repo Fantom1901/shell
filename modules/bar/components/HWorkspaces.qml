@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -50,7 +51,7 @@ StyledRect {
     implicitWidth: row.implicitWidth + Tokens.padding.extraSmall * 2
     implicitHeight: Tokens.sizes.bar.innerWidth
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.full
     visible: !fullscreen
 
@@ -88,12 +89,12 @@ StyledRect {
                 readonly property bool pilled: focused && Config.bar.workspaces.activeIndicator
                 readonly property color fgColour: {
                     if (pilled)
-                        return Colours.palette.m3onPrimary;
+                        return Colours.palette.onPrimary;
                     if (onOtherMonitor)
-                        return Colours.palette.m3outlineVariant;
+                        return Colours.palette.outlineVariant;
                     if (focused || occupied || Config.bar.workspaces.occupiedBg)
-                        return Colours.palette.m3onSurface;
-                    return Colours.layer(Colours.palette.m3outlineVariant, 2);
+                        return Colours.palette.onSurface;
+                    return Colours.layer(Colours.palette.outlineVariant, 2);
                 }
                 readonly property string wsName: Hypr.workspaces.values.find(w => w.id === ws)?.name ?? String(ws)
 
@@ -104,7 +105,7 @@ StyledRect {
                 StyledRect {
                     anchors.fill: parent
                     radius: Tokens.rounding.full
-                    color: cell.pilled ? Colours.palette.m3primary : Config.bar.workspaces.occupiedBg && cell.occupied ? Colours.layer(Colours.palette.m3surfaceContainerHighest, 2) : "transparent"
+                    color: cell.pilled ? Colours.palette.primary : Config.bar.workspaces.occupiedBg && cell.occupied ? Colours.layer(Colours.palette.surfaceContainerHighest, 2) : "transparent"
                 }
 
                 RowLayout {
@@ -135,7 +136,7 @@ StyledRect {
                             Layout.alignment: Qt.AlignVCenter
                             grade: 0
                             text: Icons.getAppCategoryIcon(modelData.lastIpcObject.class, "terminal")
-                            color: cell.pilled ? Colours.palette.m3onPrimary : cell.onOtherMonitor ? Colours.palette.m3outlineVariant : Colours.palette.m3onSurfaceVariant
+                            color: cell.pilled ? Colours.palette.onPrimary : cell.onOtherMonitor ? Colours.palette.outlineVariant : Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.small
                         }
                     }

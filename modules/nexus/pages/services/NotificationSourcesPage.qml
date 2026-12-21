@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -61,7 +62,7 @@ PageBase {
             Layout.rightMargin: Tokens.padding.largeIncreased
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("Rules are matched against the name an app puts on its notifications, ignoring case. The first matching rule wins, and anything with no rule is allowed.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -72,7 +73,7 @@ PageBase {
             Layout.rightMargin: Tokens.padding.largeIncreased
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("Allow shows the notification and keeps it. Discard shows the popup but keeps nothing. Silence does not show it at all.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -123,7 +124,7 @@ PageBase {
             Layout.bottomMargin: Tokens.spacing.small
             visible: root.rules.values.length === 0
             text: Tr.tr("No sources yet. Add one above to decide what it may do.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -159,7 +160,7 @@ PageBase {
 
                         MaterialIcon {
                             text: ruleRow.modelData.action === NotifSourceAction.Silence ? "notifications_off" : ruleRow.modelData.action === NotifSourceAction.Discard ? "mark_email_unread" : "notifications"
-                            color: Colours.palette.m3onSurfaceVariant
+                            color: Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.medium
                         }
 
@@ -174,7 +175,7 @@ PageBase {
                             icon: "delete"
                             type: IconButton.Text
                             isRound: true
-                            inactiveOnColour: Colours.palette.m3error
+                            inactiveOnColour: Colours.palette.error
                             font: Tokens.font.icon.medium
                             onClicked: root.removeRule(ruleRow.index)
                         }

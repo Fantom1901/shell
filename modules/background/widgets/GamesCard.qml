@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.misc
 import qs.services
@@ -42,7 +43,7 @@ WidgetCard {
         MaterialIcon {
             Layout.alignment: Qt.AlignHCenter
             text: GameLibrary.scanned && !GameLibrary.steamFound ? "videogame_asset_off" : "sports_esports"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.large
         }
 
@@ -55,7 +56,7 @@ WidgetCard {
                     return Tr.tr("Looking for games...");
                 return GameLibrary.steamFound ? Tr.tr("No games installed") : Tr.tr("Steam isn't installed");
             }
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.title.small
         }
 
@@ -65,7 +66,7 @@ WidgetCard {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             text: GameLibrary.steamFound ? Tr.tr("Games you install through Steam show up here") : Tr.tr("Install Steam and your games show up here")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
 

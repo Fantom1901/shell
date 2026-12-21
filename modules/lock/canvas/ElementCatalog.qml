@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.services
 import qs.utils
 
@@ -1067,15 +1068,15 @@ Singleton {
     function colour(name: string): color {
         switch (name) {
         case "variant":
-            return Colours.palette.m3onSurfaceVariant;
+            return Colours.palette.onSurfaceVariant;
         case "primary":
-            return Colours.palette.m3primary;
+            return Colours.palette.primary;
         case "secondary":
-            return Colours.palette.m3secondary;
+            return Colours.palette.secondary;
         case "tertiary":
-            return Colours.palette.m3tertiary;
+            return Colours.palette.tertiary;
         default:
-            return Colours.palette.m3onSurface;
+            return Colours.palette.onSurface;
         }
     }
 }

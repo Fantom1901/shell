@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -152,16 +153,16 @@ Item {
                 readonly property string look: Keybinds.keyState(key.modelData.key, root.mask)
                 readonly property bool chosen: root.selected === key.modelData.key
                 readonly property int combos: Keybinds.comboCount(key.modelData.key, root.mask)
-                readonly property color outline: key.look === "conflict" ? Colours.palette.m3error : (key.look === "bound" ? Colours.palette.m3primary : Colours.tPalette.m3outlineVariant)
+                readonly property color outline: key.look === "conflict" ? Colours.palette.error : (key.look === "bound" ? Colours.palette.primary : Colours.tPalette.outlineVariant)
 
                 x: key.modelData.x * root.unit
                 y: key.modelData.y * root.unit
                 implicitWidth: key.modelData.w * root.unit - root.gap
                 implicitHeight: key.modelData.h * root.unit - root.gap
                 radius: Tokens.rounding.small
-                color: key.chosen ? Colours.palette.m3primary : (key.look === "conflict" ? Qt.alpha(Colours.palette.m3error, 0.12) : (hover.containsMouse ? Colours.tPalette.m3surfaceContainerHighest : Colours.tPalette.m3surfaceContainerHigh))
+                color: key.chosen ? Colours.palette.primary : (key.look === "conflict" ? Qt.alpha(Colours.palette.error, 0.12) : (hover.containsMouse ? Colours.tPalette.surfaceContainerHighest : Colours.tPalette.surfaceContainerHigh))
                 border.width: key.look === "free" ? 1 : 2
-                border.color: key.chosen ? Colours.palette.m3primary : key.outline
+                border.color: key.chosen ? Colours.palette.primary : key.outline
 
                 // A plain MouseArea rather than a StateLayer: a StateLayer carries a Shape with
                 // the curve renderer for its ripple, and a hundred-odd of those took seconds to
@@ -192,7 +193,7 @@ Item {
                     minimumPointSize: 6
                     elide: Text.ElideRight
                     text: key.modelData.label
-                    color: key.chosen ? Colours.palette.m3onPrimary : (key.look === "free" ? Colours.palette.m3outline : Colours.palette.m3onSurface)
+                    color: key.chosen ? Colours.palette.onPrimary : (key.look === "free" ? Colours.palette.outline : Colours.palette.onSurface)
                     font: Tokens.font.label.builders.small.size(Math.max(7, Math.min(12, Math.round(root.unit * 0.28)))).weight(Font.Medium).build()
                 }
 
@@ -205,7 +206,7 @@ Item {
                     implicitWidth: 4
                     implicitHeight: 4
                     radius: Tokens.rounding.full
-                    color: key.chosen ? Colours.palette.m3onPrimary : Colours.palette.m3primary
+                    color: key.chosen ? Colours.palette.onPrimary : Colours.palette.primary
                 }
             }
         }

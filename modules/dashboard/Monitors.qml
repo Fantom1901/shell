@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -55,7 +56,7 @@ ColumnLayout {
 
                     Layout.fillWidth: true
                     implicitHeight: monitorContent.implicitHeight + Tokens.padding.large * 2
-                    color: Colours.tPalette.m3surfaceContainerHigh
+                    color: Colours.tPalette.surfaceContainerHigh
                     radius: Tokens.rounding.large
 
                     ColumnLayout {
@@ -69,7 +70,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             MaterialIcon {
                                 text: "monitor"
-                                color: Colours.palette.m3primary
+                                color: Colours.palette.primary
                             }
                             ColumnLayout {
                                 Layout.fillWidth: true
@@ -82,13 +83,13 @@ ColumnLayout {
                                 }
                                 StyledText {
                                     text: `${monitorDelegate.mon.width}x${monitorDelegate.mon.height}@${(monitorDelegate.mon.refreshRate ?? 0).toFixed(2)}Hz`
-                                    color: Colours.palette.m3onSurfaceVariant
+                                    color: Colours.palette.onSurfaceVariant
                                     font: Tokens.font.body.small
                                 }
                             }
                             StyledText {
                                 text: `ID: ${monitorDelegate.mon.id}`
-                                color: Colours.palette.m3onSurfaceVariant
+                                color: Colours.palette.onSurfaceVariant
                             }
                         }
 

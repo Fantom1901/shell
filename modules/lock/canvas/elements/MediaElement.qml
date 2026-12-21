@@ -5,9 +5,10 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
-import qs.components.images
+import qs.components.widgets
 import qs.services
 import qs.modules.dashboard.media
 
@@ -43,13 +44,13 @@ Item {
             implicitWidth: root.artSize
             implicitHeight: root.artSize
             radius: Tokens.rounding.large * root.s
-            color: Colours.tPalette.m3surfaceContainer
+            color: Colours.tPalette.surfaceContainer
             clip: true
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "music_note"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.builders.large.scale(root.s).build()
             }
 
@@ -68,7 +69,7 @@ Item {
             StyledText {
                 Layout.maximumWidth: 320 * root.s
                 text: root.source.title || Tr.tr("Nothing playing")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.medium.scale(root.s).weight(Font.DemiBold).build()
                 elide: Text.ElideRight
             }
@@ -76,7 +77,7 @@ Item {
             StyledText {
                 Layout.maximumWidth: 320 * root.s
                 text: root.source.artist ?? ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.builders.medium.scale(root.s).build()
                 elide: Text.ElideRight
             }
@@ -113,13 +114,13 @@ Item {
                     implicitWidth: 40 * root.s
                     implicitHeight: implicitWidth
                     radius: Tokens.rounding.full
-                    color: Colours.tPalette.m3surfaceContainer
+                    color: Colours.tPalette.surfaceContainer
                     opacity: modelData.ok ? 1 : 0.4
 
                     MaterialIcon {
                         anchors.centerIn: parent
                         text: button.modelData.icon
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         fontStyle: Tokens.font.icon.builders.medium.scale(root.s).build()
                     }
 

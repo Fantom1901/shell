@@ -4,6 +4,7 @@ import Quickshell.Services.Mpris
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -49,7 +50,7 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         text: root.source.artist || Tr.tr("Unknown artist")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.title.medium
         elide: Text.ElideRight
         animate: true
@@ -58,7 +59,7 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         text: root.source.album || Tr.tr("Unknown album")
-        color: Colours.palette.m3secondary
+        color: Colours.palette.secondary
         font: Tokens.font.title.medium
         elide: Text.ElideRight
         animate: true
@@ -81,7 +82,7 @@ ColumnLayout {
 
             Layout.preferredWidth: timeMetrics.width
             text: root.lengthStr(root.source.available ? root.source.position : -1)
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: timeMetrics.font
             horizontalAlignment: Text.AlignHCenter
         }
@@ -112,7 +113,7 @@ ColumnLayout {
         StyledText {
             Layout.preferredWidth: timeMetrics.width
             text: root.hasUnknownLength ? "--:--" : root.lengthStr(root.source.available ? root.source.length : -1)
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: timeMetrics.font
             horizontalAlignment: Text.AlignHCenter
         }
@@ -193,7 +194,7 @@ ColumnLayout {
 
         MaterialIcon {
             text: root.source.volume === 0 ? "volume_off" : "volume_up"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
 
@@ -213,7 +214,7 @@ ColumnLayout {
 
         MaterialIcon {
             text: Audio.muted || Audio.volume === 0 ? "volume_off" : Audio.volume < 0.5 ? "volume_down" : "volume_up"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
 

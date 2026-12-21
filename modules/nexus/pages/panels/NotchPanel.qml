@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -216,7 +217,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("Only the apps listed here come to the notch; with none listed every notification stays in the corner. Names are matched against what an app puts on its notifications, ignoring case.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -263,7 +264,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: appRow.modelData
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.body.medium
                         elide: Text.ElideRight
                     }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -78,7 +79,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             wrapMode: Text.Wrap
             text: Tr.tr("Pick the three readings each style of the system card shows. The two-reading variants show the first two.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 

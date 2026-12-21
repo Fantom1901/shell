@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -678,7 +679,7 @@ Item {
         onPaint: {
             const ctx = getContext("2d");
             ctx.clearRect(0, 0, width, height);
-            ctx.strokeStyle = Qt.alpha(Colours.palette.m3outline, 0.3);
+            ctx.strokeStyle = Qt.alpha(Colours.palette.outline, 0.3);
             ctx.lineWidth = 1;
             ctx.beginPath();
             for (let x = WidgetGrid.unit; x < width; x += WidgetGrid.unit) {
@@ -713,9 +714,9 @@ Item {
         width: (held?.w ?? 0) * WidgetGrid.unit - WidgetGrid.gap
         height: (held?.h ?? 0) * WidgetGrid.unit - WidgetGrid.gap
         radius: Tokens.rounding.extraLarge
-        color: root.dropValid ? Colours.palette.m3primary : Colours.palette.m3error
+        color: root.dropValid ? Colours.palette.primary : Colours.palette.error
         border.width: 2
-        border.color: Qt.alpha(root.dropValid ? Colours.palette.m3primary : Colours.palette.m3error, 0.6)
+        border.color: Qt.alpha(root.dropValid ? Colours.palette.primary : Colours.palette.error, 0.6)
         opacity: root.dropShown ? 0.22 : 0
 
         // Glides from cell to cell as the card is dragged over them, rather than ticking across
@@ -875,16 +876,16 @@ Item {
                 // The one thing here that throws something away, so it wears the error colour
                 HandleButton {
                     icon: "close"
-                    fill: Colours.palette.m3error
-                    ink: Colours.palette.m3onError
+                    fill: Colours.palette.error
+                    ink: Colours.palette.onError
                     onActivated: root.widgetConfig.entries.remove(handle.modelData.index)
                 }
 
                 // Only where there is another style to change to
                 HandleButton {
                     icon: "style"
-                    fill: Colours.palette.m3secondaryContainer
-                    ink: Colours.palette.m3onSecondaryContainer
+                    fill: Colours.palette.secondaryContainer
+                    ink: Colours.palette.onSecondaryContainer
                     visible: WidgetCatalog.typesFor(handle.modelData.id).length > 1
                     onActivated: root.stylingIndex = handle.modelData.index
                 }
@@ -895,8 +896,8 @@ Item {
                 // for a third button keep the default
                 HandleButton {
                     icon: "palette"
-                    fill: Colours.palette.m3tertiaryContainer
-                    ink: Colours.palette.m3onTertiaryContainer
+                    fill: Colours.palette.tertiaryContainer
+                    ink: Colours.palette.onTertiaryContainer
                     visible: handle.modelData.w >= 3
                     onActivated: root.cycleSurfaceStyle(handle.modelData.index)
                 }
@@ -933,16 +934,16 @@ Item {
         Pill {
             icon: "add"
             text: Tr.tr("Add widget")
-            fill: Colours.palette.m3secondaryContainer
-            ink: Colours.palette.m3onSecondaryContainer
+            fill: Colours.palette.secondaryContainer
+            ink: Colours.palette.onSecondaryContainer
             onActivated: root.addingWidget = true
         }
 
         Pill {
             icon: "check"
             text: Tr.tr("Done")
-            fill: Colours.palette.m3primary
-            ink: Colours.palette.m3onPrimary
+            fill: Colours.palette.primary
+            ink: Colours.palette.onPrimary
             onActivated: root.screenState.widgetEdit = false
         }
     }
@@ -1093,7 +1094,7 @@ Item {
             width: corner.arm
             height: corner.thick
             radius: corner.thick / 2
-            color: corner.active ? Colours.palette.m3primary : Colours.palette.m3onSurface
+            color: corner.active ? Colours.palette.primary : Colours.palette.onSurface
         }
 
         Rectangle {
@@ -1102,7 +1103,7 @@ Item {
             width: corner.thick
             height: corner.arm
             radius: corner.thick / 2
-            color: corner.active ? Colours.palette.m3primary : Colours.palette.m3onSurface
+            color: corner.active ? Colours.palette.primary : Colours.palette.onSurface
         }
 
         MouseArea {

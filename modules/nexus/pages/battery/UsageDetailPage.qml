@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus
@@ -68,7 +69,7 @@ PageBase {
                         anchors.centerIn: parent
                         visible: !bigIcon.visible
                         text: Usage.symbolOf(root.usageId)
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.icon.extraLarge
                     }
                 }
@@ -89,13 +90,13 @@ PageBase {
 
                         MaterialIcon {
                             text: Usage.categoryIcon(Usage.categoryOf(root.usageId))
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                             fontStyle: Tokens.font.icon.small
                         }
 
                         StyledText {
                             text: Usage.categoryName(Usage.categoryOf(root.usageId))
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                             font: Tokens.font.label.medium
                         }
                     }
@@ -142,7 +143,7 @@ PageBase {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: root.peak >= 0 ? Tr.tr("Used most around %1").arg(Qt.formatTime(new Date(2000, 0, 1, root.peak), "hh:00")) : Tr.tr("Not used yet")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                     }
                 }
@@ -187,7 +188,7 @@ PageBase {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     text: root.visits.length === 0 ? Tr.tr("When each visit was is kept from now on") : root.visits.length === 1 ? Tr.tr("1 visit") : Tr.tr("%1 visits, about %2 each").arg(root.visits.length).arg(Usage.duration(root.visits.reduce((a, v) => a + v.end - v.start, 0) / root.visits.length))
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
@@ -218,7 +219,7 @@ PageBase {
                             const day = parent.visit.back === 0 ? Tr.tr("Today") : parent.visit.back === 1 ? Tr.tr("Yesterday") : Qt.formatDate(d, "ddd");
                             return `${day}  ${times}`;
                         }
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
 
@@ -226,7 +227,7 @@ PageBase {
                         Layout.fillWidth: true
                         text: Usage.nameOf(parent.visit.app)
                         elide: Text.ElideRight
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                     }
 
@@ -284,7 +285,7 @@ PageBase {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
                 text: Tr.tr("An estimate: its share of the CPU, plus the screen and the rest of the machine while it was the app on screen")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
         }
@@ -325,7 +326,7 @@ PageBase {
 
         Layout.fillWidth: true
         implicitHeight: cardLayout.implicitHeight + Tokens.padding.large * 2
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
         radius: Tokens.rounding.extraLarge
 
         ColumnLayout {
@@ -358,7 +359,7 @@ PageBase {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
             text: parent.label
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
     }

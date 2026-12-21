@@ -9,6 +9,7 @@ import Quickshell.Widgets
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -371,9 +372,9 @@ Item {
                 width: root.cell
                 height: root.cell
                 radius: Tokens.rounding.medium
-                color: Qt.alpha(Colours.palette.m3onSurface, 0.04)
+                color: Qt.alpha(Colours.palette.onSurface, 0.04)
                 border.width: 1
-                border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.5)
+                border.color: Qt.alpha(Colours.palette.outlineVariant, 0.5)
             }
         }
 
@@ -421,7 +422,7 @@ Item {
                     implicitWidth: tabRow.implicitWidth + Tokens.padding.large * 2
                     implicitHeight: 36
                     radius: height / 2
-                    color: tab.current ? Colours.palette.m3secondaryContainer : "transparent"
+                    color: tab.current ? Colours.palette.secondaryContainer : "transparent"
 
                     Behavior on color {
                         CAnim {}
@@ -429,7 +430,7 @@ Item {
 
                     StateLayer {
                         radius: tab.radius
-                        color: tab.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                        color: tab.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                         onClicked: root.trayGroup = tab.modelData.id
                     }
 
@@ -441,13 +442,13 @@ Item {
 
                         MaterialIcon {
                             text: tab.modelData.icon
-                            color: tab.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: tab.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.small
                         }
 
                         StyledText {
                             text: tab.modelData.name
-                            color: tab.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: tab.current ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.large
                         }
                     }
@@ -487,7 +488,7 @@ Item {
                 height: 76
                 verticalAlignment: Text.AlignVCenter
                 text: Tr.tr("Everything here is on the dashboard already")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.large
             }
 
@@ -515,9 +516,9 @@ Item {
         height: root.span(spot?.h ?? root.newH)
         scale: spot ? 1 : 0.9
         radius: Tokens.rounding.extraLarge
-        color: spot && !spot.ok ? Qt.alpha(Colours.palette.m3error, 0.25) : Qt.alpha(Colours.palette.m3primaryContainer, 0.9)
+        color: spot && !spot.ok ? Qt.alpha(Colours.palette.error, 0.25) : Qt.alpha(Colours.palette.primaryContainer, 0.9)
         border.width: 2
-        border.color: spot && !spot.ok ? Colours.palette.m3error : Colours.palette.m3primary
+        border.color: spot && !spot.ok ? Colours.palette.error : Colours.palette.primary
 
         Behavior on x {
             enabled: root.newOverGrid
@@ -560,14 +561,14 @@ Item {
             MaterialIcon {
                 Layout.alignment: Qt.AlignHCenter
                 text: ghost.info?.icon ?? ""
-                color: Colours.palette.m3onPrimaryContainer
+                color: Colours.palette.onPrimaryContainer
                 fontStyle: Tokens.font.icon.large
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: ghost.info?.name ?? ""
-                color: Colours.palette.m3onPrimaryContainer
+                color: Colours.palette.onPrimaryContainer
                 font: Tokens.font.label.large
             }
         }
@@ -722,9 +723,9 @@ Item {
             anchors.fill: parent
             visible: root.editing
             radius: Tokens.rounding.extraLarge
-            color: tile.blocked ? Qt.alpha(Colours.palette.m3error, 0.2) : moveArea.containsMouse || tile.moving || tile.swapping ? Qt.alpha(Colours.palette.m3primary, 0.1) : "transparent"
+            color: tile.blocked ? Qt.alpha(Colours.palette.error, 0.2) : moveArea.containsMouse || tile.moving || tile.swapping ? Qt.alpha(Colours.palette.primary, 0.1) : "transparent"
             border.width: 2
-            border.color: tile.blocked ? Colours.palette.m3error : moveArea.containsMouse || tile.moving || tile.resizing || tile.swapping ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3outline, 0.6)
+            border.color: tile.blocked ? Colours.palette.error : moveArea.containsMouse || tile.moving || tile.resizing || tile.swapping ? Colours.palette.primary : Qt.alpha(Colours.palette.outline, 0.6)
 
             Behavior on color {
                 CAnim {}
@@ -782,8 +783,8 @@ Item {
                 icon: "close"
                 font: Tokens.font.icon.small
                 isRound: true
-                inactiveColour: Colours.palette.m3errorContainer
-                inactiveOnColour: Colours.palette.m3onErrorContainer
+                inactiveColour: Colours.palette.errorContainer
+                inactiveOnColour: Colours.palette.onErrorContainer
                 onClicked: root.removeTile(tile.tileId)
             }
 
@@ -795,14 +796,14 @@ Item {
                 implicitWidth: 22
                 implicitHeight: 22
                 radius: Tokens.rounding.small
-                color: resizeArea.containsMouse || tile.resizing ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3primary, 0.6)
+                color: resizeArea.containsMouse || tile.resizing ? Colours.palette.primary : Qt.alpha(Colours.palette.primary, 0.6)
                 visible: !tile.moving
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: "open_in_full"
                     rotation: 90
-                    color: Colours.palette.m3onPrimary
+                    color: Colours.palette.onPrimary
                     fontStyle: Tokens.font.icon.small
                 }
 
@@ -850,7 +851,7 @@ Item {
 
             StyledRect {
                 radius: Tokens.rounding.extraLarge
-                color: Colours.tPalette.m3surfaceContainer
+                color: Colours.tPalette.surfaceContainer
                 clip: true
 
                 Loader {
@@ -973,7 +974,7 @@ Item {
                 readonly property bool tall: height >= root.span(2) - 1
 
                 radius: on ? Tokens.rounding.extraLarge : Math.min(width, height) / 2
-                color: !available ? Qt.alpha(Colours.palette.m3onSurface, 0.06) : on ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainer
+                color: !available ? Qt.alpha(Colours.palette.onSurface, 0.06) : on ? Colours.palette.primary : Colours.tPalette.surfaceContainer
 
                 Behavior on radius {
                     Anim {
@@ -982,7 +983,7 @@ Item {
                 }
 
                 StateLayer {
-                    color: toggleRect.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                    color: toggleRect.on ? Colours.palette.onPrimary : Colours.palette.onSurface
                     radius: toggleRect.radius
                     disabled: !toggleRect.available
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -1007,7 +1008,7 @@ Item {
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: QuickToggles.icon(toggleRect.toggleId)
-                        color: toggleRect.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                        color: toggleRect.on ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                         fill: toggleRect.on ? 1 : 0
                         fontStyle: Tokens.font.icon.builders.large.scale(1.4).build()
                     }
@@ -1016,7 +1017,7 @@ Item {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         text: QuickToggles.name(toggleRect.toggleId)
-                        color: toggleRect.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                        color: toggleRect.on ? Colours.palette.onPrimary : Colours.palette.onSurface
                         font: Tokens.font.label.large
                         wrapMode: Text.WordWrap
                         maximumLineCount: 2
@@ -1027,7 +1028,7 @@ Item {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         text: QuickToggles.status(toggleRect.toggleId)
-                        color: toggleRect.on ? Qt.alpha(Colours.palette.m3onPrimary, 0.8) : Colours.palette.m3outline
+                        color: toggleRect.on ? Qt.alpha(Colours.palette.onPrimary, 0.8) : Colours.palette.outline
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }
@@ -1045,7 +1046,7 @@ Item {
                         Layout.fillWidth: !toggleRect.wide
                         horizontalAlignment: Text.AlignHCenter
                         text: QuickToggles.icon(toggleRect.toggleId)
-                        color: toggleRect.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
+                        color: toggleRect.on ? Colours.palette.onPrimary : Colours.palette.onSurfaceVariant
                         fill: toggleRect.on ? 1 : 0
                         fontStyle: Tokens.font.icon.large
                     }
@@ -1058,7 +1059,7 @@ Item {
                         StyledText {
                             Layout.fillWidth: true
                             text: QuickToggles.name(toggleRect.toggleId)
-                            color: toggleRect.on ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                            color: toggleRect.on ? Colours.palette.onPrimary : Colours.palette.onSurface
                             font: Tokens.font.label.large
                             elide: Text.ElideRight
                         }
@@ -1067,7 +1068,7 @@ Item {
                             Layout.fillWidth: true
                             visible: toggleRect.height >= root.cell
                             text: QuickToggles.status(toggleRect.toggleId)
-                            color: toggleRect.on ? Qt.alpha(Colours.palette.m3onPrimary, 0.8) : Colours.palette.m3outline
+                            color: toggleRect.on ? Qt.alpha(Colours.palette.onPrimary, 0.8) : Colours.palette.outline
                             font: Tokens.font.label.small
                             elide: Text.ElideRight
                         }
@@ -1105,7 +1106,7 @@ Item {
                 }
 
                 radius: Math.min(Math.min(width, height) / 2, Tokens.rounding.extraLarge)
-                color: Colours.tPalette.m3surfaceContainer
+                color: Colours.tPalette.surfaceContainer
                 clip: true
 
                 StyledRect {
@@ -1114,7 +1115,7 @@ Item {
                     width: sliderRect.vertical ? parent.width : Math.max(parent.radius * 2, parent.width * sliderRect.fraction)
                     height: sliderRect.vertical ? Math.max(parent.radius * 2, parent.height * sliderRect.fraction) : parent.height
                     radius: parent.radius
-                    color: Colours.palette.m3secondaryContainer
+                    color: Colours.palette.secondaryContainer
 
                     Behavior on width {
                         enabled: !sliderMouse.pressed && !sliderRect.vertical
@@ -1137,7 +1138,7 @@ Item {
                     x: sliderRect.vertical ? (parent.width - width) / 2 : Tokens.padding.large
                     y: sliderRect.vertical ? parent.height - height - Tokens.padding.large : (parent.height - height) / 2
                     text: sliderRect.kind === "volume" ? Icons.getVolumeIcon(Audio.volume, Audio.muted) : `brightness_${Math.round(sliderRect.fraction * 6) + 1}`
-                    color: Colours.palette.m3onSecondaryContainer
+                    color: Colours.palette.onSecondaryContainer
                     fontStyle: Tokens.font.icon.large
                 }
 
@@ -1145,7 +1146,7 @@ Item {
                     x: sliderRect.vertical ? (parent.width - width) / 2 : parent.width - width - Tokens.padding.large
                     y: sliderRect.vertical ? Tokens.padding.large : (parent.height - height) / 2
                     text: `${Math.round(sliderRect.fraction * 100)}%`
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.large
                 }
 
@@ -1179,10 +1180,10 @@ Item {
                 readonly property var device: [...Bluetooth.devices.values].find(d => d.state === BluetoothDeviceState.Connected) ?? null
 
                 radius: Tokens.rounding.extraLarge
-                color: on ? Colours.palette.m3primaryContainer : Colours.tPalette.m3surfaceContainer
+                color: on ? Colours.palette.primaryContainer : Colours.tPalette.surfaceContainer
 
                 StateLayer {
-                    color: btRect.on ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurface
+                    color: btRect.on ? Colours.palette.onPrimaryContainer : Colours.palette.onSurface
                     radius: btRect.radius
                     disabled: !QuickToggles.isAvailable("bluetooth")
                     onClicked: QuickToggles.toggle("bluetooth")
@@ -1193,7 +1194,7 @@ Item {
                     anchors.top: parent.top
                     anchors.margins: Tokens.padding.large
                     text: QuickToggles.icon("bluetooth")
-                    color: btRect.on ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+                    color: btRect.on ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.large
                 }
 
@@ -1203,7 +1204,7 @@ Item {
                     anchors.margins: Tokens.padding.small
                     type: IconButton.Text
                     icon: "arrow_outward"
-                    inactiveOnColour: btRect.on ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+                    inactiveOnColour: btRect.on ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
                     onClicked: root.openDetails("bluetooth")
                 }
 
@@ -1217,7 +1218,7 @@ Item {
                     StyledText {
                         Layout.fillWidth: true
                         text: Tr.tr("Bluetooth")
-                        color: btRect.on ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurface
+                        color: btRect.on ? Colours.palette.onPrimaryContainer : Colours.palette.onSurface
                         font: Tokens.font.title.large
                         elide: Text.ElideRight
                     }
@@ -1235,7 +1236,7 @@ Item {
                             return btRect.device.batteryAvailable ? Tr.tr("%1% · %2").arg(Math.round(btRect.device.battery * 100)).arg(name) : name;
                         }
 
-                        color: btRect.on ? Qt.alpha(Colours.palette.m3onPrimaryContainer, 0.75) : Colours.palette.m3outline
+                        color: btRect.on ? Qt.alpha(Colours.palette.onPrimaryContainer, 0.75) : Colours.palette.outline
                         font: Tokens.font.label.medium
                         elide: Text.ElideRight
                     }
@@ -1254,7 +1255,7 @@ Item {
                 readonly property var classes: [...new Set(appsRect.windows.map(t => t.lastIpcObject.class))]
 
                 radius: Math.min(height / 2, Tokens.rounding.extraLarge)
-                color: Colours.tPalette.m3surfaceContainer
+                color: Colours.tPalette.surfaceContainer
 
                 RowLayout {
                     anchors.fill: parent
@@ -1264,7 +1265,7 @@ Item {
 
                     MaterialIcon {
                         text: "info"
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.large
                     }
 
@@ -1279,7 +1280,7 @@ Item {
                             return Tr.trN("%n app is active", "%n apps are active", n);
                         }
 
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.body.medium
                         elide: Text.ElideRight
                     }
@@ -1308,7 +1309,7 @@ Item {
                 readonly property bool oneRow: height < root.span(2) - 1
 
                 radius: Tokens.rounding.extraLarge
-                color: Colours.tPalette.m3surfaceContainer
+                color: Colours.tPalette.surfaceContainer
 
                 GridLayout {
                     anchors.fill: parent
@@ -1352,18 +1353,18 @@ Item {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             radius: Math.min(height, width) / 2
-                            color: shortcut.index === 0 ? Colours.palette.m3secondaryContainer : Colours.layer(Colours.palette.m3surfaceContainerHigh, 2)
+                            color: shortcut.index === 0 ? Colours.palette.secondaryContainer : Colours.layer(Colours.palette.surfaceContainerHigh, 2)
 
                             StateLayer {
                                 radius: shortcut.radius
-                                color: Colours.palette.m3onSurface
+                                color: Colours.palette.onSurface
                                 onClicked: shortcut.modelData.action()
                             }
 
                             MaterialIcon {
                                 anchors.centerIn: parent
                                 text: shortcut.modelData.icon
-                                color: shortcut.index === 0 ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                                color: shortcut.index === 0 ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                                 fontStyle: Tokens.font.icon.medium
                             }
                         }
@@ -1385,7 +1386,7 @@ Item {
         implicitWidth: 104
         implicitHeight: 76
         radius: Tokens.rounding.large
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
         opacity: dragging ? 0.4 : 1
         scale: trayMouse.pressed && !dragging ? 0.95 : 1
 
@@ -1409,7 +1410,7 @@ Item {
             MaterialIcon {
                 Layout.alignment: Qt.AlignHCenter
                 text: trayTile.info.icon
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
 

@@ -1999,9 +1999,18 @@ QtObject {
             path: [],
             title: Tr.tr("Services"),
             section: Tr.tr("Service tuning"),
-            label: Tr.tr("Smart colour scheme"),
-            subtext: Tr.tr("Derive theme mode and variant from the wallpaper"),
-            keywords: "automatic theme wallpaper"
+            label: Tr.tr("Smart scheme mode"),
+            subtext: Tr.tr("Pick light or dark mode based on the wallpaper"),
+            keywords: "automatic theme wallpaper light dark"
+        },
+        {
+            page: "services",
+            path: [],
+            title: Tr.tr("Services"),
+            section: Tr.tr("Service tuning"),
+            label: Tr.tr("Smart scheme flavour"),
+            subtext: Tr.tr("Derive the dynamic scheme flavour from the wallpaper"),
+            keywords: "automatic theme wallpaper flavour"
         },
         {
             page: "services",

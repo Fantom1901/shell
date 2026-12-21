@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -129,7 +130,7 @@ Item {
                     width: parent.width
                     height: Math.max(3, parent.height * Math.min(1, bar.regrowing ? bar.target * bar.grow : bar.shown))
                     radius: Math.min(width / 2, Tokens.rounding.small)
-                    color: bar.value <= 0 ? Colours.palette.m3surfaceContainerHighest : bar.index === root.accent ? Colours.palette.m3tertiary : Colours.palette.m3primary
+                    color: bar.value <= 0 ? Colours.palette.surfaceContainerHighest : bar.index === root.accent ? Colours.palette.tertiary : Colours.palette.primary
                 }
 
                 MouseArea {
@@ -153,7 +154,7 @@ Item {
                     implicitWidth: tipCol.implicitWidth + Tokens.padding.medium * 2
                     implicitHeight: tipCol.implicitHeight + Tokens.padding.small * 2
                     radius: tipDetail.visible ? Tokens.rounding.medium : Tokens.rounding.full
-                    color: Colours.palette.m3inverseSurface
+                    color: Colours.palette.inverseSurface
 
                     Column {
                         id: tipCol
@@ -162,7 +163,7 @@ Item {
 
                         StyledText {
                             text: root.byDay ? Usage.duration(bar.value) : `${root.labelFor(bar.index)} · ${Usage.duration(bar.value)}`
-                            color: Colours.palette.m3inverseOnSurface
+                            color: Colours.palette.inverseOnSurface
                             font: Tokens.font.label.small
                         }
 
@@ -171,7 +172,7 @@ Item {
 
                             visible: text !== ""
                             text: barHover.containsMouse && root.detailFor ? root.detailFor(bar.index) : ""
-                            color: Colours.palette.m3inverseOnSurface
+                            color: Colours.palette.inverseOnSurface
                             opacity: 0.8
                             font: Tokens.font.label.small
                         }
@@ -201,7 +202,7 @@ Item {
                 d.setDate(d.getDate() - (6 - modelData));
                 return modelData === 6 ? Tr.tr("Today") : Qt.formatDate(d, "ddd");
             }
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
     }

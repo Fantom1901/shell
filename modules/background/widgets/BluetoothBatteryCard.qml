@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Bluetooth
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -49,7 +50,7 @@ WidgetCard {
 
             MaterialIcon {
                 text: Icons.getBluetoothIcon(device.modelData.icon ?? "")
-                color: device.low ? Colours.palette.m3error : Colours.palette.m3primary
+                color: device.low ? Colours.palette.error : Colours.palette.primary
                 fontStyle: Tokens.font.icon.small
             }
 
@@ -57,19 +58,19 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: device.modelData.name || Tr.tr("Unknown device")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.medium
             }
 
             StyledText {
                 text: Strings.percentOne(device.modelData.battery)
-                color: device.low ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: device.low ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 
             MaterialIcon {
                 text: Icons.getBatteryIcon(device.modelData.battery)
-                color: device.low ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: device.low ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.small
             }
         }
@@ -84,7 +85,7 @@ WidgetCard {
         // Three different nothings: the radio is off, nothing is connected, or what is connected has no
         // battery to report
         text: !bt.adapterOn ? Tr.tr("Bluetooth is off") : bt.connected.length === 0 ? Tr.tr("No connected devices") : Tr.tr("No battery readings")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 }

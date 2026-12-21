@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -31,7 +32,7 @@ StyledRect {
     Layout.fillWidth: true
     implicitHeight: layout.implicitHeight + Tokens.padding.large * 2
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.extraLarge
 
     ColumnLayout {
@@ -56,7 +57,7 @@ StyledRect {
                     const level = Math.round(root.device.percentage * 6);
                     return level >= 6 ? "battery_full" : `battery_${level}_bar`;
                 }
-                color: root.device.percentage <= 0.2 && !root.charging ? Colours.palette.m3error : Colours.palette.m3primary
+                color: root.device.percentage <= 0.2 && !root.charging ? Colours.palette.error : Colours.palette.primary
                 fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.5).build()
                 fill: 1
             }
@@ -68,7 +69,7 @@ StyledRect {
                 StyledText {
                     text: Strings.percentOne(root.device.percentage)
                     font: Tokens.font.headline.medium
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                 }
 
                 StyledText {
@@ -81,7 +82,7 @@ StyledRect {
                         return root.device.timeToEmpty > 0 ? Tr.tr("On battery · %1 left").arg(root.formatDuration(root.device.timeToEmpty)) : Tr.tr("On battery");
                     }
                     font: Tokens.font.body.medium
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     elide: Text.ElideRight
                 }
             }
@@ -94,14 +95,14 @@ StyledRect {
                     Layout.alignment: Qt.AlignRight
                     text: `${root.device.changeRate.toFixed(1)} W`
                     font: Tokens.font.title.medium
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignRight
                     text: root.charging ? Tr.tr("charging rate") : Tr.tr("power draw")
                     font: Tokens.font.label.small
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                 }
             }
         }
@@ -167,7 +168,7 @@ StyledRect {
                 return Tr.tr("Power Saver is pausing: %1").arg(paused.join(", "));
             }
             font: Tokens.font.label.small
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             wrapMode: Text.WordWrap
         }
     }

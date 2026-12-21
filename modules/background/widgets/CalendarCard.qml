@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.background
@@ -156,7 +157,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 text: Qt.locale().dayName(modelData, Locale.NarrowFormat)
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.label.small
             }
         }
@@ -178,14 +179,14 @@ WidgetCard {
                     implicitWidth: 28
                     implicitHeight: 28
                     radius: Tokens.rounding.full
-                    color: cell.modelData.today ? Colours.palette.m3primary : "transparent"
+                    color: cell.modelData.today ? Colours.palette.primary : "transparent"
                 }
 
                 StyledText {
                     anchors.centerIn: parent
                     text: cell.modelData.day
                     font: Tokens.font.label.medium
-                    color: cell.modelData.today ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                    color: cell.modelData.today ? Colours.palette.onPrimary : Colours.palette.onSurface
                     opacity: cell.modelData.inMonth ? 1 : 0.3
                 }
             }
@@ -215,7 +216,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     text: weekDay.modelData.weekday.toUpperCase()
-                    color: weekDay.modelData.today ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                    color: weekDay.modelData.today ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 
@@ -224,12 +225,12 @@ WidgetCard {
                     implicitWidth: 34
                     implicitHeight: 34
                     radius: Tokens.rounding.full
-                    color: weekDay.modelData.today ? Colours.palette.m3primary : "transparent"
+                    color: weekDay.modelData.today ? Colours.palette.primary : "transparent"
 
                     StyledText {
                         anchors.centerIn: parent
                         text: weekDay.modelData.day
-                        color: weekDay.modelData.today ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
+                        color: weekDay.modelData.today ? Colours.palette.onPrimary : Colours.palette.onSurface
                         font: Tokens.font.title.medium
                         opacity: weekDay.modelData.weekend && !weekDay.modelData.today ? 0.6 : 1
                     }
@@ -247,7 +248,7 @@ WidgetCard {
 
         sourceComponent: StyledRect {
             radius: Tokens.rounding.large
-            color: Colours.palette.m3surfaceContainerHigh
+            color: Colours.palette.surfaceContainerHigh
             clip: true
 
             StyledRect {
@@ -259,14 +260,14 @@ WidgetCard {
                 implicitHeight: monthLabel.implicitHeight + Tokens.padding.small * 2
                 topLeftRadius: Tokens.rounding.large
                 topRightRadius: Tokens.rounding.large
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
 
                 StyledText {
                     id: monthLabel
 
                     anchors.centerIn: parent
                     text: Qt.formatDate(cal.now, "MMMM").toUpperCase()
-                    color: Colours.palette.m3onPrimary
+                    color: Colours.palette.onPrimary
                     font: Tokens.font.label.builders.medium.letterSpacing(1.5).weight(Font.Bold).build()
                 }
 
@@ -282,7 +283,7 @@ WidgetCard {
                         implicitWidth: Tokens.padding.extraSmall * 1.5
                         implicitHeight: Tokens.padding.extraSmall * 1.5
                         radius: Tokens.rounding.full
-                        color: Colours.palette.m3surfaceContainerHigh
+                        color: Colours.palette.surfaceContainerHigh
                     }
                 }
             }
@@ -299,7 +300,7 @@ WidgetCard {
                 fontSizeMode: Text.Fit
                 minimumPointSize: Tokens.font.label.small.pointSize
                 text: cal.now.getDate()
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.clock.size(300).weight(Font.Bold).build()
             }
 
@@ -313,7 +314,7 @@ WidgetCard {
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
                 text: `${Qt.formatDate(cal.now, "dddd")} \u00b7 ${cal.now.getFullYear()}`
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.label.builders.large.weight(Font.DemiBold).build()
             }
         }
@@ -361,7 +362,7 @@ WidgetCard {
                         required property int index
 
                         readonly property bool alarm: entry.modelData.kind === "alarm"
-                        readonly property color accent: entry.modelData.overdue ? Colours.palette.m3error : entry.alarm ? Colours.palette.m3tertiary : Colours.palette.m3primary
+                        readonly property color accent: entry.modelData.overdue ? Colours.palette.error : entry.alarm ? Colours.palette.tertiary : Colours.palette.primary
 
                         Layout.fillWidth: true
                         Layout.topMargin: entry.modelData.first && entry.index > 0 ? Tokens.spacing.small : 0
@@ -372,7 +373,7 @@ WidgetCard {
                             elide: Text.ElideRight
                             opacity: entry.modelData.first ? 1 : 0
                             text: cal.dayLabel(entry.modelData)
-                            color: entry.modelData.overdue ? Colours.palette.m3error : entry.modelData.day === cal.now.toDateString() ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                            color: entry.modelData.overdue ? Colours.palette.error : entry.modelData.day === cal.now.toDateString() ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                             font: Tokens.font.label.builders.medium.weight(Font.DemiBold).build()
                         }
 
@@ -415,7 +416,7 @@ WidgetCard {
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
                                     text: entry.modelData.text
-                                    color: Colours.palette.m3onSurface
+                                    color: Colours.palette.onSurface
                                     font: Tokens.font.body.small
                                 }
 
@@ -440,21 +441,21 @@ WidgetCard {
                 MaterialIcon {
                     Layout.alignment: Qt.AlignHCenter
                     text: "event_available"
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.2).build()
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: Tr.tr("Nothing coming up")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.small
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: Tr.tr("No deadlines or alarms this week")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }

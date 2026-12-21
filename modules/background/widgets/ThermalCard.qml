@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -62,10 +63,10 @@ WidgetCard {
     // while cool, its tertiary as things warm up, and the error colour once it is close to the limit
     function heatColour(heat: real): color {
         if (heat >= 0.8)
-            return Colours.palette.m3error;
+            return Colours.palette.error;
         if (heat >= 0.5)
-            return Colours.palette.m3tertiary;
-        return Colours.palette.m3primary;
+            return Colours.palette.tertiary;
+        return Colours.palette.primary;
     }
 
     function heatWord(heat: real): string {
@@ -143,7 +144,7 @@ WidgetCard {
         verticalAlignment: Text.AlignVCenter
         wrapMode: Text.Wrap
         text: Tr.tr("No temperature sensors found")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
@@ -181,7 +182,7 @@ WidgetCard {
 
             StyledText {
                 text: compact.hot ? Units.formatSensorTemp(compact.hot.value) : "–"
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
             }
 
@@ -189,7 +190,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: compact.hot ? compact.hot.label : Sensors.loaded ? Tr.tr("No sensors") : ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -214,7 +215,7 @@ WidgetCard {
                     StyledRect {
                         anchors.fill: parent
                         radius: Tokens.rounding.full
-                        color: Colours.palette.m3surfaceContainerHighest
+                        color: Colours.palette.surfaceContainerHighest
                     }
 
                     StyledRect {
@@ -241,7 +242,7 @@ WidgetCard {
 
         readonly property bool known: gauge.value > 0
         readonly property real heat: gauge.known ? Sensors.heat(gauge.value, gauge.crit) : 0
-        readonly property color colour: gauge.known ? therm.heatColour(gauge.heat) : Colours.palette.m3outline
+        readonly property color colour: gauge.known ? therm.heatColour(gauge.heat) : Colours.palette.outline
 
         Layout.fillWidth: true
         spacing: Tokens.spacing.small
@@ -255,7 +256,7 @@ WidgetCard {
             sweepAngle: 270
             value: gauge.known ? gauge.value / (gauge.crit > 0 ? gauge.crit : 100) : 0
             fgColour: gauge.colour
-            bgColour: Colours.palette.m3surfaceContainerHighest
+            bgColour: Colours.palette.surfaceContainerHighest
 
             // Short and without overshoot: it only moves once every few seconds
             Behavior on clampedVal {
@@ -267,7 +268,7 @@ WidgetCard {
             StyledText {
                 anchors.centerIn: parent
                 text: gauge.known ? Units.formatSensorTemp(gauge.value) : "–"
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
             }
 
@@ -289,7 +290,7 @@ WidgetCard {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: gauge.label
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.label.medium
             }
 
@@ -308,7 +309,7 @@ WidgetCard {
 
                 MaterialIcon {
                     text: "mode_fan"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.size(Tokens.font.label.small.pointSize).build()
                 }
 
@@ -316,7 +317,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: gauge.fan ? `${gauge.fan.value}` : ""
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -330,7 +331,7 @@ WidgetCard {
         readonly property bool isFan: row.modelData.kind === "fan"
         // A fan has no limit to measure against; it is drawn against a brisk laptop fan's top speed instead
         readonly property real fill: row.isFan ? Math.min(1, row.modelData.value / 6000) : Sensors.heat(row.modelData.value, row.modelData.crit)
-        readonly property color colour: row.isFan ? Colours.palette.m3secondary : therm.heatColour(row.fill)
+        readonly property color colour: row.isFan ? Colours.palette.secondary : therm.heatColour(row.fill)
 
         width: ListView.view.width
         // A touch shorter than the text would make it, so a laptop's usual six readings fit the card without
@@ -348,7 +349,7 @@ WidgetCard {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: row.modelData.label
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.medium
         }
 
@@ -356,7 +357,7 @@ WidgetCard {
             implicitWidth: 64
             implicitHeight: 4
             radius: Tokens.rounding.full
-            color: Colours.palette.m3surfaceContainerHighest
+            color: Colours.palette.surfaceContainerHighest
 
             StyledRect {
                 width: Math.max(height, parent.width * Math.max(0, Math.min(1, row.fill)))
@@ -370,7 +371,7 @@ WidgetCard {
             Layout.preferredWidth: 64
             horizontalAlignment: Text.AlignRight
             text: row.isFan ? Tr.tr("%1 RPM").arg(row.modelData.value) : Units.formatSensorTemp(row.modelData.value)
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }

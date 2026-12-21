@@ -7,6 +7,7 @@ import Quickshell.Io
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -187,7 +188,7 @@ Item {
                 implicitHeight: pathText.implicitHeight + Tokens.padding.small * 2
 
                 radius: Tokens.rounding.full
-                color: Colours.tPalette.m3surfaceContainerHigh
+                color: Colours.tPalette.surfaceContainerHigh
 
                 StyledText {
                     id: pathText
@@ -200,7 +201,7 @@ Item {
                     // The directory while picking, the open note's name otherwise
                     text: root.browsing ? Paths.shortenHome(root.currentPath) : (root.selectedPath === "" ? "" : root.selectedPath.split("/").pop())
                     elide: Text.ElideLeft
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }
@@ -266,7 +267,7 @@ Item {
             visible: root.browsing || implicitHeight > 0.5
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
             clip: true
 
             Behavior on implicitHeight {
@@ -280,7 +281,7 @@ Item {
                 visible: list.count === 0 && !browser.loading
                 horizontalAlignment: Text.AlignHCenter
                 text: Tr.tr("This folder is empty")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
             }
 
             StyledListView {
@@ -308,11 +309,11 @@ Item {
                     width: ListView.view.width
                     implicitHeight: entryRow.implicitHeight + Tokens.padding.small * 2
                     radius: Tokens.rounding.medium
-                    color: entry.isSelected ? Colours.tPalette.m3secondaryContainer : "transparent"
+                    color: entry.isSelected ? Colours.tPalette.secondaryContainer : "transparent"
 
                     StateLayer {
                         radius: entry.radius
-                        color: entry.isSelected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                        color: entry.isSelected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                         onClicked: {
                             if (entry.modelData.isDir)
                                 root.enter(entry.modelData);
@@ -332,7 +333,7 @@ Item {
 
                         MaterialIcon {
                             text: entry.modelData.isDir ? "folder" : "description"
-                            color: entry.isSelected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: entry.isSelected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.small
                         }
 
@@ -340,7 +341,7 @@ Item {
                             Layout.fillWidth: true
                             text: entry.modelData.name
                             elide: Text.ElideRight
-                            color: entry.isSelected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                            color: entry.isSelected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                             font: Tokens.font.body.small
                         }
                     }
@@ -357,14 +358,14 @@ Item {
             Layout.fillHeight: true
 
             radius: Tokens.rounding.large
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
 
             StyledText {
                 anchors.centerIn: parent
                 visible: root.selectedPath === "" || !root.selectedIsText
                 horizontalAlignment: Text.AlignHCenter
                 text: root.selectedIsText ? "" : (root.selectedPath === "" ? Tr.tr("Select a note to edit") : Tr.tr("This does not look like a text file"))
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
             }
 
             StyledFlickable {
@@ -386,9 +387,9 @@ Item {
                     wrapMode: TextEdit.Wrap
                     selectByMouse: true
                     persistentSelection: true
-                    color: Colours.palette.m3onSurface
-                    selectionColor: Qt.alpha(Colours.palette.m3primary, 0.4)
-                    selectedTextColor: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
+                    selectionColor: Qt.alpha(Colours.palette.primary, 0.4)
+                    selectedTextColor: Colours.palette.onSurface
                     font: Tokens.font.body.medium
                     renderType: Text.NativeRendering
 

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -49,14 +50,14 @@ ColumnLayout {
 
     StyledText {
         text: root.steam ? Tr.tr("Steam download") : Tr.tr("Download")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
     StyledText {
         Layout.maximumWidth: root.nameWidth
         text: root.name
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.label.large
         elide: Text.ElideRight
     }
@@ -70,13 +71,13 @@ ColumnLayout {
         // An unknown total has no proportion to fill, so the bar sits empty rather than pretending
         // to be part way through
         value: root.known ? root.progress : 0
-        fgColour: Colours.palette.m3primary
+        fgColour: Colours.palette.primary
     }
 
     StyledText {
         text: root.status
         visible: text !== ""
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.small
     }
 
@@ -84,7 +85,7 @@ ColumnLayout {
         Layout.topMargin: Tokens.spacing.extraSmall
         visible: root.others > 0
         text: Tr.trCtx("%1 more downloading", "how many other downloads are running").arg(root.others)
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.label.small
     }
 }

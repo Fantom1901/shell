@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -36,7 +37,7 @@ Item {
 
             horizontalAlignment: Text.AlignHCenter
             text: Stopwatch.display
-            color: Stopwatch.running ? Colours.palette.m3primary : Colours.palette.m3onSurface
+            color: Stopwatch.running ? Colours.palette.primary : Colours.palette.onSurface
             font: Tokens.font.mono.builders.large.size(Tokens.font.headline.small.pointSize).weight(Font.Bold).build()
 
             Behavior on color {
@@ -55,7 +56,7 @@ Item {
                 // TRANSLATORS: %1 = a lap number, %2 = how long that lap has been running
                 ? Tr.tr("Lap %1 · %2").arg(Stopwatch.laps.length + 1).arg(Stopwatch.format(Stopwatch.currentSplit))
                 : root.statusText
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Stopwatch.laps.length > 0 ? Tokens.font.mono.small : Tokens.font.label.medium
         }
 
@@ -120,7 +121,7 @@ Item {
 
                 readonly property bool fastest: lapRow.modelData.index === Stopwatch.fastestLap
                 readonly property bool slowest: lapRow.modelData.index === Stopwatch.slowestLap
-                readonly property color splitColour: lapRow.fastest ? Colours.palette.m3primary : lapRow.slowest ? Colours.palette.m3error : Colours.palette.m3onSurface
+                readonly property color splitColour: lapRow.fastest ? Colours.palette.primary : lapRow.slowest ? Colours.palette.error : Colours.palette.onSurface
 
                 anchors.left: ListView.view.contentItem.left
                 anchors.right: ListView.view.contentItem.right
@@ -141,7 +142,7 @@ Item {
 
                         // TRANSLATORS: %1 = a lap number
                         text: Tr.tr("Lap %1").arg(lapRow.modelData.index)
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
 
@@ -154,7 +155,7 @@ Item {
                     // The reading the lap was taken at, so the list also reads as a running total
                     StyledText {
                         text: Stopwatch.format(lapRow.modelData.at)
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.mono.small
                     }
                 }

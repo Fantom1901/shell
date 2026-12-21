@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -20,7 +21,7 @@ ColumnLayout {
         first: true
         last: true
         icon: Equalizer.available ? "check_circle" : "error"
-        colour: Equalizer.available ? Colours.palette.m3tertiary : Colours.palette.m3error
+        colour: Equalizer.available ? Colours.palette.tertiary : Colours.palette.error
         headline: Equalizer.available ? Tr.tr("Running") : Tr.tr("Not loaded by PipeWire")
         text: Equalizer.available ? Tr.tr("Tune the bands and pick a preset in the dashboard's media tab.") : Tr.tr("Copy assets/pipewire/caelestia-eq.conf to ~/.config/pipewire/pipewire.conf.d and restart PipeWire.")
     }

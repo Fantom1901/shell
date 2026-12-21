@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.misc
 import qs.components.widgets
@@ -34,7 +35,7 @@ Item {
             Layout.fillWidth: true
             visible: !CalendarEvents.ready
             wrapMode: Text.Wrap
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.medium
             text: {
                 if (!CalendarEvents.available)

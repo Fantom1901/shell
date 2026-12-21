@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -203,7 +204,7 @@ PageBase {
             implicitHeight: 300
             color: "transparent"
             radius: Tokens.rounding.large
-            border.color: arranger.issue ? Colours.palette.m3error : arranger.dirty ? Colours.palette.m3primary : Colours.palette.m3outlineVariant
+            border.color: arranger.issue ? Colours.palette.error : arranger.dirty ? Colours.palette.primary : Colours.palette.outlineVariant
             border.width: 1
 
             onWidthChanged: arranger.fit()
@@ -276,8 +277,8 @@ PageBase {
                         anchors.fill: parent
                         anchors.margins: 1
                         radius: Tokens.rounding.medium
-                        color: monitorBox.isSelected ? Colours.palette.m3primaryContainer : Colours.palette.m3surfaceContainerHigh
-                        border.color: monitorBox.isSelected ? Colours.palette.m3primary : monitorBox.isCurrentScreen ? Colours.palette.m3secondary : "transparent"
+                        color: monitorBox.isSelected ? Colours.palette.primaryContainer : Colours.palette.surfaceContainerHigh
+                        border.color: monitorBox.isSelected ? Colours.palette.primary : monitorBox.isCurrentScreen ? Colours.palette.secondary : "transparent"
                         border.width: monitorBox.isSelected || monitorBox.isCurrentScreen ? 2 : 0
 
                         Behavior on color {
@@ -301,7 +302,7 @@ PageBase {
                             visible: monitorBox.height > 78
                             text: "monitor"
                             fontStyle: Tokens.font.icon.medium
-                            color: monitorBox.isSelected ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: monitorBox.isSelected ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
                         }
 
                         StyledText {
@@ -309,7 +310,7 @@ PageBase {
                             Layout.maximumWidth: monitorBox.width
                             text: monitorBox.modelData.name
                             font: Tokens.font.body.small
-                            color: monitorBox.isSelected ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: monitorBox.isSelected ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
                             elide: Text.ElideRight
                         }
 
@@ -318,7 +319,7 @@ PageBase {
                             visible: monitorBox.height > 54
                             text: monitorBox.mon ? Monitors.modeResolution(monitorBox.mon) : ""
                             font: Tokens.font.label.small
-                            color: monitorBox.isSelected ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: monitorBox.isSelected ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
                             opacity: 0.85
                         }
 
@@ -328,7 +329,7 @@ PageBase {
                             visible: monitorBox.isCurrentScreen && monitorBox.height > 96
                             text: "lock"
                             fontStyle: Tokens.font.icon.small
-                            color: monitorBox.isSelected ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+                            color: monitorBox.isSelected ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
                             opacity: 0.55
                         }
                     }
@@ -406,14 +407,14 @@ PageBase {
             MaterialIcon {
                 text: arranger.issue ? "error" : "pending"
                 fontStyle: Tokens.font.icon.small
-                color: arranger.issue ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: arranger.issue ? Colours.palette.error : Colours.palette.onSurfaceVariant
             }
 
             StyledText {
                 Layout.fillWidth: true
                 text: arranger.issue || Tr.tr("Arrangement not applied yet")
                 font: Tokens.font.label.medium
-                color: arranger.issue ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: arranger.issue ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 elide: Text.ElideRight
             }
 
@@ -482,7 +483,7 @@ PageBase {
                         MaterialIcon {
                             text: monitorItem.isDisabled ? "desktop_access_disabled" : "monitor"
                             fontStyle: Tokens.font.icon.medium
-                            color: monitorItem.isDisabled ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                            color: monitorItem.isDisabled ? Colours.palette.error : Colours.palette.onSurfaceVariant
                             opacity: monitorItem.isDisabled ? 0.7 : 1.0
                         }
 
@@ -510,7 +511,7 @@ PageBase {
                                     const rr = m.refreshRate ?? 0;
                                     return Tr.tr("%1×%2 @ %3 Hz").arg(m.width).arg(m.height).arg(Monitors.formatRate(rr));
                                 }
-                                color: monitorItem.isDisabled ? Colours.palette.m3error : Colours.palette.m3outline
+                                color: monitorItem.isDisabled ? Colours.palette.error : Colours.palette.outline
                                 font: Tokens.font.label.small
                                 elide: Text.ElideRight
                             }
@@ -518,7 +519,7 @@ PageBase {
 
                         MaterialIcon {
                             text: "chevron_right"
-                            color: Colours.palette.m3onSurfaceVariant
+                            color: Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.medium
                         }
                     }

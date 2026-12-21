@@ -5,6 +5,7 @@ Item {
     id: root
 
     required property ScreenState screenState
+    required property bool fullscreen
     required property Item sidebarPanel
     property alias osdPanel: content.osdPanel
     property alias sessionPanel: content.sessionPanel
@@ -19,7 +20,7 @@ Item {
     property bool stackSame: true
 
     visible: height > 0
-    anchors.topMargin: -5
+    anchors.topMargin: content.nonAnimHeight > 0 ? 0 : -5
     implicitWidth: stackSame ? Math.max(sidebarPanel.width, content.implicitWidth) : content.implicitWidth
     implicitHeight: content.implicitHeight
 
@@ -32,5 +33,10 @@ Item {
 
         anchors.topMargin: -root.anchors.topMargin
         screenState: root.screenState
+        fullscreen: root.fullscreen
+    }
+
+    Behavior on anchors.topMargin {
+        Anim {}
     }
 }

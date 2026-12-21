@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -22,14 +23,14 @@ RowLayout {
     MaterialIcon {
         animate: true
         text: Weather.icon
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         fontStyle: Tokens.font.icon.builders.extraLarge.scale(root.uiScale).build()
     }
 
     StyledText {
         animate: true
         text: Weather.temp
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.headline.builders.medium.scale(root.uiScale).weight(Font.DemiBold).build()
     }
 
@@ -38,7 +39,7 @@ RowLayout {
         Layout.topMargin: Tokens.padding.small * root.uiScale
         Layout.bottomMargin: Tokens.padding.small * root.uiScale
         implicitWidth: 1
-        color: Qt.alpha(Colours.palette.m3onSurface, 0.3)
+        color: Qt.alpha(Colours.palette.onSurface, 0.3)
     }
 
     ColumnLayout {
@@ -47,7 +48,7 @@ RowLayout {
         StyledText {
             animate: true
             text: Weather.description
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.builders.large.scale(root.uiScale).weight(Font.DemiBold).build()
         }
 
@@ -58,7 +59,7 @@ RowLayout {
                 // TRANSLATORS: %1/%2 = today's high and low, %3 = apparent temperature, units included
                 return Tr.tr("H %1  L %2 · feels %3").arg(Weather.formatTemp(today?.maxTempC)).arg(Weather.formatTemp(today?.minTempC)).arg(Weather.feelsLike);
             }
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.builders.medium.scale(root.uiScale).build()
         }
     }

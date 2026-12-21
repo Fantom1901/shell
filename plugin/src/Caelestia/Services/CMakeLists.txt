@@ -24,6 +24,7 @@ qml_module(caelestia-services
         downloads.cpp
         adbdiscovery.cpp
         kdeconnectdaemon.cpp
+        recorder.cpp
     LIBRARIES
         Qt::Concurrent
         Qt::DBus
@@ -32,6 +33,7 @@ qml_module(caelestia-services
         PkgConfig::Aubio
         PkgConfig::Cava
         Sensors::Sensors
+        caelestia::caelestia
         caelestia-util
         caelestia-core
         caelestia-config

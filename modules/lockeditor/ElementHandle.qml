@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.canvas
@@ -158,9 +159,9 @@ Item {
         anchors.fill: parent
         anchors.margins: -3 / root.zoom
         radius: 6 / root.zoom
-        color: root.listHovered && !root.inSelection ? Qt.alpha(Colours.palette.m3primary, 0.12) : "transparent"
+        color: root.listHovered && !root.inSelection ? Qt.alpha(Colours.palette.primary, 0.12) : "transparent"
         border.width: (root.inSelection || root.listHovered ? 2 : 1.5) / root.zoom
-        border.color: root.inSelection || root.listHovered ? Colours.palette.m3primary : Qt.alpha(Colours.palette.m3onSurface, 0.7)
+        border.color: root.inSelection || root.listHovered ? Colours.palette.primary : Qt.alpha(Colours.palette.onSurface, 0.7)
         visible: root.inSelection || root.listHovered || body.containsMouse
     }
 
@@ -179,9 +180,9 @@ Item {
         width: size
         height: size
         radius: size / 2
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         border.width: 2 / root.zoom
-        border.color: Colours.palette.m3onPrimary
+        border.color: Colours.palette.onPrimary
 
         MouseArea {
             anchors.fill: parent

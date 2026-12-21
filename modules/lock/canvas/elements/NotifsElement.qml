@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock
@@ -18,7 +19,7 @@ Item {
     StyledRect {
         anchors.fill: parent
         radius: Tokens.rounding.extraLarge
-        color: (root.opts.card ?? true) ? Colours.tPalette.m3surfaceContainer : "transparent"
+        color: (root.opts.card ?? true) ? Colours.tPalette.surfaceContainer : "transparent"
         clip: true
 
         NotifDock {

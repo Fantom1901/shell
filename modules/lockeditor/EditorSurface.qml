@@ -6,6 +6,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.canvas
@@ -689,7 +690,7 @@ Item {
     // Behind the stage
     Rectangle {
         anchors.fill: parent
-        color: Colours.palette.m3surfaceContainerLowest
+        color: Colours.palette.surfaceContainerLowest
     }
 
     // Empty space around the stage: dropping the selection
@@ -707,13 +708,13 @@ Item {
         y: stage.y - 1
         width: stage.width * root.zoom + 2
         height: stage.height * root.zoom + 2
-        color: Colours.palette.m3outlineVariant
+        color: Colours.palette.outlineVariant
 
         layer.enabled: true
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 24
-            shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.7)
+            shadowColor: Qt.alpha("black", 0.7)
         }
     }
 
@@ -768,7 +769,7 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    color: Colours.palette.m3scrim
+                    color: "black"
                     opacity: 0.4 * backdrop.blur
                 }
             }
@@ -788,7 +789,7 @@ Item {
                     ctx.lineWidth = 1 / root.zoom;
                     // Faint lines at every step, stronger ones at every cell
                     for (const [every, alpha] of [[root.step, 0.25], [root.cell, 1]]) {
-                        ctx.strokeStyle = Qt.alpha(Colours.palette.m3outline, alpha);
+                        ctx.strokeStyle = Qt.alpha(Colours.palette.outline, alpha);
                         ctx.beginPath();
                         for (let x = every; x < width; x += every) {
                             ctx.moveTo(x, 0);
@@ -898,9 +899,9 @@ Item {
             width: root.selectionBox.width + pad * 2
             height: root.selectionBox.height + pad * 2
             radius: 8 / root.zoom
-            color: Qt.alpha(Colours.palette.m3primary, 0.06)
+            color: Qt.alpha(Colours.palette.primary, 0.06)
             border.width: 1.5 / root.zoom
-            border.color: Qt.alpha(Colours.palette.m3primary, 0.8)
+            border.color: Qt.alpha(Colours.palette.primary, 0.8)
         }
 
         // The box being drawn over empty space
@@ -908,9 +909,9 @@ Item {
             id: bandRect
 
             visible: band.banding
-            color: Qt.alpha(Colours.palette.m3primary, 0.12)
+            color: Qt.alpha(Colours.palette.primary, 0.12)
             border.width: 1.5 / root.zoom
-            border.color: Colours.palette.m3primary
+            border.color: Colours.palette.primary
         }
 
         // The guides a drag is lined up with, while it is
@@ -919,7 +920,7 @@ Item {
             x: root.guideX - width / 2
             width: 1.5 / root.zoom
             height: stage.height
-            color: Colours.palette.m3tertiary
+            color: Colours.palette.tertiary
         }
 
         Rectangle {
@@ -927,7 +928,7 @@ Item {
             y: root.guideY - height / 2
             width: stage.width
             height: 1.5 / root.zoom
-            color: Colours.palette.m3tertiary
+            color: Colours.palette.tertiary
         }
     }
 
@@ -961,7 +962,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         visible: root.sheet !== "" || root.confirmingDiscard
-        color: Qt.alpha(Colours.palette.m3scrim, 0.5)
+        color: Qt.alpha("black", 0.5)
 
         MouseArea {
             anchors.fill: parent
@@ -1008,7 +1009,7 @@ Item {
         implicitWidth: discard.implicitWidth + Tokens.padding.extraLarge * 2
         implicitHeight: discard.implicitHeight + Tokens.padding.extraLarge * 2
         radius: Tokens.rounding.extraLarge
-        color: Colours.palette.m3surfaceContainerHigh
+        color: Colours.palette.surfaceContainerHigh
 
         ColumnLayout {
             id: discard
@@ -1018,13 +1019,13 @@ Item {
 
             StyledText {
                 text: Tr.tr("Leave without saving?")
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.large
             }
 
             StyledText {
                 text: Tr.tr("The changes made since opening the editor will be lost.")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.medium
             }
 

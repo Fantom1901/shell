@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -112,7 +113,7 @@ PageBase {
             visible: root.widgetsConfig.entries.values.length === 0
             wrapMode: Text.Wrap
             text: Tr.tr("Nothing on the desktop yet. Add a widget below to show one.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
         }
 
@@ -177,7 +178,7 @@ PageBase {
                     StyledText {
                         Layout.fillWidth: true
                         text: Paths.shortenHome(root.widgetsConfig.photoDir)
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.label.small
                         elide: Text.ElideMiddle
                     }

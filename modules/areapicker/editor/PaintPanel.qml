@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -19,7 +20,7 @@ StyledRect {
 
     readonly property bool typing: picker.hexFocused
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.large
     implicitWidth: 244
 
@@ -117,7 +118,7 @@ StyledRect {
                         radius: Tokens.rounding.full
                         color: root.editor.swatchColour(modelData)
                         border.width: current ? 3 : 1
-                        border.color: current ? Colours.palette.m3onSurface : Colours.palette.m3outlineVariant
+                        border.color: current ? Colours.palette.onSurface : Colours.palette.outlineVariant
 
                         MaterialIcon {
                             anchors.centerIn: parent
@@ -195,7 +196,7 @@ StyledRect {
                     Layout.minimumWidth: 36
                     horizontalAlignment: Text.AlignRight
                     text: `${Math.round(root.editor.transparency)}%`
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }
@@ -215,7 +216,7 @@ StyledRect {
     component SectionLabel: StyledText {
         Layout.fillWidth: true
         Layout.topMargin: Tokens.spacing.small
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 

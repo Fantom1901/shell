@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.layouts
@@ -44,13 +45,13 @@ Item {
 
             MaterialIcon {
                 text: Weather.icon
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.builders.large.scale(root.s).build()
             }
 
             StyledText {
                 text: Weather.temp
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.large.scale(root.s).weight(Font.DemiBold).build()
             }
         }
@@ -65,21 +66,21 @@ Item {
             MaterialIcon {
                 Layout.alignment: Qt.AlignHCenter
                 text: Weather.icon
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.builders.extraLarge.scale(root.s * 2.4).build()
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: Weather.temp
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.headline.builders.large.scale(root.s * 1.6).weight(Font.Bold).build()
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: Weather.description
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.title.builders.medium.scale(root.s).build()
             }
         }

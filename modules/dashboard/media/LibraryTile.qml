@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -40,7 +41,7 @@ Item {
         anchors.right: parent.right
         implicitHeight: width
         radius: Tokens.rounding.medium
-        color: Colours.tPalette.m3surfaceContainerHighest
+        color: Colours.tPalette.surfaceContainerHighest
 
         CoverArt {
             anchors.fill: parent
@@ -79,7 +80,7 @@ Item {
             radius: art.radius
             color: "transparent"
             border.width: root.current || root.selected ? 2 : 0
-            border.color: Colours.palette.m3primary
+            border.color: Colours.palette.primary
         }
 
         StateLayer {
@@ -96,7 +97,7 @@ Item {
             implicitWidth: folderIcon.implicitWidth + Tokens.padding.small
             implicitHeight: folderIcon.implicitHeight + Tokens.padding.small
             radius: Tokens.rounding.full
-            color: Qt.alpha(Colours.palette.m3scrim, 0.55)
+            color: Qt.alpha("black", 0.55)
 
             MaterialIcon {
                 id: folderIcon
@@ -115,7 +116,7 @@ Item {
             anchors.margins: Tokens.padding.small
             visible: root.selectable || root.playing
             text: root.selectable ? (root.selected ? "check_circle" : "radio_button_unchecked") : "graphic_eq"
-            color: root.selected || !root.selectable ? Colours.palette.m3primary : "white"
+            color: root.selected || !root.selectable ? Colours.palette.primary : "white"
             fontStyle: Tokens.font.icon.medium
             fill: 1
         }
@@ -165,7 +166,7 @@ Item {
         StyledText {
             Layout.fillWidth: true
             text: root.item.name ?? ""
-            color: root.current ? Colours.palette.m3primary : Colours.palette.m3onSurface
+            color: root.current ? Colours.palette.primary : Colours.palette.onSurface
             font: Tokens.font.body.small
             elide: Text.ElideRight
         }
@@ -174,7 +175,7 @@ Item {
             Layout.fillWidth: true
             visible: (root.item.subtitle ?? "") !== ""
             text: root.item.subtitle ?? ""
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             elide: Text.ElideRight
         }

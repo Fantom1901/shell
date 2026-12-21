@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -90,7 +91,7 @@ ConnectedRect {
 
             MaterialIcon {
                 text: root.icon
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
                 fill: 1
             }
@@ -112,7 +113,7 @@ ConnectedRect {
                     anchors.right: parent.right
                     visible: root.combos.length === 0
                     text: Tr.tr("Not set")
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
 
@@ -131,7 +132,7 @@ ConnectedRect {
                             required property string modelData
 
                             radius: Tokens.rounding.small
-                            color: root.clashing.length > 0 ? Qt.alpha(Colours.palette.m3error, 0.15) : Colours.tPalette.m3surfaceContainerHighest
+                            color: root.clashing.length > 0 ? Qt.alpha(Colours.palette.error, 0.15) : Colours.tPalette.surfaceContainerHighest
                             implicitWidth: chipLabel.implicitWidth + Tokens.padding.small * 2
                             implicitHeight: chipLabel.implicitHeight + Tokens.padding.extraSmall * 2
 
@@ -140,7 +141,7 @@ ConnectedRect {
 
                                 anchors.centerIn: parent
                                 text: Keybinds.pretty(chip.modelData)
-                                color: root.clashing.length > 0 ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                                color: root.clashing.length > 0 ? Colours.palette.error : Colours.palette.onSurfaceVariant
                                 font: Tokens.font.label.small
                             }
                         }
@@ -151,21 +152,21 @@ ConnectedRect {
             MaterialIcon {
                 visible: root.entry.overridden
                 text: "edit"
-                color: Colours.palette.m3tertiary
+                color: Colours.palette.tertiary
                 fontStyle: Tokens.font.icon.small
             }
 
             MaterialIcon {
                 visible: root.clashing.length > 0
                 text: "warning"
-                color: Colours.palette.m3error
+                color: Colours.palette.error
                 fontStyle: Tokens.font.icon.medium
             }
 
             MaterialIcon {
                 text: "expand_more"
                 rotation: root.expanded ? 180 : 0
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
 
                 Behavior on rotation {
@@ -192,7 +193,7 @@ ConnectedRect {
             Layout.fillWidth: true
             visible: root.clashing.length > 0
             text: Tr.tr("Also used by %1").arg(root.clashing.join(", "))
-            color: Colours.palette.m3error
+            color: Colours.palette.error
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

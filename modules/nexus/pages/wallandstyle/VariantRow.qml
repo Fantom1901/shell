@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -30,7 +31,7 @@ ConnectedRect {
 
         MaterialIcon {
             text: root.variant.icon
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.medium
         }
 
@@ -48,7 +49,7 @@ ConnectedRect {
             StyledText {
                 Layout.fillWidth: true
                 text: root.variant.description
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
             }
@@ -57,7 +58,7 @@ ConnectedRect {
         MaterialIcon {
             visible: root.current
             text: "check"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.medium
         }
     }

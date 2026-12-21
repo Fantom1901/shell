@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -58,7 +59,7 @@ Item {
             Layout.minimumWidth: 0
             text: CalendarEvents.titleOf(root.event)
             elide: Text.ElideRight
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: root.titleFont
         }
 
@@ -70,7 +71,7 @@ Item {
                     return CalendarEvents.relativeLabel(root.event);
                 return CalendarEvents.timeLabel(root.event, root.day);
             }
-            color: root.ongoing ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+            color: root.ongoing ? Colours.palette.primary : Colours.palette.onSurfaceVariant
             font: root.timeFont
         }
     }

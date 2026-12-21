@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -12,7 +13,7 @@ StyledRect {
     required property var lock
 
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     clip: true
 
     NotifDock {

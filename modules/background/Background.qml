@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.effects
@@ -231,7 +232,7 @@ Variants {
             anchors.fill: parent
             visible: deskEditor.progress > 0
             opacity: deskEditor.progress
-            color: Colours.palette.m3surfaceContainerLowest
+            color: Colours.palette.surfaceContainerLowest
         }
 
         Elevation {

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -297,14 +298,14 @@ StyledListView {
 
                 StyledText {
                     text: holder.modelData.text ?? ""
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
 
                 StyledText {
                     Layout.fillWidth: true
                     text: holder.modelData.count ?? ""
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.label.small
                 }
             }
@@ -313,7 +314,7 @@ StyledListView {
             StyledRect {
                 anchors.fill: parent
                 visible: holder.draggingThis
-                color: Colours.tPalette.m3surfaceContainerHighest
+                color: Colours.tPalette.surfaceContainerHighest
                 radius: Tokens.rounding.medium
             }
 

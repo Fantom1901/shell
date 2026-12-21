@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.services
@@ -87,7 +88,7 @@ WidgetCard {
         visible: !todo.focusView && todo.shown.length === 0
         wrapMode: Text.Wrap
         text: todo.mode === "today" ? Tr.tr("Nothing due today") : Tr.tr("Nothing to do")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.medium
     }
 
@@ -137,7 +138,7 @@ WidgetCard {
                     MaterialIcon {
                         anchors.centerIn: parent
                         text: "radio_button_unchecked"
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.small
                     }
 
@@ -154,14 +155,14 @@ WidgetCard {
                     Layout.minimumWidth: 0
                     text: taskRow.modelData.text
                     elide: Text.ElideRight
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.body.small
                 }
 
                 StyledText {
                     visible: text !== ""
                     text: todo.deadlineText(taskRow.modelData)
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -190,7 +191,7 @@ WidgetCard {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: todo.focused ? Todo.listName(todo.focused.listId) : ""
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     font: Tokens.font.label.builders.small.weight(Font.DemiBold).build()
                 }
 
@@ -200,7 +201,7 @@ WidgetCard {
                     maximumLineCount: 2
                     elide: Text.ElideRight
                     text: todo.focused?.text ?? ""
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.title.medium
                 }
             }
@@ -212,18 +213,18 @@ WidgetCard {
                 implicitWidth: 48
                 implicitHeight: 48
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3primaryContainer
+                color: Colours.palette.primaryContainer
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: "check"
-                    color: Colours.palette.m3onPrimaryContainer
+                    color: Colours.palette.onPrimaryContainer
                     fontStyle: Tokens.font.icon.medium
                 }
 
                 StateLayer {
                     radius: Tokens.rounding.full
-                    color: Colours.palette.m3onPrimaryContainer
+                    color: Colours.palette.onPrimaryContainer
                     disabled: todo.preview
                     onClicked: Todo.toggleDone(todo.focused.id)
                 }
@@ -240,7 +241,7 @@ WidgetCard {
 
             MaterialIcon {
                 text: parent.overdue ? "alarm" : "schedule"
-                color: parent.overdue ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: parent.overdue ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.small
             }
 
@@ -249,13 +250,13 @@ WidgetCard {
                 Layout.minimumWidth: 0
                 elide: Text.ElideRight
                 text: todo.countdownText(todo.focused)
-                color: parent.overdue ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                color: parent.overdue ? Colours.palette.error : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
 
             StyledText {
                 text: todo.open.length <= 1 ? Tr.tr("Nothing else waiting") : Tr.tr("+%1 more").arg(todo.open.length - 1)
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
         }
@@ -274,14 +275,14 @@ WidgetCard {
         MaterialIcon {
             Layout.alignment: Qt.AlignHCenter
             text: "task_alt"
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             fontStyle: Tokens.font.icon.large
         }
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: Tr.tr("All clear")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
 

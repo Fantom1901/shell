@@ -8,6 +8,7 @@ import Quickshell.Widgets
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -189,13 +190,13 @@ StyledRect {
     // Busy reads warm: the usual colour, then tertiary, then error once it is pinning a core
     function heatColour(fraction: real): color {
         if (fraction >= 0.8)
-            return Colours.palette.m3error;
+            return Colours.palette.error;
         if (fraction >= 0.5)
-            return Colours.palette.m3tertiary;
-        return Colours.palette.m3primary;
+            return Colours.palette.tertiary;
+        return Colours.palette.primary;
     }
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.large
     implicitWidth: 860
     implicitHeight: layout.implicitHeight + Tokens.padding.medium * 2
@@ -296,7 +297,7 @@ StyledRect {
                 topPadding: Tokens.padding.medium
                 bottomPadding: Tokens.padding.medium
                 placeholderText: Tr.tr("Search by name, command or PID")
-                bg.color: Colours.tPalette.m3surfaceContainerHigh
+                bg.color: Colours.tPalette.surfaceContainerHigh
                 onTextChanged: root.query = text
                 Keys.onEscapePressed: event => {
                     if (text !== "")
@@ -324,7 +325,7 @@ StyledRect {
                 Layout.leftMargin: Tokens.spacing.small
                 Layout.rightMargin: Tokens.spacing.small
                 text: Tr.trN("%n process", "%n processes", root.visiblePids.length)
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.medium
             }
         }
@@ -333,7 +334,7 @@ StyledRect {
             Layout.fillWidth: true
             implicitHeight: header.implicitHeight
             radius: Tokens.rounding.full
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
 
             RowLayout {
                 id: header
@@ -434,7 +435,7 @@ StyledRect {
             topPadding: Tokens.padding.large
             bottomPadding: Tokens.padding.large
             text: root.processes.length === 0 ? Tr.tr("Reading processes…") : root.query ? Tr.tr("No processes match \"%1\"").arg(root.query) : Tr.tr("Nothing to show")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.body.small
         }
     }
@@ -458,13 +459,13 @@ StyledRect {
         StyledRect {
             anchors.fill: parent
             radius: Tokens.rounding.medium
-            color: row.confirming ? Qt.alpha(Colours.palette.m3error, 0.14) : row.selected ? Colours.palette.m3secondaryContainer : "transparent"
+            color: row.confirming ? Qt.alpha(Colours.palette.error, 0.14) : row.selected ? Colours.palette.secondaryContainer : "transparent"
 
             StateLayer {
                 id: rowLayer
 
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
-                color: row.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                color: row.selected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                 onClicked: event => {
                     list.forceActiveFocus();
                     if (event.button === Qt.RightButton)
@@ -489,7 +490,7 @@ StyledRect {
                 implicitWidth: 32
                 implicitHeight: 32
                 radius: Tokens.rounding.full
-                color: Colours.tPalette.m3surfaceContainerHighest
+                color: Colours.tPalette.surfaceContainerHighest
 
                 IconImage {
                     anchors.centerIn: parent
@@ -503,7 +504,7 @@ StyledRect {
                     anchors.centerIn: parent
                     visible: !row.icon
                     text: row.proc?.kernel ? "memory" : row.proc?.mine ? "terminal" : "admin_panel_settings"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.small
                 }
             }
@@ -520,7 +521,7 @@ StyledRect {
                     Layout.fillWidth: true
                     text: row.title
                     font: Tokens.font.body.medium
-                    color: row.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurface
+                    color: row.selected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurface
                     elide: Text.ElideRight
                 }
 
@@ -528,7 +529,7 @@ StyledRect {
                     Layout.fillWidth: true
                     text: row.confirming ? (row.proc?.mine ? Tr.tr("End this process? Force quit if it won't close") : Tr.tr("Owned by another user - you'll be asked for your password")) : `${row.proc?.pid ?? ""}  ·  ${row.proc?.command ?? ""}`
                     font: Tokens.font.label.small
-                    color: row.confirming ? Colours.palette.m3error : Colours.palette.m3outline
+                    color: row.confirming ? Colours.palette.error : Colours.palette.outline
                     elide: Text.ElideRight
                 }
             }
@@ -547,7 +548,7 @@ StyledRect {
                 columnWidth: root.memoryWidth
                 text: root.formatBytes(row.proc?.memoryBytes ?? 0)
                 fraction: (row.proc?.memoryBytes ?? 0) / root.maxMemory
-                barColour: Colours.palette.m3secondary
+                barColour: Colours.palette.secondary
                 dim: (row.proc?.memoryBytes ?? 0) === 0
             }
 
@@ -605,8 +606,8 @@ StyledRect {
                 visible: row.confirming
                 text: Tr.tr("End")
                 type: ButtonBase.Filled
-                inactiveColour: Colours.palette.m3error
-                inactiveOnColour: Colours.palette.m3onError
+                inactiveColour: Colours.palette.error
+                inactiveOnColour: Colours.palette.onError
                 onClicked: root.endProcess(row.modelData, false)
             }
 
@@ -614,8 +615,8 @@ StyledRect {
                 visible: row.confirming
                 text: Tr.tr("Force quit")
                 type: ButtonBase.Tonal
-                inactiveColour: Colours.palette.m3errorContainer
-                inactiveOnColour: Colours.palette.m3onErrorContainer
+                inactiveColour: Colours.palette.errorContainer
+                inactiveOnColour: Colours.palette.onErrorContainer
                 onClicked: root.endProcess(row.modelData, true)
             }
         }
@@ -641,7 +642,7 @@ StyledRect {
             horizontalAlignment: Text.AlignRight
             text: cell.text
             font: Tokens.font.body.small
-            color: cell.dim ? Colours.palette.m3outline : Colours.palette.m3onSurface
+            color: cell.dim ? Colours.palette.outline : Colours.palette.onSurface
             elide: Text.ElideRight
         }
 
@@ -651,7 +652,7 @@ StyledRect {
             // Kept in place when hidden, so every figure in a row sits on the same line
             opacity: cell.showBar ? 1 : 0
             radius: height / 2
-            color: Colours.tPalette.m3surfaceContainerHighest
+            color: Colours.tPalette.surfaceContainerHighest
 
             StyledRect {
                 anchors.left: parent.left
@@ -702,14 +703,14 @@ StyledRect {
             StyledText {
                 text: sortHeader.title
                 font: Tokens.font.label.medium
-                color: sortHeader.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                color: sortHeader.active ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                 elide: Text.ElideRight
             }
 
             MaterialIcon {
                 visible: sortHeader.active
                 text: root.sortDescending ? "arrow_downward" : "arrow_upward"
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.small
             }
 

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.services
@@ -40,7 +41,7 @@ StyledRect {
     implicitWidth: row.implicitWidth + Tokens.padding.medium * 2 * root.uiScale
     implicitHeight: row.implicitHeight + Tokens.padding.medium * 2 * root.uiScale
     radius: Tokens.rounding.full
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
 
     RowLayout {
         id: row
@@ -77,7 +78,7 @@ StyledRect {
             width: parent.width
             height: parent.height
             radius: button.pressed ? Tokens.rounding.medium : height / 2
-            color: button.danger ? Colours.palette.m3errorContainer : Colours.palette.m3secondaryContainer
+            color: button.danger ? Colours.palette.errorContainer : Colours.palette.secondaryContainer
             opacity: button.hovered ? 1 : 0
             scale: button.pressed ? 0.88 : button.hovered ? 1 : 0.5
 
@@ -108,8 +109,8 @@ StyledRect {
             text: root.builtinActions[button.modelData.id].icon
             color: {
                 if (button.hovered)
-                    return button.danger ? Colours.palette.m3onErrorContainer : Colours.palette.m3onSecondaryContainer;
-                return button.danger ? Colours.palette.m3error : Colours.palette.m3onSurface;
+                    return button.danger ? Colours.palette.onErrorContainer : Colours.palette.onSecondaryContainer;
+                return button.danger ? Colours.palette.error : Colours.palette.onSurface;
             }
             fontStyle: Tokens.font.icon.builders.medium.scale(root.uiScale * 1.1).build()
             fill: button.hovered ? 1 : 0

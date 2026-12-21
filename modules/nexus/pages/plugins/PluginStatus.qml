@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -14,7 +15,7 @@ ConnectedRect {
     property string icon
     property string headline
     property string text
-    property color colour: Colours.palette.m3onSurfaceVariant
+    property color colour: Colours.palette.onSurfaceVariant
 
     Layout.fillWidth: true
     implicitHeight: row.implicitHeight + Tokens.padding.large * 2
@@ -51,7 +52,7 @@ ConnectedRect {
                 Layout.fillWidth: true
                 visible: text !== ""
                 text: root.text
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.medium
                 wrapMode: Text.Wrap
             }

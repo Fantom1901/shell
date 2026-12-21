@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -18,13 +19,13 @@ StyledRect {
     implicitWidth: row.implicitWidth + Tokens.padding.small * 2
     implicitHeight: row.implicitHeight + Tokens.padding.small * 2
     radius: Tokens.rounding.full
-    color: Colours.palette.m3surfaceContainer
+    color: Colours.palette.surfaceContainer
 
     layer.enabled: true
     layer.effect: MultiEffect {
         shadowEnabled: true
         blurMax: 16
-        shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.6)
+        shadowColor: Qt.alpha("black", 0.6)
     }
 
     RowLayout {
@@ -138,6 +139,6 @@ StyledRect {
         Layout.topMargin: Tokens.padding.small
         Layout.bottomMargin: Tokens.padding.small
         implicitWidth: 1
-        color: Qt.alpha(Colours.palette.m3onSurface, 0.2)
+        color: Qt.alpha(Colours.palette.onSurface, 0.2)
     }
 }

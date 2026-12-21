@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -36,7 +37,7 @@ Item {
 
     // How badly the wallpaper fights the text: light text over a bright wallpaper (or dark over a dark
     // one) reads as 1, a wallpaper that already contrasts with the scheme as 0. Below a third it is fine
-    readonly property real clash: Math.max(0, ((Colours.light ? 1 - Colours.wallLuminance : Colours.wallLuminance) - 0.35) / 0.65)
+    readonly property real clash: Math.max(0, (((Colours.mode === Colours.Light) ? 1 - Colours.wallLuminance : Colours.wallLuminance) - 0.35) / 0.65)
     // The least plate a card keeps for its text to stay readable over that wallpaper. Only lifts a
     // plate that is there at all: an opacity of 0 is asking for bare content and still gets it
     readonly property real legibleFloor: root.clash * (root.pureBlur ? 0.55 : 0.8)
@@ -50,7 +51,7 @@ Item {
     // toggle is off - asking for a frosted card and getting flat paint would be the toggle winning
     // over the style rather than the two agreeing
     property bool blur: root.wallpaper !== null && root.plateVisible && !root.material && !GameMode.enabled && PowerSaving.blur && (root.pureBlur || root.frosted || GlobalConfig.background.desktopWidgets.blur)
-    readonly property color plateColour: root.material ? Colours.palette.m3surfaceContainer : root.frosted ? Colours.palette.m3surfaceContainerHigh : Colours.palette.m3surface
+    readonly property color plateColour: root.material ? Colours.palette.surfaceContainer : root.frosted ? Colours.palette.surfaceContainerHigh : Colours.palette.surface
     property real radius: Tokens.rounding.extraLarge
     property real padding: Tokens.padding.largeIncreased
     default property alias content: col.data
@@ -103,10 +104,10 @@ Item {
     layer.enabled: (root.plateVisible || root.clear) && PowerSaving.shadows
     layer.effect: MultiEffect {
         shadowEnabled: true
-        shadowColor: Colours.palette.m3shadow
+        shadowColor: "black"
         // A light card wants a lighter, softer shadow: the dark one it shares with dark mode made light
         // cards look smudged at the edges rather than lifted
-        shadowOpacity: root.clear ? (Colours.light ? 0.35 : 0.6) : (root.material ? 0.25 : 0.35) * (Colours.light ? 0.55 : 1)
+        shadowOpacity: root.clear ? ((Colours.mode === Colours.Light) ? 0.35 : 0.6) : (root.material ? 0.25 : 0.35) * ((Colours.mode === Colours.Light) ? 0.55 : 1)
         shadowBlur: root.clear ? 0.3 : 0.6
         shadowVerticalOffset: root.clear ? 1 : 4
     }
@@ -150,7 +151,7 @@ Item {
             gradient: Gradient {
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3onSurface, 0.10)
+                    color: Qt.alpha(Colours.palette.onSurface, 0.10)
                 }
                 GradientStop {
                     position: 0.45
@@ -166,11 +167,11 @@ Item {
     StyledRect {
         anchors.fill: parent
         radius: root.radius
-        color: Qt.alpha(Colours.palette.m3primary, root.material ? 0 : root.pureBlur ? 0.02 : 0.04)
+        color: Qt.alpha(Colours.palette.primary, root.material ? 0 : root.pureBlur ? 0.02 : 0.04)
         border.width: 1
         // In light mode the edge of glass catches the light rather than darkening, so a see-through card
         // gets a bright rim there instead of a grey line (a material one keeps its outline)
-        border.color: Colours.light && !root.material ? Qt.rgba(1, 1, 1, 0.6) : Qt.alpha(Colours.palette.m3outlineVariant, root.material ? 0.7 : 0.5)
+        border.color: (Colours.mode === Colours.Light) && !root.material ? Qt.rgba(1, 1, 1, 0.6) : Qt.alpha(Colours.palette.outlineVariant, root.material ? 0.7 : 0.5)
         opacity: root.plateOpacity
         visible: root.plateVisible
     }
@@ -211,7 +212,7 @@ Item {
             MaterialIcon {
                 visible: root.icon !== ""
                 text: root.icon
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.small
             }
 
@@ -222,7 +223,7 @@ Item {
                 text: root.title.toUpperCase()
                 // The muted variant washes out against a busy or clashing wallpaper, so the header
                 // steps up to the full text colour once the wallpaper starts to fight it
-                color: root.clash > 0.3 ? Colours.palette.m3onSurface : Colours.palette.m3onSurfaceVariant
+                color: root.clash > 0.3 ? Colours.palette.onSurface : Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.builders.small.letterSpacing(1.5).weight(Font.DemiBold).build()
             }
         }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -25,7 +26,7 @@ RowLayout {
         implicitWidth: implicitHeight
         implicitHeight: icon.implicitHeight + Tokens.padding.small * 2
         radius: Tokens.rounding.full
-        color: root.on ? Colours.palette.m3primaryContainer : Colours.palette.m3surfaceContainerHighest
+        color: root.on ? Colours.palette.primaryContainer : Colours.palette.surfaceContainerHighest
 
         MaterialIcon {
             id: icon
@@ -33,7 +34,7 @@ RowLayout {
             anchors.centerIn: parent
 
             text: root.caps ? "keyboard_capslock_badge" : "dialpad"
-            color: root.on ? Colours.palette.m3onPrimaryContainer : Colours.palette.m3onSurfaceVariant
+            color: root.on ? Colours.palette.onPrimaryContainer : Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
     }
@@ -45,13 +46,13 @@ RowLayout {
 
         StyledText {
             text: root.caps ? Tr.tr("Caps lock") : Tr.tr("Num lock")
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.large
         }
 
         StyledText {
             text: root.on ? Tr.trCtx("On", "lock key state") : Tr.trCtx("Off", "lock key state")
-            color: root.on ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+            color: root.on ? Colours.palette.primary : Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }

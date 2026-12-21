@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.launcher.services
@@ -30,7 +31,7 @@ Flow {
             implicitWidth: Math.max(root.iconSize, root.showLabels ? 80 : 0) + Tokens.padding.medium * 2
             implicitHeight: col.implicitHeight + Tokens.padding.medium * 2
             radius: Tokens.rounding.medium
-            color: hover.containsMouse ? Qt.alpha(Colours.palette.m3surface, 0.5) : "transparent"
+            color: hover.containsMouse ? Qt.alpha(Colours.palette.surface, 0.5) : "transparent"
 
             Column {
                 id: col
@@ -52,10 +53,10 @@ Flow {
                     maximumLineCount: 2
                     wrapMode: Text.Wrap
                     text: tile.modelData.name
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.medium
                     style: Text.Outline
-                    styleColor: Qt.alpha(Colours.palette.m3shadow, 0.6)
+                    styleColor: Qt.alpha("black", 0.6)
                 }
             }
 

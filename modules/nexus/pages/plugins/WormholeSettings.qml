@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -61,10 +62,10 @@ ColumnLayout {
 
     readonly property color statusColour: {
         if (!Wormhole.checked || Wormhole.state === "working" || !Wormhole.installed)
-            return Colours.palette.m3onSurfaceVariant;
+            return Colours.palette.onSurfaceVariant;
         if (!Wormhole.configured)
-            return Colours.palette.m3primary;
-        return Colours.palette.m3tertiary;
+            return Colours.palette.primary;
+        return Colours.palette.tertiary;
     }
 
     readonly property string portalServiceText: {

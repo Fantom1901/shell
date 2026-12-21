@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -28,7 +29,7 @@ Item {
     ClipRect {
         anchors.fill: parent
         radius: root.radius
-        color: Colours.palette.m3surfaceContainerHigh
+        color: Colours.palette.surfaceContainerHigh
 
         Image {
             anchors.fill: parent
@@ -45,15 +46,15 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3surface, 0.94)
+                    color: Qt.alpha(Colours.palette.surface, 0.94)
                 }
                 GradientStop {
                     position: 0.5
-                    color: Qt.alpha(Colours.palette.m3surface, 0.7)
+                    color: Qt.alpha(Colours.palette.surface, 0.7)
                 }
                 GradientStop {
                     position: 1
-                    color: Qt.alpha(Colours.palette.m3surface, 0.25)
+                    color: Qt.alpha(Colours.palette.surface, 0.25)
                 }
             }
         }
@@ -74,7 +75,7 @@ Item {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: Tr.tr("Continue playing")
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.label.builders.small.letterSpacing(1.2).weight(Font.DemiBold).capitalisation(Font.AllUppercase).build()
             }
 
@@ -83,7 +84,7 @@ Item {
                 Layout.topMargin: Tokens.spacing.extraSmall
                 elide: Text.ElideRight
                 text: root.lead?.name ?? ""
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
             }
 
@@ -91,7 +92,7 @@ Item {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: root.lead ? GameLibrary.lastPlayedText(root.lead.lastPlayed) : ""
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 

@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -62,7 +63,7 @@ Item {
                 anchors.centerIn: parent
                 visible: !appIcon.visible
                 text: root.symbol
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.icon.large
             }
         }
@@ -83,7 +84,7 @@ Item {
 
                 StyledText {
                     text: root.detail
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
             }
@@ -94,7 +95,7 @@ Item {
                 visible: root.subtext !== ""
                 text: root.subtext
                 elide: Text.ElideRight
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
             }
 
@@ -102,7 +103,7 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: 6
                 radius: 3
-                color: Colours.palette.m3surfaceContainerHighest
+                color: Colours.palette.surfaceContainerHighest
 
                 StyledRect {
                     // NOTE(fork): the share is what animates, not the width: a width follows the
@@ -113,7 +114,7 @@ Item {
                     width: parent.width * shown
                     height: parent.height
                     radius: 3
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
 
                     Behavior on shown {
                         Anim {}
@@ -125,7 +126,7 @@ Item {
         MaterialIcon {
             visible: root.clickable
             text: "chevron_right"
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.icon.medium
         }
     }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.filedialog
@@ -35,7 +36,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("Save the shell config folder (%1) as a .tar.gz archive. Copy it to another computer or share it online. API key files are left out.").arg(Paths.shortenHome(ConfigTransfer.configPath))
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -68,7 +69,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.bottomMargin: Tokens.spacing.small
             text: Tr.tr("Replace your shell config with an archive from another computer or another person. Your current config is backed up first.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }
@@ -105,7 +106,7 @@ PageBase {
             last: true
             visible: root.pendingImport !== "" && !ConfigTransfer.busy
             implicitHeight: visible ? importConfirm.implicitHeight + Tokens.padding.large * 2 : 0
-            color: Colours.palette.m3errorContainer
+            color: Colours.palette.errorContainer
 
             ColumnLayout {
                 id: importConfirm
@@ -117,7 +118,7 @@ PageBase {
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("Import %1?").arg(Paths.shortenHome(root.pendingImport))
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.title.small
                     elide: Text.ElideMiddle
                 }
@@ -126,7 +127,7 @@ PageBase {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     text: Tr.tr("This replaces your current shell config. Your current config is backed up first, and your local API key files are kept.")
-                    color: Colours.palette.m3onErrorContainer
+                    color: Colours.palette.onErrorContainer
                     font: Tokens.font.label.medium
                 }
 
@@ -160,7 +161,7 @@ PageBase {
             last: true
             visible: ConfigTransfer.state !== "idle" && root.pendingImport === ""
             implicitHeight: visible ? statusColumn.implicitHeight + Tokens.padding.large * 2 : 0
-            color: ConfigTransfer.state === "error" ? Colours.palette.m3errorContainer : Colours.tPalette.m3surfaceContainerHigh
+            color: ConfigTransfer.state === "error" ? Colours.palette.errorContainer : Colours.tPalette.surfaceContainerHigh
 
             ColumnLayout {
                 id: statusColumn
@@ -184,7 +185,7 @@ PageBase {
                             return Tr.tr("Configuration imported");
                         return "";
                     }
-                    color: ConfigTransfer.state === "error" ? Colours.palette.m3onErrorContainer : Colours.palette.m3onSurface
+                    color: ConfigTransfer.state === "error" ? Colours.palette.onErrorContainer : Colours.palette.onSurface
                     font: Tokens.font.title.small
                 }
 
@@ -205,7 +206,7 @@ PageBase {
                             return ConfigTransfer.lastBackup !== "" ? Tr.tr("Restart the shell to load it. Your previous config is backed up at %1.").arg(Paths.shortenHome(ConfigTransfer.lastBackup)) : Tr.tr("Restart the shell to load it.");
                         return "";
                     }
-                    color: ConfigTransfer.state === "error" ? Colours.palette.m3onErrorContainer : Colours.palette.m3onSurfaceVariant
+                    color: ConfigTransfer.state === "error" ? Colours.palette.onErrorContainer : Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.medium
                 }
 

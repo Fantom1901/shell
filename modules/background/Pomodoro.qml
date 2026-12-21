@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -18,8 +19,8 @@ RowLayout {
         implicitSize: 96
         strokeWidth: 7
         value: 1 - FocusTimer.remaining / FocusTimer.durationSecs
-        fgColour: FocusTimer.remaining <= 0 ? Colours.palette.m3tertiary : Colours.palette.m3primary
-        bgColour: Colours.palette.m3surfaceContainerHighest
+        fgColour: FocusTimer.remaining <= 0 ? Colours.palette.tertiary : Colours.palette.primary
+        bgColour: Colours.palette.surfaceContainerHighest
 
         Behavior on clampedVal {
             Anim {}
@@ -28,7 +29,7 @@ RowLayout {
         StyledText {
             anchors.centerIn: parent
             text: FocusTimer.display
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.clock.size(Tokens.font.title.medium.pointSize).weight(Font.Bold).build()
         }
     }
@@ -41,7 +42,7 @@ RowLayout {
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: FocusTimer.remaining <= 0 ? Tr.tr("Session complete") : FocusTimer.running ? Tr.tr("Focusing") : Tr.tr("Ready to focus")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.medium
         }
 
@@ -74,7 +75,7 @@ RowLayout {
 
             StyledText {
                 text: Math.round(FocusTimer.durationSecs / 60) + " min"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -24,7 +25,7 @@ Item {
     // What the bubble has to grow by to fit the detail
     readonly property real detailWidth: detail.implicitWidth
 
-    readonly property color accent: Stopwatch.running ? Colours.palette.m3tertiary : Colours.palette.m3outline
+    readonly property color accent: Stopwatch.running ? Colours.palette.tertiary : Colours.palette.outline
 
     // The text only arrives once there is room for it, so it is never drawn squashed
     readonly property real textProg: Math.max(0, Math.min(1, (root.expandProg - 0.4) / 0.6))
@@ -61,7 +62,7 @@ Item {
             strokeWidth: Math.max(3, Math.round(width / 12))
             value: Stopwatch.minuteProgress
             fgColour: root.accent
-            bgColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.6)
+            bgColour: Qt.alpha(Colours.palette.outlineVariant, 0.6)
         }
 
         // No fade on change: this reads a new value every second, and a crossfade per tick would be
@@ -72,7 +73,7 @@ Item {
             width: ring.width - ring.strokeWidth * 3
             horizontalAlignment: Text.AlignHCenter
             text: Stopwatch.shortDisplay
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.medium
             fontSizeMode: Text.Fit
             minimumPixelSize: 8
@@ -122,13 +123,13 @@ Item {
 
                 StyledText {
                     text: Tr.tr("Stopwatch")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.large
                 }
 
                 StyledText {
                     text: root.status
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.mono.small
                 }
             }

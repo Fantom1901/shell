@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -43,7 +44,7 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         text: Tr.tr("Apps this opens")
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.label.small
     }
 
@@ -85,7 +86,7 @@ ColumnLayout {
                     type: IconButton.Text
                     isRound: true
                     icon: "close"
-                    inactiveOnColour: Colours.palette.m3error
+                    inactiveOnColour: Colours.palette.error
                     font: Tokens.font.icon.small
                     label.fill: 0
                     onClicked: AppToggles.removeApp(root.category, appRow.modelData)
@@ -107,7 +108,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 visible: !appRow.simple
                 text: Tr.tr("Has a custom match rule - edit cli.json directly to change it")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 wrapMode: Text.WordWrap
             }

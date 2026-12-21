@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -194,7 +195,7 @@ PageBase {
             StyledText {
                 // TRANSLATORS: %1 = plugins switched on, %2 = plugins there are
                 text: Tr.tr("%1 of %2 installed").arg(root.installedCount).arg(PluginCatalog.plugins.length)
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.medium
             }
         }
@@ -350,13 +351,13 @@ PageBase {
 
             MaterialIcon {
                 text: note.icon
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
             }
 
             StyledText {
                 Layout.fillWidth: true
                 text: note.text
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.Wrap
             }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.misc
@@ -139,7 +140,7 @@ PageBase {
             Layout.bottomMargin: Tokens.spacing.small
             visible: GlobalConfig.dashboard.calendarEvents
             text: CalendarEvents.available ? Tr.tr("Regular events (lessons, the weekly routine) stay off the calendar and only show on day progress, in grey. Special one-offs are blue, rare ones like birthdays and holidays green. Left automatic, a calendar's events are sorted by how often each repeats.") : Tr.tr("Install evolution-data-server to read GNOME Calendar's calendars.")
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
             font: Tokens.font.label.small
             wrapMode: Text.WordWrap
         }

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Caelestia.Services
 import qs.services
 
 // NOTE(fork): puts everything the notch can show beside the clock and the music up at once, for

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -38,7 +39,7 @@ ColumnLayout {
         Layout.bottomMargin: Tokens.spacing.medium * root.s
         // TRANSLATORS: %1 = OS name, %2 = kernel version, %3 = host name - a text console's login banner
         text: Tr.tr("%1 %2 (%3) (tty1)").arg(SysInfo.osPrettyName || SysInfo.osName).arg(SysInfo.kernel).arg(root.host)
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
     }
 
     Repeater {
@@ -53,7 +54,7 @@ ColumnLayout {
 
             Line {
                 text: fact.modelData[0].padEnd(root.labelWidth + 2, " ")
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: root.monoBold
             }
 
@@ -70,18 +71,18 @@ ColumnLayout {
 
         Line {
             text: `${SysInfo.user}@${root.host}`
-            color: Colours.palette.m3tertiary
+            color: Colours.palette.tertiary
             font: root.monoBold
         }
 
         Line {
             text: " ~ "
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
         }
 
         Line {
             text: "$ "
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: root.monoBold
         }
 
@@ -96,7 +97,7 @@ ColumnLayout {
     }
 
     component Line: StyledText {
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: root.mono
     }
 }

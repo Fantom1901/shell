@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -47,7 +48,7 @@ Item {
         anchors.bottom: parent.bottom
         width: Tokens.padding.extraSmall
         radius: width / 2
-        color: Colours.tPalette.m3surfaceContainerHighest
+        color: Colours.tPalette.surfaceContainerHighest
     }
 
     // From 0 dB (the middle) to the knob, so the direction and size of the cut or boost reads at
@@ -56,7 +57,7 @@ Item {
         anchors.horizontalCenter: track.horizontalCenter
         width: track.width
         radius: track.radius
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         y: Math.min(root.zeroY, root.knobMiddle)
         height: Math.abs(root.knobMiddle - root.zeroY)
     }
@@ -70,7 +71,7 @@ Item {
         height: root.knobHeight
         // Half the height, so the handle reads as a pill like the track does
         radius: height / 2
-        color: root.enabled ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHighest
+        color: root.enabled ? Colours.palette.primary : Colours.tPalette.surfaceContainerHighest
         scale: area.pressed || root.hovered ? 1.15 : 1
 
         Behavior on scale {

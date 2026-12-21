@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -65,7 +66,7 @@ ConnectedRect {
         spacing: Tokens.spacing.medium
 
         MaterialIcon {
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.medium
             text: "battery_5_bar"
         }
@@ -100,7 +101,7 @@ ConnectedRect {
                     return actions.length > 0 ? actions.join(", ") : Tr.tr("No actions");
                 }
                 visible: text !== Tr.tr("No actions")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
             }

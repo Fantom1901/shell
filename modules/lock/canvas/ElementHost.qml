@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.canvas.elements
@@ -152,9 +153,9 @@ Item {
         anchors.fill: parent
         visible: host.placeholder
         radius: Tokens.rounding.medium
-        color: Qt.alpha(Colours.palette.m3onSurface, 0.05)
+        color: Qt.alpha(Colours.palette.onSurface, 0.05)
         border.width: 1
-        border.color: Qt.alpha(Colours.palette.m3outline, 0.6)
+        border.color: Qt.alpha(Colours.palette.outline, 0.6)
 
         Row {
             anchors.centerIn: parent
@@ -163,14 +164,14 @@ Item {
             MaterialIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 text: host.kind?.icon ?? "help"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.small
             }
 
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: host.kind?.name ?? host.element.id
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.medium
             }
         }

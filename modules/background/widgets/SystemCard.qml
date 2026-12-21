@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.controls
@@ -31,7 +32,7 @@ WidgetCard {
     }
 
     // One colour per slot rather than per reading, so the card keeps the same look whichever readings it shows
-    readonly property list<color> slotColours: [Colours.palette.m3primary, Colours.palette.m3tertiary, Colours.palette.m3secondary]
+    readonly property list<color> slotColours: [Colours.palette.primary, Colours.palette.tertiary, Colours.palette.secondary]
 
     // The readings are a sample taken every few seconds rather than the live value: a ring that restarts an
     // animation on every tick keeps the whole desktop redrawing, and that was the shell's biggest single power
@@ -61,7 +62,7 @@ WidgetCard {
                 value: sys.hasGpu ? sys.gpuValue : 0,
                 history: WidgetData.wantsGpu ? WidgetData.historyFor("gpu") : sys.gpuHistory,
                 detail: !sys.hasGpu ? Tr.tr("No graphics card") : sys.gpuTemp > 0 ? Units.formatSensorTemp(sys.gpuTemp) : (Gpu.name || ""),
-                colour: Colours.palette.m3tertiary,
+                colour: Colours.palette.tertiary,
                 graph: true
             };
         if (key === "ram")
@@ -71,7 +72,7 @@ WidgetCard {
                 value: WidgetData.valueFor("ram"),
                 history: WidgetData.historyFor("ram"),
                 detail: Memory.total > 0 ? Units.formatKibUsage(Memory.used, Memory.total) : "",
-                colour: Colours.palette.m3secondary,
+                colour: Colours.palette.secondary,
                 graph: true
             };
         if (key === "disk") {
@@ -82,7 +83,7 @@ WidgetCard {
                 value: WidgetData.valueFor("disk"),
                 history: [],
                 detail: disk ? Units.formatKibUsage(disk.used, disk.total) : "",
-                colour: Colours.palette.m3primary,
+                colour: Colours.palette.primary,
                 // A disk fills over weeks, not seconds, so a graph of it would be a flat line: it gets a bar
                 graph: false
             };
@@ -93,7 +94,7 @@ WidgetCard {
             value: WidgetData.valueFor("cpu"),
             history: WidgetData.historyFor("cpu"),
             detail: WidgetData.temperature > 0 ? Units.formatSensorTemp(WidgetData.temperature) : "",
-            colour: Colours.palette.m3primary,
+            colour: Colours.palette.primary,
             graph: true
         };
     }
@@ -144,7 +145,7 @@ WidgetCard {
                 icon: info.icon
                 value: WidgetData.valueFor(modelData)
                 valueText: WidgetData.isTemperature(modelData) ? WidgetData.textFor(modelData) : ""
-                colour: sys.slotColours[index] ?? Colours.palette.m3primary
+                colour: sys.slotColours[index] ?? Colours.palette.primary
             }
         }
     }
@@ -166,7 +167,7 @@ WidgetCard {
                 label: WidgetData.metricInfo(modelData).label
                 value: WidgetData.valueFor(modelData)
                 valueText: WidgetData.textFor(modelData)
-                colour: sys.slotColours[index] ?? Colours.palette.m3primary
+                colour: sys.slotColours[index] ?? Colours.palette.primary
             }
         }
     }
@@ -178,7 +179,7 @@ WidgetCard {
                     values: sys.histories[id] ?? [],
                     value: sys.readings[id] ?? 0,
                     valueText: WidgetData.textFor(id),
-                    colour: sys.slotColours[i] ?? Colours.palette.m3primary
+                    colour: sys.slotColours[i] ?? Colours.palette.primary
                 }))
     }
 
@@ -224,7 +225,7 @@ component Tile: StyledRect {
     Layout.fillWidth: true
     Layout.fillHeight: true
     radius: Tokens.rounding.large
-    color: Qt.alpha(Colours.palette.m3surfaceContainerHigh, 0.85)
+    color: Qt.alpha(Colours.palette.surfaceContainerHigh, 0.85)
 
     ColumnLayout {
         anchors.fill: parent
@@ -248,13 +249,13 @@ component Tile: StyledRect {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: tile.info.label
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.label.small
             }
 
             StyledText {
                 text: `${Math.round(Math.max(0, Math.min(1, tile.info.value)) * 100)}%`
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.title.builders.small.weight(Font.DemiBold).build()
             }
         }
@@ -280,7 +281,7 @@ component Tile: StyledRect {
                 anchors.verticalCenter: parent.verticalCenter
                 implicitHeight: 8
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3surfaceContainerHighest
+                color: Colours.palette.surfaceContainerHighest
 
                 StyledRect {
                     width: Math.max(height, parent.width * Math.max(0, Math.min(1, tile.info.value)))
@@ -295,7 +296,7 @@ component Tile: StyledRect {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: tile.info.detail
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
         }
     }
@@ -326,7 +327,7 @@ component StripReading: ColumnLayout {
         StyledText {
             Layout.fillWidth: true
             text: `${Math.round(Math.max(0, Math.min(1, strip.info.value)) * 100)}%`
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: Tokens.font.label.builders.large.weight(Font.DemiBold).build()
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: 9
@@ -337,7 +338,7 @@ component StripReading: ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 4
         radius: Tokens.rounding.full
-        color: Colours.palette.m3surfaceContainerHighest
+        color: Colours.palette.surfaceContainerHighest
 
         StyledRect {
             width: Math.max(height, parent.width * Math.max(0, Math.min(1, strip.info.value)))
@@ -369,7 +370,7 @@ component Meter: ColumnLayout {
         strokeWidth: 6
         value: meter.value
         fgColour: meter.colour
-        bgColour: Colours.palette.m3surfaceContainerHighest
+        bgColour: Colours.palette.surfaceContainerHighest
 
         // Short and without overshoot: it only ever runs once every few seconds
         Behavior on clampedVal {
@@ -389,7 +390,7 @@ component Meter: ColumnLayout {
     StyledText {
         Layout.alignment: Qt.AlignHCenter
         text: meter.valueText !== "" ? `${meter.label} ${meter.valueText}` : `${meter.label} ${Math.round(meter.value * 100)}%`
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.small
     }
 }
@@ -410,7 +411,7 @@ component BarMeter: ColumnLayout {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: bar.label
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         font: Tokens.font.label.small
     }
 
@@ -422,7 +423,7 @@ component BarMeter: ColumnLayout {
         StyledRect {
             anchors.fill: parent
             radius: Tokens.rounding.small
-            color: Qt.alpha(Colours.palette.m3outlineVariant, 0.3)
+            color: Qt.alpha(Colours.palette.outlineVariant, 0.3)
         }
 
         StyledRect {
@@ -439,7 +440,7 @@ component BarMeter: ColumnLayout {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
         text: bar.valueText !== "" ? bar.valueText : Math.round(Math.max(0, Math.min(1, bar.value)) * 100) + "%"
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
         font: Tokens.font.label.small
     }
 }
@@ -476,7 +477,7 @@ component ResourceLines: ColumnLayout {
             const bottom = height - lineWidth / 2;
 
             // Faint lines at half and full, so a reading has a scale to be read against
-            ctx.strokeStyle = Qt.alpha(Colours.palette.m3outlineVariant, 0.35);
+            ctx.strokeStyle = Qt.alpha(Colours.palette.outlineVariant, 0.35);
             ctx.lineWidth = 1;
             for (const at of [0.5, 1]) {
                 const y = bottom - at * (bottom - top);
@@ -548,13 +549,13 @@ component ResourceLines: ColumnLayout {
                     Layout.fillWidth: true
                     text: legend.modelData.label
                     elide: Text.ElideRight
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 
                 StyledText {
                     text: legend.modelData.valueText ?? Math.round(Math.max(0, Math.min(1, legend.modelData.value ?? 0)) * 100) + "%"
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.label.small
                 }
             }

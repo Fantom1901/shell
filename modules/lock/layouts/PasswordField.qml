@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.modules.lock.center
@@ -52,7 +53,7 @@ FocusScope {
             implicitWidth: root.fieldWidth
             implicitHeight: 48 * root.uiScale
             radius: Tokens.rounding.full
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
 
             RowLayout {
                 anchors.fill: parent
@@ -62,20 +63,20 @@ FocusScope {
 
                 MaterialIcon {
                     text: "lock"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.builders.medium.scale(root.uiScale).build()
                 }
 
                 StyledText {
                     Layout.fillWidth: true
                     text: Tr.tr("Password")
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.body.builders.medium.scale(root.uiScale).build()
                 }
 
                 MaterialIcon {
                     text: "arrow_forward"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.builders.medium.scale(root.uiScale).build()
                 }
             }

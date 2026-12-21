@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
@@ -144,7 +145,7 @@ Item {
     StyledRect {
         anchors.fill: parent
         visible: !root.embedded
-        color: Qt.alpha(Colours.palette.m3scrim, 0.5)
+        color: Qt.alpha("black", 0.5)
         opacity: reveal.progress
 
         MouseArea {
@@ -162,7 +163,7 @@ Item {
         width: root.embedded ? parent.width : Math.min(Math.max(root.minTileWidth + Tokens.padding.large * 2, 1100), parent.width - Tokens.padding.extraExtraLarge * 2)
         height: root.embedded ? parent.height : Math.min(header.implicitHeight + body.implicitHeight + Tokens.padding.large * 3, parent.height * 0.8)
         radius: Tokens.rounding.extraLarge
-        color: root.embedded ? "transparent" : Colours.palette.m3surfaceContainer
+        color: root.embedded ? "transparent" : Colours.palette.surfaceContainer
         // Up a touch small and a little below its place, settling as the dimmer comes in, so the
         // picker arrives as a surface over the desktop rather than as a frame that was always there
         opacity: reveal.progress
@@ -207,7 +208,7 @@ Item {
                                 return Tr.tr("Every style %1 comes in, at the size it will be").arg(WidgetCatalog.nameFor(root.entryKind));
                             return Tr.tr("Every style of every widget, drawn the size it will be on the desktop");
                         }
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }
@@ -260,7 +261,7 @@ Item {
                 anchors.topMargin: Tokens.padding.large
                 visible: root.shownCount === 0
                 text: Tr.tr("Nothing matches \"%1\"").arg(root.filter.trim())
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.medium
             }
 
@@ -288,13 +289,13 @@ Item {
 
                             MaterialIcon {
                                 text: section.modelData.kind.icon
-                                color: Colours.palette.m3primary
+                                color: Colours.palette.primary
                                 fontStyle: Tokens.font.icon.small
                             }
 
                             StyledText {
                                 text: section.modelData.kind.name
-                                color: Colours.palette.m3onSurface
+                                color: Colours.palette.onSurface
                                 font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
                             }
 
@@ -304,7 +305,7 @@ Item {
                                     const n = section.modelData.types.length;
                                     return n > 1 ? Tr.tr("%1 styles").arg(n) : Tr.tr("One style");
                                 }
-                                color: Colours.palette.m3outline
+                                color: Colours.palette.outline
                                 font: Tokens.font.label.small
                                 elide: Text.ElideRight
                             }
@@ -425,7 +426,7 @@ Item {
         implicitWidth: root.tileWidth
         implicitHeight: tile.previewHeight + Tokens.padding.small * 2
         radius: Tokens.rounding.large
-        color: tile.current ? Colours.palette.m3secondaryContainer : Colours.palette.m3surfaceContainerLow
+        color: tile.current ? Colours.palette.secondaryContainer : Colours.palette.surfaceContainerLow
 
         Behavior on color {
             CAnim {}
@@ -448,13 +449,13 @@ Item {
                 width: Math.min(tile.cardWidth, parent.width)
                 height: parent.height
                 radius: Tokens.rounding.extraLarge
-                color: Qt.alpha(Colours.palette.m3surfaceContainerHighest, 0.5)
+                color: Qt.alpha(Colours.palette.surfaceContainerHighest, 0.5)
                 visible: !preview.active || preview.status !== Loader.Ready
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: tile.kindIcon
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     fontStyle: Tokens.font.icon.large
                 }
             }
@@ -492,7 +493,7 @@ Item {
             implicitWidth: Math.min(previewBox.width - Tokens.padding.small * 2, nameRow.implicitWidth + Tokens.padding.medium * 2)
             implicitHeight: nameRow.implicitHeight + Tokens.padding.extraSmall * 2
             radius: Tokens.rounding.full
-            color: tile.current ? Colours.palette.m3secondaryContainer : Colours.palette.m3inverseSurface
+            color: tile.current ? Colours.palette.secondaryContainer : Colours.palette.inverseSurface
             opacity: tileHover.hovered || tile.current ? 1 : 0
             visible: opacity > 0
 
@@ -512,7 +513,7 @@ Item {
                 MaterialIcon {
                     visible: tile.current
                     text: "check"
-                    color: Colours.palette.m3onSecondaryContainer
+                    color: Colours.palette.onSecondaryContainer
                     fontStyle: Tokens.font.icon.small
                 }
 
@@ -520,7 +521,7 @@ Item {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     text: tile.name
-                    color: tile.current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3inverseOnSurface
+                    color: tile.current ? Colours.palette.onSecondaryContainer : Colours.palette.inverseOnSurface
                     font: Tokens.font.label.medium
                 }
             }
