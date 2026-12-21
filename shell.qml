@@ -63,6 +63,9 @@ ShellRoot {
         // NOTE(fork): reads whether Wormhole is on at startup, so its floating window rule is
         // ready before the first portal dialog request
         Wormhole;
+        // NOTE(fork): plays the start sound and keeps the indicators' clock going for a recording
+        // started from a keybind as well, before anything showing it has asked for it
+        Recording;
         LibConfig;
         Weather.reload();
 

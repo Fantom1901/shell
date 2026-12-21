@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Caelestia.Config
 import Caelestia.Scheme
-import Caelestia.Services
 import qs.components
 import qs.services
 
@@ -17,7 +16,7 @@ StyledRect {
     required property ScreenState screenState
 
     readonly property int size: Tokens.sizes.bar.innerWidth
-    readonly property color accent: Recorder.paused ? Colours.palette.outline : Colours.palette.error
+    readonly property color accent: Recording.paused ? Colours.palette.outline : Colours.palette.error
 
     implicitWidth: root.size
     implicitHeight: root.size
@@ -30,7 +29,7 @@ StyledRect {
 
         anchors.centerIn: parent
 
-        visible: !Recorder.paused
+        visible: !Recording.paused
         implicitWidth: Math.round(root.size * 0.4)
         implicitHeight: implicitWidth
         radius: Tokens.rounding.full
@@ -38,7 +37,7 @@ StyledRect {
 
         // Held steady when animations are switched off in Power & battery
         SequentialAnimation on opacity {
-            running: Recorder.running && !Recorder.paused && PowerSaving.animations
+            running: Recording.running && !Recording.paused && PowerSaving.animations
             loops: Animation.Infinite
 
             onRunningChanged: {
@@ -62,7 +61,7 @@ StyledRect {
     MaterialIcon {
         anchors.centerIn: parent
 
-        visible: Recorder.paused
+        visible: Recording.paused
         text: "pause"
         color: root.accent
         fontStyle: Tokens.font.icon.small

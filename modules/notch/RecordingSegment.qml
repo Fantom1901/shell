@@ -11,7 +11,7 @@ import qs.components.controls
 import qs.services
 
 // NOTE(fork): a screen recording in progress, drawn inside a Bubble beside the download one. It
-// reads the shell's one recorder (services/Recorder.qml), so a recording started from a keybind
+// reads the shell's one recorder (through services/Recording.qml), so a recording started from a keybind
 // shows up here as well as one started from the utilities panel.
 //
 // The circle is the usual red recording dot, breathing while it records and swapped for a pause
@@ -27,7 +27,7 @@ Item {
     // What the bubble has to grow by to fit the detail
     readonly property real detailWidth: detail.implicitWidth
 
-    readonly property color accent: Recorder.paused ? Colours.palette.outline : Colours.palette.error
+    readonly property color accent: Recording.paused ? Colours.palette.outline : Colours.palette.error
 
     // The text only arrives once there is room for it, so it is never drawn squashed
     readonly property real textProg: Math.max(0, Math.min(1, (root.expandProg - 0.4) / 0.6))
@@ -51,7 +51,7 @@ Item {
 
             anchors.centerIn: parent
 
-            visible: !Recorder.paused
+            visible: !Recording.paused
             implicitWidth: Math.round(circle.height * 0.36)
             implicitHeight: implicitWidth
             radius: Tokens.rounding.full
@@ -60,7 +60,7 @@ Item {
             // Breathes while it records, the way a camera's light does. Held steady when animations
             // are switched off in Power & battery
             SequentialAnimation on opacity {
-                running: Recorder.running && !Recorder.paused && PowerSaving.animations
+                running: Recording.running && !Recording.paused && PowerSaving.animations
                 loops: Animation.Infinite
 
                 onRunningChanged: {
@@ -84,7 +84,7 @@ Item {
         MaterialIcon {
             anchors.centerIn: parent
 
-            visible: Recorder.paused
+            visible: Recording.paused
             text: "pause"
             color: root.accent
             fontStyle: Tokens.font.icon.small
@@ -139,7 +139,7 @@ Item {
                 }
 
                 StyledText {
-                    text: Recorder.paused ? Tr.tr("Paused at %1").arg(Recorder.elapsedDisplay) : Recorder.elapsedDisplay
+                    text: Recording.paused ? Tr.tr("Paused at %1").arg(Recording.elapsedDisplay) : Recording.elapsedDisplay
                     color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.mono.small
                 }
@@ -148,7 +148,7 @@ Item {
             IconButton {
                 Layout.alignment: Qt.AlignVCenter
 
-                icon: Recorder.paused ? "play_arrow" : "pause"
+                icon: Recording.paused ? "play_arrow" : "pause"
                 type: IconButton.Text
                 padding: Tokens.padding.extraSmall / 2
                 font: Tokens.font.icon.small
@@ -162,7 +162,7 @@ Item {
                 type: IconButton.Text
                 padding: Tokens.padding.extraSmall / 2
                 font: Tokens.font.icon.small
-                onClicked: Recorder.stop()
+                onClicked: Recorder.stopRecording()
             }
 
             // Tucks the bubble away, leaving the recording running with only a mark on the pill to

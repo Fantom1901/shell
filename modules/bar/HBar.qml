@@ -238,7 +238,7 @@ RowLayout {
                 delegate: EntryWrapper {
                     // NOTE(fork): the notch's recording dot, in the bar for whenever the notch cannot
                     // show it - the same trade the download ring below makes
-                    shown: Recorder.running && !root.recordingHidden
+                    shown: Recording.running && !root.recordingHidden
 
                     RecordingDot {
                         objectName: "taskbarRecording"

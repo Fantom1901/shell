@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Caelestia.Services
 import qs.services
 
 // NOTE(fork): puts everything the notch can show beside the clock and the music up at once, for
@@ -13,7 +12,7 @@ import qs.services
 // - a countdown (25 minutes) and the stopwatch, both real: stopping the demo resets them
 // - a download: a placeholder .part file in the Downloads folder that grows for a couple of minutes,
 //   which the downloads watcher picks up like a browser's; deleted again on stop
-// - a recording: the indicators only (Recorder.demo), nothing is recorded
+// - a recording: the indicators only (Recording.demo, see services/Recording.qml), nothing is recorded
 //
 // Music is not faked: play something to have it in the picture.
 Scope {
@@ -28,7 +27,7 @@ Scope {
         CountdownTimer.start(25 * 60);
         Stopwatch.reset();
         Stopwatch.start();
-        Recorder.demo = true;
+        Recording.demo = true;
         grow.running = true;
     }
 
@@ -36,7 +35,7 @@ Scope {
         root.running = false;
         CountdownTimer.reset();
         Stopwatch.reset();
-        Recorder.demo = false;
+        Recording.demo = false;
         grow.running = false;
         Quickshell.execDetached(["rm", "-f", root.partFile]);
     }

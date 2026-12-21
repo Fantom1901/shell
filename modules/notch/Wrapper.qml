@@ -170,7 +170,7 @@ Item {
     readonly property bool downloadsShown: Config.notch.showDownloads && Downloads.busy && emptyWorkspace
     // NOTE(fork): a screen recording in progress, on the same terms as a download: it brings the
     // notch down on its own while it runs, and the bar shows it instead whenever the notch cannot
-    readonly property bool recordingShown: Config.notch.showRecording && Recorder.running && emptyWorkspace
+    readonly property bool recordingShown: Config.notch.showRecording && Recording.running && emptyWorkspace
     readonly property bool persistent: wanted && (Config.notch.showClock || musicShown || timerShown || stopwatchShown)
     // Whether the notch is standing in for the clock, so the bar can drop its own (not while a
     // floating window has pushed it out of the way - the bar takes these back then)

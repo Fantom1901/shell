@@ -216,11 +216,11 @@ Singleton {
 
     Connections {
         function onRunningChanged(): void {
-            if (!Recorder.running)
+            if (!Recording.running)
                 root.recordingTucked = false;
         }
 
-        target: Recorder
+        target: Recording
     }
 
     // A device refresh can leave Hypr without a main keyboard for a moment, which reads as both
