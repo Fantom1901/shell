@@ -63,7 +63,7 @@ Item {
 
                             title: Tr.tr("Select a wallpaper")
                             filters: FileSystemModel.Images
-                            onAccepted: path => Wallpapers.setWallpaper(path, root.screen.name)
+                            onAccepted: path => WallpaperSelection.setWallpaper(path, root.screen.name)
                         }
 
                         StateLayer {

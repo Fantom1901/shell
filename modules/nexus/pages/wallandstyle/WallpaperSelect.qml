@@ -70,7 +70,7 @@ PageBase {
                     title: Tr.tr("Select a wallpaper")
                     filters: FileSystemModel.Images | FileSystemModel.Videos
                     onAccepted: path => {
-                        Wallpapers.setWallpaper(path, root.nState.screen?.name ?? "");
+                        WallpaperSelection.setWallpaper(path, root.nState.screen?.name ?? "");
                         root.nState.closeSubPage();
                     }
                 }
