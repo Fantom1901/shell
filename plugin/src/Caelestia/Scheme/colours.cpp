@@ -120,8 +120,11 @@ QFuture<lib::SchemeData> resolveScheme(
         }
 
         const auto choice = lib::smartChoice(analysis);
+        // NOTE(fork): a mode pinned to the wallpaper takes the place of smart scheme's pick
+        const auto* wallpapers = Wallpapers::instance();
+        const auto smartMode = wallpapers->pinnedMode(wallpapers->current()).value_or(choice.mode);
         return getSchemeData(lib::Scheme::forColour(scheme, analysis.colours.first()),
-            smart.flavour ? choice.flavour : flavour, smart.mode ? choice.mode : mode);
+            smart.flavour ? choice.flavour : flavour, smart.mode ? smartMode : mode);
     }
 
     return lib::Scheme::forName(scheme)

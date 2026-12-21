@@ -3,9 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Caelestia.Config
 import Caelestia.Scheme
-import qs.services
 import qs.utils
 
 // NOTE(fork): a light or dark colour scheme pinned to a wallpaper. Smart scheme picks the mode from
@@ -13,60 +11,32 @@ import qs.utils
 // that mode whenever it is put up, whichever way it is (Nexus, the launcher, `caelestia wallpaper`,
 // a random pick). Wallpapers without one are left to smart scheme as before.
 //
-// Kept by wallpaper path in the state dir.
+// Kept by wallpaper path in the state dir. The pins are handed to Caelestia.Scheme's Wallpapers,
+// which uses them in place of smart scheme's pick when previewing and leaves smart mode out when
+// committing; the pinned mode is then put on here once the wallpaper is up.
 Singleton {
     id: root
 
     // { path: "dark" | "light" }
     property var modes: ({})
 
-    readonly property string currentMode: root.modeFor(Wallpapers.actualCurrent)
+    readonly property string currentMode: root.modeFor(Wallpapers.currentCommitted)
+    // For the file dialogs that pick a wallpaper
     readonly property list<string> videoExtensions: ["mp4", "mkv", "webm", "mov", "avi"]
+
+    // Set when a wallpaper is committed, until its pinned mode has been checked
+    property bool pending
+    // The analysis of Wallpapers.current is done, so a scheme resolved now uses its colours
+    property bool analysed: true
+    // Checks put off while waiting on the above, so one that never ends doesn't hold the mode back
+    property int waits
 
     // "auto", "dark" or "light"
     function modeFor(path: string): string {
         return root.modes[path] ?? "auto";
     }
 
-    function isVideoFile(path: string): bool {
-        const ext = path.split(".").pop()?.toLowerCase() ?? "";
-        return root.videoExtensions.includes(ext);
-    }
-
-    // Smart scheme keeps its pick for each wallpaper in a cache file
-    // (~/.cache/caelestia/wallpapers/<sha256>/smart.json). Writing the pinned mode in there means
-    // everything that asks smart scheme gets it: putting the wallpaper up, a random pick, and the
-    // launcher's colour preview, which otherwise showed the wallpaper in the mode smart scheme
-    // guessed. Auto takes the mode back out, so smart scheme works it out afresh
-    function pinSmart(path: string, mode: string): void {
-        if (!path || !mode || root.isVideoFile(path))
-            return;
-
-        Quickshell.execDetached(["python3", "-c", `
-import hashlib, json, os, sys
-path, mode = sys.argv[1], sys.argv[2]
-sha = hashlib.sha256()
-with open(path, "rb") as f:
-    for chunk in iter(lambda: f.read(65536), b""):
-        sha.update(chunk)
-cache = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "caelestia", "wallpapers", sha.hexdigest(), "smart.json")
-try:
-    opts = json.load(open(cache))
-except Exception:
-    opts = None
-if mode in ("dark", "light"):
-    if opts is None:
-        opts = {"variant": "tonalspot"}
-    opts["mode"] = mode
-    os.makedirs(os.path.dirname(cache), exist_ok=True)
-    json.dump(opts, open(cache, "w"))
-elif opts is not None:
-    os.remove(cache)
-`, path, mode]);
-    }
-
     function setMode(path: string, mode: string): void {
-        root.pinSmart(path, mode);
         const next = Object.assign({}, root.modes);
         if (mode === "dark" || mode === "light")
             next[path] = mode;
@@ -75,31 +45,42 @@ elif opts is not None:
         root.modes = next;
         store.setText(JSON.stringify(root.modes, null, 2));
 
-        if (path !== Wallpapers.actualCurrent)
+        if (path !== Wallpapers.currentCommitted)
             return;
         if (mode === "dark" || mode === "light")
-            Quickshell.execDetached(["caelestia", "scheme", "set", "-m", mode]);
+            Colours.setMode(mode === "light" ? Colours.Light : Colours.Dark);
         else
-            // Back to auto: let smart scheme decide for this wallpaper again
-            Quickshell.execDetached(root.wallpaperCommand(path));
+            // Back to auto: put the wallpaper up again so smart scheme decides for it afresh
+            Wallpapers.setWallpaper(path);
     }
 
-    // The command that puts up a wallpaper, with its own mode applied straight after when it has
-    // one, so smart scheme's pick never shows in between
-    function wallpaperCommand(path: string): list<string> {
-        const mode = root.modes[path];
+    // Puts the pinned mode on once the committed wallpaper's scheme has settled. Committing leaves
+    // smart mode out for a pinned wallpaper, so the scheme comes up in the mode it was in before
+    function enforce(): void {
+        if (!root.pending)
+            return;
+        if ((!Wallpapers.committed || !root.analysed) && root.waits < 10) {
+            root.waits++;
+            settle.restart();
+            return;
+        }
+        root.pending = false;
+        root.waits = 0;
+
+        const mode = root.modes[Wallpapers.currentCommitted];
         if (!mode)
-            return ["caelestia", "wallpaper", "-f", path, ...Wallpapers.smartArg];
-        return ["sh", "-c", "caelestia wallpaper -f \"$1\" --no-smart && caelestia scheme set -m \"$2\"", "sh", path, mode];
+            return;
+        const wanted = mode === "light" ? Colours.Light : Colours.Dark;
+        // An uncommitted scheme here is the preview Colours resolved for the new wallpaper, which
+        // already has the pinned mode but isn't what the theme was written with
+        if (Colours.mode !== wanted || !Colours.committed)
+            Colours.setMode(wanted);
     }
 
     function load(): void {
         try {
             const saved = JSON.parse(store.text() || "{}");
             root.modes = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
-            // The cache can be cleared, or a pin made before this kept it there too
-            for (const path in root.modes)
-                root.pinSmart(path, root.modes[path]);
         } catch (e) {
             root.modes = {};
         }
@@ -107,25 +88,47 @@ elif opts is not None:
 
     Component.onCompleted: root.load()
 
-    // A wallpaper put up some other way (a random pick, the CLI) went through smart scheme; once that
-    // has settled, put the wallpaper's own mode back if it picked the other one
+    Binding {
+        target: Wallpapers
+        property: "modePins"
+        value: root.modes
+    }
+
     Connections {
-        function onActualCurrentChanged(): void {
-            enforce.restart();
+        function onCurrentChanged(): void {
+            root.analysed = false;
+        }
+
+        function onAnalysisDone(): void {
+            root.analysed = true;
+            settle.restart();
+        }
+
+        // A wallpaper put up some other way (a random pick, the CLI) is caught here too
+        function onCurrentCommittedChanged(): void {
+            root.pending = true;
+            root.waits = 0;
+            settle.restart();
         }
 
         target: Wallpapers
     }
 
-    Timer {
-        id: enforce
-
-        interval: 2500
-        onTriggered: {
-            const mode = root.modes[Wallpapers.actualCurrent];
-            if (mode && (Colours.mode === Colours.Light) !== (mode === "light"))
-                Quickshell.execDetached(["caelestia", "scheme", "set", "-m", mode]);
+    Connections {
+        function onSchemeChanged(): void {
+            if (root.pending)
+                settle.restart();
         }
+
+        target: Colours
+    }
+
+    // Gives the scheme the lib wrote time to be picked up by Colours before checking it
+    Timer {
+        id: settle
+
+        interval: 500
+        onTriggered: root.enforce()
     }
 
     FileView {
