@@ -209,7 +209,9 @@ install)
     fi
 
     echo "STEP:installing (waiting for your password)"
-    if ! pkexec cmake --install "$repo/build" >/dev/null 2>&1; then
+    # Pruned in the same pkexec as the install, for one password prompt: cmake never deletes, so a
+    # file the shell has dropped would stay installed and could shadow its replacement
+    if ! pkexec bash -c 'cmake --install "$1/build" >/dev/null && bash "$1/scripts/prune-install.sh" "$1/build/install_manifest.txt" >/dev/null' bash "$repo" >/dev/null 2>&1; then
         echo "ERROR:install failed or was cancelled"
         restore
         exit 5

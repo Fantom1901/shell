@@ -220,6 +220,9 @@ cmake --build build
 # --- install ---
 step "installing to $CAELESTIA_PREFIX (sudo)"
 sudo cmake --install build
+# cmake never deletes, so a file the shell has dropped would stay installed and could shadow its
+# replacement; see scripts/prune-install.sh
+sudo bash scripts/prune-install.sh build/install_manifest.txt | sed 's/^/    /'
 
 # --- verify ---
 if installed_matches; then
