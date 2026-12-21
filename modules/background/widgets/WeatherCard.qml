@@ -311,7 +311,7 @@ WidgetCard {
                 }
 
                 Connections {
-                    function onM3primaryChanged(): void {
+                    function onChanged(): void {
                         line.requestPaint();
                     }
 

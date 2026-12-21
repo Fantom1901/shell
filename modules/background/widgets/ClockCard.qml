@@ -549,7 +549,7 @@ WidgetCard {
 
             // A new colour scheme changes the palette in place, so follow one of its colours
             Connections {
-                function onM3primaryContainerChanged(): void {
+                function onChanged(): void {
                     cookie.requestPaint();
                 }
 

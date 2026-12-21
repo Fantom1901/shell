@@ -181,7 +181,7 @@ WidgetCard {
                 }
 
                 Connections {
-                    function onM3tertiaryChanged(): void {
+                    function onChanged(): void {
                         sky.requestPaint();
                     }
 
