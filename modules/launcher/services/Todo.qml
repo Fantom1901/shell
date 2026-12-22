@@ -35,6 +35,8 @@ Singleton {
     property string lastListId: root.defaultListId
     property int revision
     property bool imported: false
+    // The task addTask just made, so its row can play the add animation once; the row clears it
+    property string lastAddedId: ""
 
     function uid(): string {
         return `${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
@@ -127,6 +129,7 @@ Singleton {
             return "";
 
         const id = root.uid();
+        root.lastAddedId = id;
         root.tasks = [...root.tasks, {
                 id,
                 text: trimmed,

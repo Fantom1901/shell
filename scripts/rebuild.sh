@@ -246,19 +246,19 @@ if [[ -n $stray ]]; then
 fi
 
 # --- restart ---
-# caelestia-cli 1.1.2 dropped the -r/--restart flag, so restarting there is
-# 'shell -k' followed by 'shell -d'. Try -r first so older CLIs still work.
+# The fork CLI uses subcommands (stop/start), while older CLI releases used
+# flags (-k/-d/-r). Try the subcommands first and fall back so either works.
 if $RESTART; then
     if cli=$(real_cli); then
         step "restarting the shell"
-        if ! "$cli" shell -r -d >/dev/null 2>&1; then
-            "$cli" shell -k >/dev/null 2>&1 || warn "the shell was not running"
+        if ! "$cli" shell restart -d >/dev/null 2>&1; then
+            "$cli" shell stop >/dev/null 2>&1 || "$cli" shell -k >/dev/null 2>&1 || warn "the shell was not running"
             # qs refuses to start while the old instance is still shutting down
             for _ in {1..30}; do
                 pgrep -f '^qs -c caelestia' >/dev/null 2>&1 || break
                 sleep 0.1
             done
-            "$cli" shell -d
+            "$cli" shell start -d 2>/dev/null || "$cli" shell -d
         fi
     else
         warn "could not find the caelestia CLI; restart the shell yourself"

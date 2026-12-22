@@ -671,6 +671,9 @@ Item {
                 // the only time a row slides to its place
                 property string order: ""
                 property bool reordering
+                // Rows playing their collapse animation before they are actually removed; while
+                // any is collapsing the rows below follow its height instead of sliding separately
+                property int removingRows: 0
 
                 Timer {
                     id: reorderSettle
@@ -694,8 +697,16 @@ Item {
                         } else {
                             root.rowsChanging();
                             if (order !== taskList.order) {
-                                taskList.reordering = true;
-                                reorderSettle.restart();
+                                const prev = taskList.order === "" ? [] : taskList.order.split(",");
+                                const next = root.currentTasks.map(t => t.id);
+                                const added = next.some(id => !prev.includes(id));
+                                // NOTE(fork): a row that was just added unfolds itself, and a removed
+                                // row collapses before it leaves, so the rows under them follow that
+                                // height frame for frame instead of also gliding to their new y, which
+                                // chained two animations and left them trailing behind
+                                taskList.reordering = !added && taskList.removingRows === 0;
+                                if (taskList.reordering)
+                                    reorderSettle.restart();
                             }
                         }
                         taskList.order = order;
@@ -705,7 +716,9 @@ Item {
                     target: root
                 }
 
-                // A deleted task just disappears; the others glide into its old spot
+                // A task removed from its row collapses and fades before it leaves; the others
+                // follow its height. Tasks removed elsewhere (clearing the done ones) just
+                // disappear and the others glide into their old spots
                 //
                 // NOTE(fork): a row's fade-in is the row's own animation. It was an `add` transition
                 // on the old Column, which cancelled it when the list changed again under it and
@@ -746,15 +759,34 @@ Item {
                         readonly property real pillRadius: Math.min(rowBg.height / 2, Tokens.rounding.extraLarge)
                         // Glides only once it has been placed, so rows don't fly in from the top
                         property bool placed
+                        // How far the row has unfolded: 1 normally, 0 to 1 once for a task just
+                        // added, or 1 to 0 while it is being removed, so it grows out of or folds
+                        // back into the list while its rows below make room
+                        property real appear: 1
+                        property bool removing: false
+                        // The task's done state, to pulse the row when it is ticked on or off
+                        property bool done: rowBg.modelData.done
 
                         y: taskList.offsets[rowBg.modelData.id] ?? 0
                         width: taskList.width
                         height: implicitHeight
-                        implicitHeight: row.implicitHeight + Tokens.padding.medium * 2
+                        implicitHeight: (row.implicitHeight + Tokens.padding.medium * 2) * rowBg.appear
+                        enabled: !rowBg.removing
 
                         Component.onCompleted: {
+                            if (rowBg.modelData.id === Todo.lastAddedId) {
+                                Todo.lastAddedId = "";
+                                taskList.reordering = false;
+                                rowBg.appear = 0;
+                                appearAnim.restart();
+                            }
                             taskList.setHeight(rowBg.modelData.id, rowBg.implicitHeight);
                             Qt.callLater(() => rowBg.placed = true);
+                        }
+
+                        onDoneChanged: {
+                            if (rowBg.placed)
+                                donePop.restart();
                         }
 
                         onImplicitHeightChanged: {
@@ -801,9 +833,67 @@ Item {
                             type: Anim.FastEffects
                         }
 
-                        // NOTE(fork): the row's own height is not animated: what opens inside it (the
-                        // actions, Schedule, Details) unfolds itself (see Reveal below), so the row and the
-                        // rows under it follow that exactly rather than chasing it
+                        Anim {
+                            id: appearAnim
+
+                            target: rowBg
+                            property: "appear"
+                            from: 0
+                            to: 1
+                            type: Anim.DefaultSpatial
+                        }
+
+                        // A quick squish when the task is ticked on or off, alongside the icon
+                        // pop and its glide to the done ones
+                        SequentialAnimation {
+                            id: donePop
+
+                            Anim {
+                                target: rowBg
+                                property: "scale"
+                                to: 0.97
+                                type: Anim.FastSpatial
+                            }
+
+                            Anim {
+                                target: rowBg
+                                property: "scale"
+                                to: 1
+                                type: Anim.FastSpatial
+                            }
+                        }
+
+                        // Folds the row away and fades its content before actually removing it,
+                        // so the rows below make room while it is still there
+                        ParallelAnimation {
+                            id: removeAnim
+
+                            Anim {
+                                target: rowBg
+                                property: "appear"
+                                from: 1
+                                to: 0
+                                type: Anim.FastSpatial
+                            }
+
+                            Anim {
+                                target: row
+                                property: "opacity"
+                                from: 1
+                                to: 0
+                                type: Anim.FastEffects
+                            }
+
+                            onFinished: {
+                                taskList.removingRows = Math.max(0, taskList.removingRows - 1);
+                                Todo.removeTask(rowBg.modelData.id);
+                            }
+                        }
+
+                        // NOTE(fork): the row's own height is not animated when it changes for
+                        // other reasons: what opens inside it (the actions, Schedule, Details)
+                        // unfolds itself (see Reveal below), so the row and the rows under it follow
+                        // that directly rather than chasing it
 
                         ColumnLayout {
                             id: row
@@ -1087,7 +1177,14 @@ Item {
                                 isRound: true
                                 font: Tokens.font.icon.small
                                 inactiveOnColour: Colours.palette.onSurface
-                                onClicked: Todo.removeTask(row.modelData.id)
+                                onClicked: {
+                                    if (rowBg.removing)
+                                        return;
+                                    rowBg.removing = true;
+                                    taskList.removingRows++;
+                                    taskList.reordering = false;
+                                    removeAnim.restart();
+                                }
                             }
                         }
 
