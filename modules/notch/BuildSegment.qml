@@ -125,7 +125,12 @@ Item {
 
                 StyledText {
                     Layout.maximumWidth: root.nameWidth
-                    text: root.run?.title || Builds.repo
+                    text: {
+                        if (!root.run)
+                            return Builds.repo;
+                        const name = root.run.title || Builds.repo;
+                        return Builds.repos.length > 1 ? `${root.run.repo.split("/").pop()} · ${name}` : name;
+                    }
                     color: Colours.palette.onSurface
                     font: Tokens.font.label.large
                     elide: Text.ElideRight

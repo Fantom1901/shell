@@ -21,12 +21,16 @@ WidgetCard {
     readonly property var latest: Builds.latest
 
     readonly property string note: {
+        if (Builds.repos.length === 0)
+            return Tr.tr("No repositories tracked");
         if (Builds.error === "missing")
             return Tr.tr("Install the GitHub CLI (`gh`) to see builds");
         if (Builds.error === "auth")
             return Tr.tr("Sign in with `gh auth login` to see builds");
-        if (Builds.error === "repo")
-            return Tr.tr("Can't find %1").arg(Builds.repo);
+        if (Builds.error === "repo") {
+            const bad = Builds.repos.find(r => Builds.stateFor(r).error === "repo");
+            return bad ? Tr.tr("Can't find %1").arg(bad) : Tr.tr("Can't find a tracked repository");
+        }
         if (Builds.error !== "" && !Builds.loaded)
             return Tr.tr("Couldn't reach GitHub. Retrying shortly");
         if (!Builds.loaded)
@@ -46,7 +50,7 @@ WidgetCard {
         return Colours.palette.onSurfaceVariant;
     }
 
-    title: Builds.repo.split("/").pop()
+    title: Builds.repos.length === 1 ? Builds.repos[0].split("/").pop() : Tr.tr("Website builds")
     icon: "rocket_launch"
     padding: Tokens.padding.largeIncreased
 
@@ -112,7 +116,7 @@ WidgetCard {
 
             StyledText {
                 Layout.fillWidth: true
-                text: root.latest?.title ?? ""
+                text: root.latest ? (Builds.repos.length > 1 ? `${root.latest.repo.split("/").pop()} · ${root.latest.title}` : root.latest.title) : ""
                 color: Colours.palette.onSurface
                 font: Tokens.font.body.small
                 elide: Text.ElideRight
@@ -199,7 +203,7 @@ WidgetCard {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: runRow.modelData.title
+                    text: Builds.repos.length > 1 ? `${runRow.modelData.repo.split("/").pop()} · ${runRow.modelData.title}` : runRow.modelData.title
                     color: Colours.palette.onSurface
                     font: Tokens.font.body.small
                     elide: Text.ElideRight

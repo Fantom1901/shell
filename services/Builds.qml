@@ -12,8 +12,9 @@ import qs.utils
 // private repositories included, and needs nothing set up beyond `gh auth login`.
 //
 // Polled: once a minute while nothing is running, every ten seconds while something is. A run in
-// progress also has its jobs read, for the step it is on. Which repository is watched is kept in
-// the state folder (builds.json) and can be changed with `caelestia shell builds setRepo owner/name`.
+// progress also has its jobs read, for the step it is on. Which repositories are watched are kept
+// in the state folder (builds.json) and can be changed with the settings page or by IPC
+// (`addRepo`, `removeRepo`, `setRepo`).
 //
 // A site built somewhere other than GitHub Actions (Cloudflare Pages, Vercel, Netlify and the like)
 // has no runs to list: those hosts report each build back as a check on the commit instead. So a
@@ -22,19 +23,97 @@ import qs.utils
 Singleton {
     id: root
 
-    property string repo: "cykler01/rootweb.cykler"
+    // Watched repositories, in the order they were added. An empty list stops polling
+    property var repos: ["cykler01/rootweb.cykler"]
+    // Kept for anything that still asks for "the" repository: the first one tracked
+    readonly property string repo: root.repos.length > 0 ? root.repos[0] : ""
 
-    // Newest first: [{ id, number, title, branch, event, workflow, status, conclusion, url,
-    // createdAt: Date, startedAt: Date, updatedAt: Date }]
-    property var runs: []
-    readonly property var latest: runs.length > 0 ? runs[0] : null
+    // Per repository state, keyed by owner/name:
+    // { runs, source, fetchedAt, error, seenRunningKey }
+    property var repoStates: ({})
+
+    // Notices for runs that have just finished, each { key, until }. They are shown one at a time
+    // and are dropped once dismissed or their timer runs out
+    property var notices: []
+    // Runs whose bubble was put away, so each stays away until the next run
+    property var dismissedKeys: ({})
+
+    // Newest first across all watched repositories, with each run carrying its repo and source
+    readonly property var allRuns: {
+        const out = [];
+        for (const repo of root.repos) {
+            const runs = root.repoStates[repo]?.runs ?? [];
+            for (const run of runs)
+                out.push(run);
+        }
+        return out;
+    }
+
+    // All runs newest first, for the card's history list
+    readonly property var runs: root.allRuns.slice().sort((a, b) => root.runTime(b) - root.runTime(a))
+
+    // A finished run that was seen running, so the notch can show it briefly (or until dismissed)
+    readonly property var activeNotice: {
+        if (root.notices.length === 0)
+            return null;
+        const byKey = {};
+        for (const run of root.allRuns)
+            byKey[run.key] = run;
+        const active = [];
+        for (const notice of root.notices) {
+            const run = byKey[notice.key];
+            if (run && !root.dismissedKeys[run.key])
+                active.push(run);
+        }
+        if (active.length === 0)
+            return null;
+        active.sort((a, b) => root.runTime(b) - root.runTime(a));
+        return active[0];
+    }
+
+    // What the notch and card show: a just-finished build first, then a running one, then the newest
+    // run. With several tracked repositories this is still one at a time
+    readonly property var latest: {
+        if (root.activeNotice)
+            return root.activeNotice;
+        const running = root.allRuns.filter(r => root.isRunning(r));
+        if (running.length > 0) {
+            running.sort((a, b) => root.runTime(b) - root.runTime(a));
+            return running[0];
+        }
+        return root.runs.length > 0 ? root.runs[0] : null;
+    }
+
     readonly property bool running: root.isRunning(root.latest)
+    readonly property bool anyRunning: root.allRuns.some(r => root.isRunning(r))
     readonly property bool loaded: root.fetchedAt > 0
-    property real fetchedAt: 0
+    readonly property real fetchedAt: {
+        let latest = 0;
+        for (const repo of root.repos) {
+            const at = root.repoStates[repo]?.fetchedAt ?? 0;
+            if (at > latest)
+                latest = at;
+        }
+        return latest;
+    }
     // "", or why there is nothing fresh: "missing" (no `gh` installed), "auth", "repo", "network"
-    property string error
-    // NOTE(fork): where the runs came from: "actions", or "checks" for a host reporting on commits
-    property string source: "actions"
+    readonly property string error: {
+        for (const repo of root.repos) {
+            const err = root.stateFor(repo).error;
+            if (err === "missing" || err === "auth")
+                return err;
+        }
+        if (!root.loaded) {
+            for (const repo of root.repos) {
+                const err = root.stateFor(repo).error;
+                if (err)
+                    return err;
+            }
+        }
+        return "";
+    }
+    // NOTE(fork): where the shown run came from: "actions", or "checks" for a host reporting on commits
+    readonly property string source: root.latest?.source ?? "actions"
     // Where to look, set in Settings > Services: "auto" reads Actions and only falls back to the
     // commits' checks for a repository with no runs at all, so a repository that builds on Actions
     // sees no change; "actions" never falls back; "checks" goes straight to the checks
@@ -48,7 +127,8 @@ Singleton {
     // How long a successful run usually takes, from the recent ones, in ms; 0 with none to go on.
     // What the notch's ring fills against while a run is in progress
     readonly property real typicalDuration: {
-        const done = root.runs.filter(r => r.status === "completed" && r.conclusion === "success" && r.startedAt && r.updatedAt).slice(0, 5);
+        const repo = root.latest?.repo;
+        const done = root.allRuns.filter(r => (!repo || r.repo === repo) && r.status === "completed" && r.conclusion === "success" && r.startedAt && r.updatedAt).slice(0, 5);
         if (done.length === 0)
             return 0;
         return done.reduce((a, r) => a + (r.updatedAt - r.startedAt), 0) / done.length;
@@ -64,27 +144,67 @@ Singleton {
 
     // The notch's moment with a run that has just finished: a pass is shown for a little while, a
     // failure until it is dismissed (or for long enough that it has surely been seen)
-    property bool flashing
-    // The run whose bubble was put away, so it stays away until the next run
-    property real dismissedId: -1
-    readonly property bool notchWanted: root.latest !== null && root.latest.id !== root.dismissedId && (root.running || root.flashing)
-
-    // Runs that had already finished when the shell started are not news; only a change seen
-    // happen is
-    property real seenRunningId: -1
+    readonly property bool flashing: root.activeNotice !== null
+    readonly property bool notchWanted: root.latest !== null && !root.dismissedKeys[root.latest.key] && (root.running || root.flashing)
 
     // The ring and the elapsed time count in seconds while a run is going, which the clock only
     // ticks in while somebody has asked it to
     property bool holdsSeconds
 
-    // NOTE(fork): a refresh asked for while one is still out (the saved repository loading while
-    // the default one is being read, a repository or source changed in settings) used to be dropped,
-    // leaving the answer for the old one on show. It now waits for that to finish and goes again,
-    // and an answer for a repository or source no longer watched is thrown away
-    property bool refreshPending
+    // NOTE(fork): a refresh asked for while one is still out (the saved repositories loading while
+    // the default one is being read, a repository or source changed in settings) waits for that to
+    // finish and goes again, and an answer for a repository or source no longer watched is thrown away
+    property var refreshQueue: []
+    property bool refreshPending: false
+    property bool jobsPending: false
 
     function isRunning(run: var): bool {
         return !!run && run.status !== "completed";
+    }
+
+    function runTime(run: var): real {
+        if (!run)
+            return 0;
+        const date = root.isRunning(run) ? (run.startedAt ?? run.createdAt) : (run.updatedAt ?? run.startedAt ?? run.createdAt);
+        return date ? date.getTime() : 0;
+    }
+
+    function normalizeRepos(list: var): var {
+        const out = [];
+        for (const item of list ?? []) {
+            if (typeof item !== "string")
+                continue;
+            const repo = item.trim();
+            if (/^[\w.-]+\/[\w.-]+$/.test(repo) && !out.includes(repo))
+                out.push(repo);
+        }
+        return out;
+    }
+
+    function stateFor(repo: string): var {
+        return root.repoStates[repo] ?? {
+            runs: [],
+            source: "actions",
+            fetchedAt: 0,
+            error: "",
+            seenRunningKey: ""
+        };
+    }
+
+    function latestOf(repo: string): var {
+        const runs = root.stateFor(repo).runs ?? [];
+        return runs.length > 0 ? runs[0] : null;
+    }
+
+    function setRepoError(repo: string, error: string): void {
+        if (!root.repos.includes(repo))
+            return;
+        const state = root.stateFor(repo);
+        root.repoStates = Object.assign({}, root.repoStates, {
+            [repo]: Object.assign({}, state, {
+                error: error
+            })
+        });
     }
 
     // NOTE(fork): `gh` with the given arguments, run through sh so that a machine without it says so.
@@ -110,69 +230,164 @@ Singleton {
             root.refreshPending = true;
             return;
         }
-        if (root.mode === "checks") {
-            root.refreshChecks();
+        root.refreshQueue = root.repos.slice();
+        root.advanceRefresh();
+    }
+
+    function advanceRefresh(): void {
+        if (listProc.running || checksProc.running)
+            return;
+        if (root.refreshQueue.length > 0) {
+            root.fetchRepo(root.refreshQueue.shift());
             return;
         }
-        listProc.forKey = `${root.repo} ${root.mode}`;
-        listProc.command = root.gh(["run", "list", "-R", root.repo, "-L", "8", "--json", "databaseId,number,status,conclusion,displayTitle,headBranch,event,workflowName,createdAt,startedAt,updatedAt,url"]);
+        if (root.refreshPending) {
+            root.refreshPending = false;
+            root.refresh();
+        }
+    }
+
+    function fetchRepo(repo: string): void {
+        if (!root.repos.includes(repo)) {
+            root.advanceRefresh();
+            return;
+        }
+        if (root.mode === "checks") {
+            root.fetchChecks(repo, root.mode);
+            return;
+        }
+        listProc.forRepo = repo;
+        listProc.forMode = root.mode;
+        listProc.command = root.gh(["run", "list", "-R", repo, "-L", "8", "--json", "databaseId,number,status,conclusion,displayTitle,headBranch,event,workflowName,createdAt,startedAt,updatedAt,url"]);
         listProc.running = true;
-    }
-
-    function dismiss(): void {
-        if (root.latest)
-            root.dismissedId = root.latest.id;
-        root.flashing = false;
-        flashTimer.stop();
-    }
-
-    function open(run: var): void {
-        const r = run ?? root.latest;
-        if (r?.url)
-            Qt.openUrlExternally(r.url);
-        else
-            Qt.openUrlExternally(`https://github.com/${root.repo}/${root.source === "checks" ? "commits" : "actions"}`);
     }
 
     // NOTE(fork): the latest commits on the default branch with the checks reported on them, for a
     // repository with no Actions runs (see the note at the top)
-    function refreshChecks(): void {
-        if (checksProc.running)
+    function fetchChecks(repo: string, mode: string): void {
+        if (!root.repos.includes(repo))
             return;
-        checksProc.forKey = `${root.repo} ${root.mode}`;
-        const [owner, name] = root.repo.split("/");
+        checksProc.forRepo = repo;
+        checksProc.forMode = mode;
+        const [owner, name] = repo.split("/");
         checksProc.command = root.gh(["api", "graphql", "-F", `owner=${owner}`, "-F", `name=${name}`, "-f", "query=query($owner:String!,$name:String!){repository(owner:$owner,name:$name){defaultBranchRef{name target{... on Commit{history(first:8){nodes{oid messageHeadline committedDate checkSuites(first:5){nodes{app{slug} checkRuns(first:3){nodes{databaseId name status conclusion startedAt completedAt detailsUrl}}}}}}}}}}}"]);
         checksProc.running = true;
     }
 
-    function setRepo(repo: string): void {
-        if (!/^[\w.-]+\/[\w.-]+$/.test(repo))
+    function scheduleNoticeTimer(): void {
+        const now = Date.now();
+        const active = root.notices.filter(n => n.until > now);
+        if (active.length !== root.notices.length)
+            root.notices = active;
+        if (active.length === 0) {
+            flashTimer.stop();
             return;
-        root.repo = repo;
-        root.runs = [];
-        root.fetchedAt = 0;
-        root.flashing = false;
-        root.seenRunningId = -1;
+        }
+        const nextExpiry = Math.min(...active.map(n => n.until));
+        flashTimer.interval = Math.max(1, nextExpiry - now);
+        flashTimer.restart();
+    }
+
+    function addNotice(key: string, failed: bool): void {
+        const until = Date.now() + (failed ? 10 * 60 * 1000 : 20 * 1000);
+        const next = root.notices.filter(n => n.key !== key);
+        next.push({
+            key: key,
+            until: until
+        });
+        root.notices = next;
+        root.scheduleNoticeTimer();
+    }
+
+    function removeNoticesForRepo(repo: string): void {
+        const next = root.notices.filter(n => !n.key.startsWith(`${repo}:`));
+        if (next.length === root.notices.length)
+            return;
+        root.notices = next;
+        root.scheduleNoticeTimer();
+    }
+
+    function dismiss(): void {
+        const r = root.latest;
+        if (!r)
+            return;
+        const dismissed = Object.assign({}, root.dismissedKeys);
+        dismissed[r.key] = true;
+        root.dismissedKeys = dismissed;
+        root.notices = root.notices.filter(n => n.key !== r.key);
+        root.scheduleNoticeTimer();
+    }
+
+    function open(run: var): void {
+        const r = run ?? root.latest;
+        const repo = r?.repo || root.repo;
+        if (r?.url)
+            Qt.openUrlExternally(r.url);
+        else if (repo)
+            Qt.openUrlExternally(`https://github.com/${repo}/${r?.source === "checks" ? "commits" : "actions"}`);
+    }
+
+    function setRepos(list: var): void {
+        const next = root.normalizeRepos(list);
+        const states = {};
+        for (const repo of next) {
+            if (root.repoStates[repo])
+                states[repo] = root.repoStates[repo];
+        }
+        const changed = next.length !== root.repos.length || next.some((r, i) => r !== root.repos[i]);
+        root.repos = next;
+        root.repoStates = states;
+        root.notices = root.notices.filter(n => next.some(r => n.key.startsWith(`${r}:`)));
+        root.scheduleNoticeTimer();
+        if (!changed)
+            return;
+        root.refreshQueue = [];
+        root.refreshPending = false;
         root.save();
         root.refresh();
+    }
+
+    function addRepo(repo: string): bool {
+        const clean = String(repo ?? "").trim();
+        if (!/^[\w.-]+\/[\w.-]+$/.test(clean) || root.repos.includes(clean))
+            return false;
+        root.setRepos([...root.repos, clean]);
+        return true;
+    }
+
+    function removeRepo(repo: string): void {
+        if (!root.repos.includes(repo))
+            return;
+        root.setRepos(root.repos.filter(r => r !== repo));
+    }
+
+    function setRepo(repo: string): void {
+        const clean = String(repo ?? "").trim();
+        if (!/^[\w.-]+\/[\w.-]+$/.test(clean))
+            return;
+        root.setRepos([clean]);
     }
 
     function setMode(mode: string): void {
         if (!["auto", "actions", "checks"].includes(mode) || mode === root.mode)
             return;
         root.mode = mode;
-        root.runs = [];
-        root.fetchedAt = 0;
-        root.error = "";
-        root.flashing = false;
-        root.seenRunningId = -1;
+        root.repoStates = {};
+        root.notices = [];
+        root.dismissedKeys = {};
+        root.currentStep = "";
+        root.stepsDone = 0;
+        root.stepsTotal = 0;
+        root.refreshQueue = [];
+        root.refreshPending = false;
+        root.scheduleNoticeTimer();
         root.save();
         root.refresh();
     }
 
     function save(): void {
         store.setText(JSON.stringify({
-            repo: root.repo,
+            repos: root.repos,
             mode: root.mode
         }));
     }
@@ -252,7 +467,7 @@ Singleton {
     }
 
     function parseDate(s: var): var {
-        if (!s || s.startsWith("0001"))
+        if (!s || (typeof s === "string" && s.startsWith("0001")))
             return null;
         const d = new Date(s);
         return isNaN(d.getTime()) ? null : d;
@@ -262,7 +477,7 @@ Singleton {
     // for its workflow. The first check on each commit is taken, leaving out GitHub Actions' own
     // (a repository with any of those is read through its runs instead). A host that only says when it
     // finished gives the same start and end, so a finished build has no length to go on
-    function applyChecks(data: var): void {
+    function applyChecks(data: var, repo: string): void {
         const ref = data?.data?.repository?.defaultBranchRef;
         const runs = [];
         for (const commit of ref?.target?.history?.nodes ?? []) {
@@ -288,55 +503,65 @@ Singleton {
                 updatedAt: check.completedAt ?? check.startedAt
             });
         }
-        root.source = "checks";
-        root.apply(runs);
+        root.apply(repo, "checks", runs);
     }
 
-    function apply(list: var): void {
-        const runs = list.map(r => ({
-                    id: r.databaseId,
-                    number: r.number,
-                    title: r.displayTitle ?? "",
-                    branch: r.headBranch ?? "",
-                    event: r.event ?? "",
-                    workflow: r.workflowName ?? "",
-                    status: r.status ?? "",
-                    conclusion: r.conclusion ?? "",
-                    url: r.url ?? "",
-                    createdAt: root.parseDate(r.createdAt),
-                    startedAt: root.source === "checks" ? root.parseDate(r.startedAt) : root.parseDate(r.startedAt) ?? root.parseDate(r.createdAt),
-                    updatedAt: root.parseDate(r.updatedAt)
-                }));
-
-        const prev = root.latest;
-        const next = runs[0] ?? null;
-        root.runs = runs;
-        root.fetchedAt = Date.now();
-        root.error = "";
-
-        if (!next)
+    function apply(repo: string, source: string, list: var): void {
+        if (!root.repos.includes(repo))
             return;
 
-        if (root.isRunning(next)) {
-            root.seenRunningId = next.id;
-            if (prev?.id !== next.id) {
-                // A new run takes over from whatever the last one was showing
-                root.flashing = false;
-                flashTimer.stop();
+        const runs = list.map(r => {
+            const started = root.parseDate(r.startedAt);
+            const created = root.parseDate(r.createdAt);
+            return {
+                id: r.databaseId,
+                key: `${repo}:${r.databaseId}`,
+                repo: repo,
+                number: r.number,
+                title: r.displayTitle ?? "",
+                branch: r.headBranch ?? "",
+                event: r.event ?? "",
+                workflow: r.workflowName ?? "",
+                status: r.status ?? "",
+                conclusion: r.conclusion ?? "",
+                url: r.url ?? "",
+                source: source,
+                createdAt: created,
+                startedAt: source === "checks" ? started : started ?? created,
+                updatedAt: root.parseDate(r.updatedAt)
+            };
+        });
+
+        const old = root.stateFor(repo);
+        const next = runs[0] ?? null;
+        let seen = old.seenRunningKey ?? "";
+
+        if (next && root.isRunning(next)) {
+            if (seen !== next.key) {
+                // A new run takes over from whatever the last one was showing for this repository
+                root.removeNoticesForRepo(repo);
             }
-            // A host's check has no jobs or steps to read
-            if (root.source === "actions" && !jobsProc.running) {
-                jobsProc.command = root.gh(["run", "view", String(next.id), "-R", root.repo, "--json", "jobs"]);
-                jobsProc.running = true;
+            seen = next.key;
+        } else if (seen !== "") {
+            const seenRun = runs.find(r => r.key === seen);
+            if (seenRun && !root.isRunning(seenRun)) {
+                seen = "";
+                root.addNotice(seenRun.key, root.failed(seenRun));
+            } else if (!seenRun) {
+                seen = "";
             }
-        } else if (root.seenRunningId === next.id) {
-            // Seen running, now done: the moment the notch is for
-            root.seenRunningId = -1;
-            root.currentStep = "";
-            root.flashing = true;
-            flashTimer.interval = root.failed(next) ? 10 * 60 * 1000 : 20 * 1000;
-            flashTimer.restart();
         }
+
+        root.repoStates = Object.assign({}, root.repoStates, {
+            [repo]: {
+                runs: runs,
+                source: source,
+                fetchedAt: Date.now(),
+                error: "",
+                seenRunningKey: seen
+            }
+        });
+        root.syncJobs();
     }
 
     function applyJobs(jobs: var): void {
@@ -359,10 +584,40 @@ Singleton {
         root.currentStep = step;
     }
 
-    onRunningChanged: {
-        if (root.running !== root.holdsSeconds) {
-            Time.secondsUsers += root.running ? 1 : -1;
-            root.holdsSeconds = root.running;
+    function syncJobs(): void {
+        const run = root.latest;
+        if (!run || !root.isRunning(run) || run.source !== "actions" || !run.repo)
+            return;
+        if (jobsProc.running) {
+            if (jobsProc.forKey !== run.key)
+                root.jobsPending = true;
+            return;
+        }
+        jobsProc.forKey = run.key;
+        jobsProc.command = root.gh(["run", "view", String(run.id), "-R", run.repo, "--json", "jobs"]);
+        jobsProc.running = true;
+    }
+
+    onLatestChanged: {
+        const run = root.latest;
+        if (!run || !root.isRunning(run) || run.source !== "actions") {
+            if (!root.isRunning(run)) {
+                root.currentStep = "";
+                root.stepsDone = 0;
+                root.stepsTotal = 0;
+            }
+        } else if (jobsProc.forKey !== run.key) {
+            root.currentStep = "";
+            root.stepsDone = 0;
+            root.stepsTotal = 0;
+        }
+        root.syncJobs();
+    }
+
+    onAnyRunningChanged: {
+        if (root.anyRunning !== root.holdsSeconds) {
+            Time.secondsUsers += root.anyRunning ? 1 : -1;
+            root.holdsSeconds = root.anyRunning;
         }
     }
 
@@ -371,15 +626,11 @@ Singleton {
     Process {
         id: listProc
 
-        property string forKey
-        readonly property bool current: forKey === `${root.repo} ${root.mode}`
+        property string forRepo
+        property string forMode
+        readonly property bool current: forRepo !== "" && root.repos.includes(forRepo) && forMode === root.mode
 
-        onExited: {
-            if (root.refreshPending) {
-                root.refreshPending = false;
-                root.refresh();
-            }
-        }
+        onExited: root.advanceRefresh()
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -392,14 +643,13 @@ Singleton {
                     const list = JSON.parse(out);
                     // NOTE(fork): no Actions runs at all: the site is built elsewhere, and its host's
                     // checks on the commits are what there is to show
-                    if (list.length === 0 && root.mode === "auto") {
-                        root.refreshChecks();
+                    if (list.length === 0 && listProc.forMode === "auto") {
+                        root.fetchChecks(listProc.forRepo, listProc.forMode);
                         return;
                     }
-                    root.source = "actions";
-                    root.apply(list);
+                    root.apply(listProc.forRepo, "actions", list);
                 } catch (e) {
-                    root.error = "network";
+                    root.setRepoError(listProc.forRepo, "network");
                 }
             }
         }
@@ -410,7 +660,7 @@ Singleton {
                 const err = text;
                 if (!err.trim() || !listProc.current)
                     return;
-                root.error = root.errorFor(err);
+                root.setRepoError(listProc.forRepo, root.errorFor(err));
             }
         }
     }
@@ -418,24 +668,20 @@ Singleton {
     Process {
         id: checksProc
 
-        property string forKey
-        readonly property bool current: forKey === `${root.repo} ${root.mode}`
+        property string forRepo
+        property string forMode
+        readonly property bool current: forRepo !== "" && root.repos.includes(forRepo) && forMode === root.mode
 
-        onExited: {
-            if (root.refreshPending) {
-                root.refreshPending = false;
-                root.refresh();
-            }
-        }
+        onExited: root.advanceRefresh()
 
         stdout: StdioCollector {
             onStreamFinished: {
                 if (!checksProc.current)
                     return;
                 try {
-                    root.applyChecks(JSON.parse(text));
+                    root.applyChecks(JSON.parse(text), checksProc.forRepo);
                 } catch (e) {
-                    root.error = "network";
+                    root.setRepoError(checksProc.forRepo, "network");
                 }
             }
         }
@@ -445,7 +691,7 @@ Singleton {
                 const err = text;
                 if (!err.trim() || !checksProc.current)
                     return;
-                root.error = root.errorFor(err);
+                root.setRepoError(checksProc.forRepo, root.errorFor(err));
             }
         }
     }
@@ -453,8 +699,19 @@ Singleton {
     Process {
         id: jobsProc
 
+        property string forKey
+
+        onExited: {
+            if (root.jobsPending) {
+                root.jobsPending = false;
+                root.syncJobs();
+            }
+        }
+
         stdout: StdioCollector {
             onStreamFinished: {
+                if (jobsProc.forKey !== root.latest?.key || !root.running)
+                    return;
                 try {
                     root.applyJobs(JSON.parse(text).jobs ?? []);
                 } catch (e) {
@@ -467,14 +724,18 @@ Singleton {
     Timer {
         running: true
         repeat: true
-        interval: root.running ? 10000 : 60000
+        interval: root.anyRunning ? 10000 : 60000
         onTriggered: root.refresh()
     }
 
     Timer {
         id: flashTimer
 
-        onTriggered: root.flashing = false
+        onTriggered: {
+            const now = Date.now();
+            root.notices = root.notices.filter(n => n.until > now);
+            root.scheduleNoticeTimer();
+        }
     }
 
     FileView {
@@ -486,18 +747,29 @@ Singleton {
             try {
                 const saved = JSON.parse(text());
                 let changed = false;
-                if (typeof saved.repo === "string" && /^[\w.-]+\/[\w.-]+$/.test(saved.repo) && saved.repo !== root.repo) {
-                    root.repo = saved.repo;
+                let nextRepos = null;
+                if (Array.isArray(saved.repos))
+                    nextRepos = root.normalizeRepos(saved.repos);
+                else if (typeof saved.repo === "string")
+                    nextRepos = root.normalizeRepos([saved.repo]);
+                if (nextRepos && (nextRepos.length !== root.repos.length || nextRepos.some((r, i) => r !== root.repos[i]))) {
+                    root.repos = nextRepos;
+                    root.repoStates = {};
                     changed = true;
                 }
                 if (["auto", "actions", "checks"].includes(saved.mode) && saved.mode !== root.mode) {
                     root.mode = saved.mode;
+                    root.repoStates = {};
+                    root.notices = [];
                     changed = true;
                 }
-                if (changed)
+                if (changed) {
+                    root.refreshQueue = [];
+                    root.refreshPending = false;
                     root.refresh();
+                }
             } catch (e) {
-                // Nothing saved: the default repository it is
+                // Nothing saved: the default repositories it is
             }
         }
     }
@@ -511,8 +783,20 @@ Singleton {
             root.setRepo(repo);
         }
 
+        function addRepo(repo: string): void {
+            root.addRepo(repo);
+        }
+
+        function removeRepo(repo: string): void {
+            root.removeRepo(repo);
+        }
+
         function getRepo(): string {
             return root.repo;
+        }
+
+        function getRepos(): string {
+            return root.repos.join(", ");
         }
 
         function setMode(mode: string): void {
