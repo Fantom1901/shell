@@ -19,6 +19,9 @@
 
 CAELESTIA_PREFIX=/
 
+# Written into the component manifest that `caelestia -v` reads.
+CAELESTIA_DISTRIBUTOR=cykler-caelestia
+
 # What a prefix=/usr/local install leaves behind: inert, but it shadows nothing
 # and only confuses the next person to go looking, so rebuild.sh offers to clear
 # it out once a correct install is in place.
@@ -42,22 +45,35 @@ caelestia_cached_prefix() {
     sed -n 's/^CMAKE_INSTALL_PREFIX:PATH=//p' build/CMakeCache.txt | head -1
 }
 
+# The distributor build/ was configured with; empty when not configured.
+caelestia_cached_distributor() {
+    [[ -f build/CMakeCache.txt ]] || return 0
+    sed -n 's/^DISTRIBUTOR:STRING=//p' build/CMakeCache.txt | head -1
+}
+
 # Configures build/ when missing, repoints it when it would install somewhere
 # nothing loads, and stays quiet when it is already right. Echoes a line about
 # what it did so callers can decide how loudly to report it.
 caelestia_configure_build() {
-    local cached
+    local cached cached_dist
     cached=$(caelestia_cached_prefix)
+    cached_dist=$(caelestia_cached_distributor)
 
     if [[ -z $cached ]]; then
         echo "configuring build (prefix $CAELESTIA_PREFIX)"
-        cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$CAELESTIA_PREFIX"
+        cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$CAELESTIA_PREFIX" \
+            -DDISTRIBUTOR="$CAELESTIA_DISTRIBUTOR"
     elif [[ $cached != "$CAELESTIA_PREFIX" ]]; then
         # Only the prefix is corrected. The build type is left as whoever
         # configured this tree set it, so repairing a prefix does not silently
         # trigger a full rebuild on top of it.
         echo "build was configured for prefix '$cached', which nothing loads; repointing at '$CAELESTIA_PREFIX'"
-        cmake -B build -DCMAKE_INSTALL_PREFIX="$CAELESTIA_PREFIX"
+        cmake -B build -DCMAKE_INSTALL_PREFIX="$CAELESTIA_PREFIX" -DDISTRIBUTOR="$CAELESTIA_DISTRIBUTOR"
+    elif [[ -z $cached_dist || $cached_dist == "Unset" || $cached_dist == "unknown" ]]; then
+        # A build directory configured before -DDISTRIBUTOR was passed caches
+        # the old default, which would keep showing in `caelestia -v`.
+        echo "build was configured with distributor '$cached_dist'; setting it to '$CAELESTIA_DISTRIBUTOR'"
+        cmake -B build -DDISTRIBUTOR="$CAELESTIA_DISTRIBUTOR"
     fi
 }
 
